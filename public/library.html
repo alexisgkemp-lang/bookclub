@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Library — Synced Reading</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="library.css?v=2" />
+  </head>
+  <body class="lib-body">
+    <main class="lib-shell">
+      <header class="lib-header">
+        <p class="lib-label">Library</p>
+        <h1>Your synced stories</h1>
+        <p class="lib-copy">
+          Every generated reading page, newest first. Tap one to open it.
+        </p>
+      </header>
+
+      <div class="lib-meta">
+        <span id="lib-count">Loading…</span>
+        <input id="lib-search" type="search" placeholder="Filter by title…" autocomplete="off" />
+      </div>
+
+      <section id="lib-editor" class="lib-editor" hidden>
+        <p class="lib-label">Edit page</p>
+        <h2 id="lib-editor-title"></h2>
+
+        <label for="lib-edit-title">Title</label>
+        <input id="lib-edit-title" />
+
+        <label for="lib-edit-subline">Subline (optional)</label>
+        <input id="lib-edit-subline" />
+
+        <div class="lib-edit-actions">
+          <button id="lib-save-meta" type="button">Save title &amp; subline</button>
+          <a id="lib-open-link" class="lib-open-link" target="_blank" rel="noopener">Open page →</a>
+          <button id="lib-close" type="button" class="lib-btn-quiet">Close</button>
+        </div>
+
+        <p class="lib-label lib-edit-section">Text &amp; audio</p>
+        <p class="lib-edit-note">
+          Saving here re-records the audio with the same voice and replaces the old one.
+          The page URL stays the same.
+        </p>
+        <textarea id="lib-edit-text" rows="10"></textarea>
+        <div class="lib-edit-actions">
+          <button id="lib-rebuild" type="button">Re-record with edited text</button>
+        </div>
+        <p id="lib-edit-status" class="lib-edit-status" role="status"></p>
+      </section>
+
+      <div id="lib-grid" class="lib-grid" role="list"></div>
+      <p id="lib-empty" class="lib-empty" hidden>No stories match that filter.</p>
+      <p id="lib-error" class="lib-error" hidden></p>
+    </main>
+
+    <script src="library.js?v=2"></script>
+  </body>
+</html>

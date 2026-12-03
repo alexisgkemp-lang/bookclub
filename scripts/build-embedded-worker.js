@@ -9,6 +9,9 @@ const assets = {
   "/": readPublic("index.html", "text/html; charset=utf-8", { revalidate: true }),
   "/index.html": readPublic("index.html", "text/html; charset=utf-8", { revalidate: true }),
   "/admin.html": readPublic("admin.html", "text/html; charset=utf-8", { revalidate: true }),
+  "/library.html": readPublic("library.html", "text/html; charset=utf-8", { revalidate: true }),
+  "/library.js": readPublic("library.js", "text/javascript; charset=utf-8"),
+  "/library.css": readPublic("library.css", "text/css; charset=utf-8"),
   "/play.html": readPublic("play.html", "text/html; charset=utf-8", { revalidate: true }),
   "/daily.html": readPublic("daily.html", "text/html; charset=utf-8", { revalidate: true }),
   "/study.html": readPublic("study.html", "text/html; charset=utf-8", { revalidate: true }),
@@ -29,6 +32,13 @@ const assets = {
 };
 
 let source = fs.readFileSync(workerPath, "utf8");
+
+// inline the ESM text-pipeline module: this build produces a single-file worker
+const pipelineSource = fs.readFileSync(path.join(root, "src", "text-pipeline.mjs"), "utf8")
+  .replace(/^export\s+/gm, "");
+source = source.replace(/^import\s+\{[^}]*\}\s+from\s+"\.\/text-pipeline\.mjs";\s*$/m, "");
+source = `${pipelineSource}\n${source}`;
+
 source = source.replace(
   "    return env.ASSETS.fetch(request);\n",
   "    return serveStatic(request, url.pathname);\n"

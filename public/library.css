@@ -1,0 +1,242 @@
+.lib-body {
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.92), transparent 34rem),
+    linear-gradient(135deg, #f0f0ec 0%, #fbfaf6 45%, #e9e8e2 100%);
+}
+
+.lib-shell {
+  width: min(880px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 48px 0 80px;
+}
+
+.lib-header {
+  margin-bottom: 28px;
+}
+
+.lib-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lib-header h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.05;
+}
+
+.lib-copy {
+  max-width: 560px;
+  margin: 12px 0 0;
+  color: #565f6a;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.lib-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+#lib-count {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#lib-search {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font: inherit;
+  font-size: 15px;
+  background: #fff;
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.lib-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.lib-card:hover {
+  transform: translateY(-2px);
+  border-color: #c7cbd1;
+  box-shadow: 0 8px 20px rgba(33, 29, 24, 0.08);
+}
+
+.lib-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lib-card-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.lib-card-excerpt {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lib-empty,
+.lib-error {
+  margin: 24px 0 0;
+  color: #565f6a;
+  font-size: 15px;
+}
+
+.lib-error {
+  color: #b91c1c;
+}
+
+.lib-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lib-edit-btn {
+  align-self: flex-start;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.lib-edit-btn:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.lib-editor {
+  margin: 0 0 22px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.lib-editor h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.lib-editor label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lib-editor input,
+.lib-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font: inherit;
+  font-size: 15px;
+  background: #fff;
+}
+
+.lib-editor textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.lib-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.lib-edit-actions button {
+  padding: 10px 16px;
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lib-edit-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.lib-edit-actions button.lib-btn-quiet {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #d1d5db;
+}
+
+.lib-open-link {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lib-edit-section {
+  margin-top: 22px;
+}
+
+.lib-edit-note {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.lib-edit-status {
+  min-height: 20px;
+  margin: 12px 0 0;
+  color: #565f6a;
+  font-size: 14px;
+}

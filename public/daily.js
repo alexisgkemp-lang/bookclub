@@ -104,18 +104,95 @@ function chooseAnswer(button, block, beat) {
 
 function renderFinish() {
   document.body.dataset.mood = "finish";
+
+  const streak = getStreak();
+
   const finish = document.createElement("section");
-  finish.className = "review-card";
+  finish.className = "finish-screen";
   finish.innerHTML = `
-    <h2>Today&apos;s useful patterns</h2>
-    <p><strong>spend time</strong> doing something</p>
-    <p><strong>prefer not to</strong> do something</p>
-    <p><strong>takes time</strong></p>
-    <p><strong>wouldn&apos;t mind having</strong></p>
+    <div class="finish-inner">
+      <div class="finish-streak">
+        <div class="streak-ring">
+          <span class="streak-number">${streak}</span>
+          <span class="streak-label">day streak</span>
+        </div>
+      </div>
+
+      <div class="finish-text">
+        <p class="finish-intro">Hi, I&rsquo;m Alex. I make this daily quiz and run a book club for English learners.</p>
+        <p class="finish-cta">Sign up to keep your streak and get it every day.</p>
+      </div>
+
+      <form class="finish-form" id="finish-form">
+        <input type="email" id="finish-email" placeholder="your@email.com" required autocomplete="email" />
+        <button type="submit">Get the quiz</button>
+      </form>
+      <p id="finish-status" class="finish-status"></p>
+    </div>
   `;
+
   story.append(finish);
+
+  const footer = document.querySelector(".daily-footer");
+  if (footer) footer.style.display = "none";
+
   finish.scrollIntoView({ behavior: "smooth", block: "center" });
   statusText.textContent = "Daily bite complete.";
+
+  finish.querySelector("#finish-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = finish.querySelector("#finish-email").value.trim();
+    const btn = finish.querySelector(".finish-form button");
+    const status = finish.querySelector("#finish-status");
+
+    if (!email) return;
+
+    btn.disabled = true;
+    btn.textContent = "Signing up\u2026";
+
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        btn.textContent = "You're in!";
+        btn.classList.add("is-done");
+        status.textContent = "Check your inbox tomorrow for the next quiz.";
+      } else {
+        btn.disabled = false;
+        btn.textContent = "Get the quiz";
+        status.textContent = data.error || "Something went wrong. Try again.";
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = "Get the quiz";
+      status.textContent = "Network error. Try again.";
+    }
+  });
+}
+
+function getStreak() {
+  try {
+    const data = JSON.parse(localStorage.getItem("english-habit-streak") || "{}");
+    const today = new Date().toISOString().slice(0, 10);
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+
+    if (data.lastDate === today) {
+      return data.count || 1;
+    } else if (data.lastDate === yesterday) {
+      const newCount = (data.count || 0) + 1;
+      localStorage.setItem("english-habit-streak", JSON.stringify({ lastDate: today, count: newCount }));
+      return newCount;
+    } else {
+      localStorage.setItem("english-habit-streak", JSON.stringify({ lastDate: today, count: 1 }));
+      return 1;
+    }
+  } catch {
+    return 1;
+  }
 }
 
 function updateProgress() {

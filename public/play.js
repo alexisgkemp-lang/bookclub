@@ -1,8 +1,11 @@
 const params = new URLSearchParams(window.location.search);
 const pageId = params.get("id");
+const fresh = params.get("fresh");
 
 const title = document.querySelector("#page-title");
+const sublineEl = document.querySelector("#page-subline");
 const transcript = document.querySelector("#transcript");
+const resumeBar = document.querySelector("#resume-bar");
 const audio = document.querySelector("#audio");
 const playButton = document.querySelector("#play-button");
 const pauseButton = document.querySelector("#pause-button");
@@ -20,6 +23,7 @@ let syncFrame = null;
 let marginaliaTimer = null;
 let marginaliaShown = false;
 let lastAutoScrollAt = 0;
+let lastSavedIndex = -1;
 const definitionCache = new Map();
 
 init();
@@ -33,7 +37,8 @@ async function init() {
     return;
   }
 
-  const response = await fetch(`/api/pages/${encodeURIComponent(pageId)}`);
+  // ?fresh=1 busts the 5-minute page cache right after an edit
+  const response = await fetch(`/api/pages/${encodeURIComponent(pageId)}${fresh ? `?fresh=${Date.now()}` : ""}`);
   const page = await response.json();
 
   if (!response.ok) {
@@ -43,38 +48,77 @@ async function init() {
   }
 
   title.textContent = page.title;
+  if (page.subline) {
+    sublineEl.textContent = page.subline;
+    sublineEl.hidden = false;
+  }
   audio.src = page.audioUrl;
-  renderTranscript(page.words);
+  renderTranscript(page);
   playButton.disabled = false;
   pauseButton.disabled = true;
 }
 
-function renderTranscript(words) {
+function renderTranscript(page) {
   transcript.textContent = "";
-  wordSpans = words.map((item, index) => {
-    const span = document.createElement("span");
-    span.className = "word";
-    span.textContent = item.word;
-    span.dataset.start = item.start;
-    span.dataset.end = item.end;
-    span.dataset.index = index;
-    span.tabIndex = 0;
-    span.setAttribute("role", "button");
-    span.addEventListener("click", () => openWordHelp(span));
-    span.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openWordHelp(span);
+  wordSpans = [];
+  const words = page.words || [];
+
+  if (page.blocks && page.blocks.length) {
+    // v2 pages: real structure — headings and paragraphs, words inside
+    let blockEl = null;
+    let currentBlock = -1;
+
+    words.forEach((item, index) => {
+      const blockIndex = Number.isInteger(item.block) ? item.block : 0;
+      if (blockIndex !== currentBlock) {
+        currentBlock = blockIndex;
+        const block = page.blocks[blockIndex] || { type: "paragraph" };
+        blockEl = document.createElement(block.type === "heading" ? "h2" : "p");
+        blockEl.className = block.type === "heading"
+          ? "transcript-block transcript-heading"
+          : "transcript-block transcript-paragraph";
+        transcript.append(blockEl);
+      }
+
+      blockEl.append(makeWordSpan(item, index));
+      const next = words[index + 1];
+      const nextBlock = next && Number.isInteger(next.block) ? next.block : currentBlock;
+      if (next && nextBlock === currentBlock && !next.glued) {
+        blockEl.append(document.createTextNode(" "));
       }
     });
-    transcript.append(span);
+    return;
+  }
 
+  // legacy pages: one flat stream of words
+  words.forEach((item, index) => {
+    transcript.append(makeWordSpan(item, index));
     if (index < words.length - 1) {
       transcript.append(document.createTextNode(" "));
     }
-
-    return span;
   });
+}
+
+function makeWordSpan(item, index) {
+  const span = document.createElement("span");
+  span.className = "word";
+  span.textContent = item.word;
+  span.dataset.start = item.start;
+  span.dataset.end = item.end;
+  span.dataset.index = index;
+  if (item.lookup) span.dataset.lookup = item.lookup;
+  if (item.glued) span.dataset.glued = "1";
+  span.tabIndex = 0;
+  span.setAttribute("role", "button");
+  span.addEventListener("click", () => openWordHelp(span));
+  span.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openWordHelp(span);
+    }
+  });
+  wordSpans.push(span);
+  return span;
 }
 
 playButton.addEventListener("click", async () => {
@@ -209,6 +253,7 @@ function syncWords() {
 
   if (currentSpan && !audio.paused) {
     maybeAutoScroll(currentSpan);
+    saveProgress(Number(currentSpan.dataset.index));
   }
 
   progress.style.width = `${Math.min(100, (time / audio.duration) * 100 || 0)}%`;
@@ -234,7 +279,7 @@ function maybeAutoScroll(span) {
 }
 
 async function openWordHelp(span) {
-  const word = span.textContent.trim();
+  const word = span.dataset.lookup || span.textContent.trim().replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+$/gu, "");
   const targetLanguage = languageSelect.value;
   localStorage.setItem("readerTargetLanguage", targetLanguage);
   wordSheet.classList.add("is-open");
@@ -271,7 +316,9 @@ async function openWordHelp(span) {
 function getWordContext(index) {
   const start = Math.max(0, index - 8);
   const end = Math.min(wordSpans.length, index + 9);
-  return wordSpans.slice(start, end).map((span) => span.textContent).join(" ");
+  return wordSpans.slice(start, end)
+    .map((span, i) => (i && span.dataset.glued ? span.textContent : (i ? " " : "") + span.textContent))
+    .join("");
 }
 
 function renderWordHelp(data) {
@@ -299,4 +346,54 @@ function formatTime(seconds) {
   const mins = Math.floor(safeSeconds / 60);
   const secs = Math.floor(safeSeconds % 60).toString().padStart(2, "0");
   return `${mins}:${secs}`;
+}
+
+// ── Save / Restore progress ──
+
+function saveProgress(wordIndex) {
+  if (!pageId || wordIndex === lastSavedIndex) return;
+  if (wordIndex < 3) return; // don't save very start
+  lastSavedIndex = wordIndex;
+  localStorage.setItem(`reading_progress_${pageId}`, JSON.stringify({
+    wordIndex,
+    timestamp: Date.now()
+  }));
+}
+
+function getSavedProgress() {
+  if (!pageId) return null;
+  try {
+    const raw = localStorage.getItem(`reading_progress_${pageId}`);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data.wordIndex || data.wordIndex < 1) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+function resumeFromProgress(wordIndex) {
+  if (wordIndex < 1 || wordIndex >= wordSpans.length) return;
+  const target = wordSpans[wordIndex];
+  if (!target) return;
+
+  // Mark all previous words as spoken
+  for (let i = 0; i < wordIndex; i++) {
+    wordSpans[i].classList.add("spoken");
+  }
+
+  // Seek audio to the target word's start time
+  const start = Number(target.dataset.start);
+  if (Number.isFinite(start)) {
+    audio.currentTime = start;
+  }
+
+  // Sync words immediately so the current word is highlighted
+  syncWords();
+
+  // Scroll to the word
+  setTimeout(() => {
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 100);
 }

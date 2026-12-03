@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Synced Reading Page</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body class="reader-body">
     <main class="reader-shell">
@@ -14,10 +15,13 @@
         <header class="reader-header">
           <div>
             <h1 id="page-title">Loading...</h1>
+            <p id="page-subline" class="page-subline" hidden></p>
           </div>
         </header>
 
         <p class="reader-hint">Tap a word to check its meaning.</p>
+
+        <div id="resume-bar" class="resume-bar" hidden></div>
 
         <article id="transcript" class="transcript" aria-label="Synced transcript"></article>
 
@@ -70,6 +74,6 @@
       </section>
     </main>
 
-    <script src="play.js?v=6"></script>
+    <script src="play.js?v=9"></script>
   </body>
 </html>

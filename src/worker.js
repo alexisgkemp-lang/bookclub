@@ -3,10 +3,12 @@ const JSON_HEADERS = {
   "cache-control": "no-store"
 };
 
+import { buildPage, typographize, mapAlignment } from "./text-pipeline.mjs";
+
 const FIVE_MINUTES_SECONDS = 300;
 const ONE_YEAR_SECONDS = 31536000;
-const FEATURED_PAGE_ID = "eb762ddb";
-const ADMIN_PATHS = new Set(["/admin.html", "/upload.js"]);
+const FEATURED_PAGE_ID = "abbbdcc3";
+const ADMIN_PATHS = new Set(["/admin.html", "/upload.js", "/library.html", "/library.js"]);
 
 export default {
   async fetch(request, env) {
@@ -20,9 +22,23 @@ export default {
       return Response.redirect(`${url.origin}/admin.html`, 302);
     }
 
+    if (url.pathname === "/library") {
+      return Response.redirect(`${url.origin}/library.html`, 302);
+    }
+
     if (ADMIN_PATHS.has(url.pathname)) {
       const guard = requireAdmin(request, env);
       if (guard) return guard;
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/list") {
+      const guard = requireAdmin(request, env);
+      if (guard) return guard;
+      try {
+        return await listPages(env);
+      } catch (error) {
+        return json({ error: error.message || "List failed." }, 500);
+      }
     }
 
     if (url.pathname === "/api/generate") {
@@ -44,6 +60,26 @@ export default {
         return await generatePage(request, env, url.origin);
       } catch (error) {
         return json({ error: error.message || "Generation failed." }, 500);
+      }
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/prepare") {
+      const guard = requireAdmin(request, env);
+      if (guard) return guard;
+      try {
+        return await prepareText(request);
+      } catch (error) {
+        return json({ error: error.message || "Preview failed." }, 500);
+      }
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/update") {
+      const guard = requireAdmin(request, env);
+      if (guard) return guard;
+      try {
+        return await updatePage(request, env, url.origin);
+      } catch (error) {
+        return json({ error: error.message || "Update failed." }, 500);
       }
     }
 
@@ -85,42 +121,120 @@ export default {
   }
 };
 
-async function generatePage(request, env, origin) {
+async function prepareText(request) {
   const body = await request.json().catch(() => null);
-  const text = String(body?.text || "").trim();
-  const title = String(body?.title || "Untitled").trim() || "Untitled";
-  const voiceId = String(body?.voiceId || env.ELEVENLABS_VOICE_ID || "").trim();
+  const rawText = String(body?.text || "");
+  const { display, blocks, speechText, notes, warnings } = buildPage(rawText);
 
-  if (!text) {
-    return json({ error: "Text is required." }, 400);
-  }
+  return json({
+    display,
+    blocks,
+    speechText,
+    notes,
+    warnings
+  });
+}
 
-  if (!voiceId || voiceId === "replace-with-your-voice-id") {
-    return json({ error: "A valid ElevenLabs voice ID is required." }, 400);
+// Build the display/speech/map triple + audio for one text. Shared by
+// /api/generate and the in-place re-record path of /api/update.
+// Returns { audio, page } on success or { error, status, qa } on failure.
+async function buildSpeechPage(env, rawText, title, subline, voiceId) {
+  const { display, blocks, speechText, tokens, notes, warnings } = buildPage(rawText);
+  if (!blocks.length || !tokens.length) {
+    return { error: "Nothing readable was found in the text.", status: 400 };
   }
 
   const eleven = await createSpeechWithTimestamps({
     apiKey: env.ELEVENLABS_API_KEY,
     voiceId,
     modelId: env.ELEVENLABS_MODEL_ID || "eleven_multilingual_v2",
-    text
+    text: speechText // the voice reads the normalized text; the page shows `display`
   });
 
-  const id = crypto.randomUUID().slice(0, 8);
   const audio = base64ToBytes(eleven.audio_base64);
-  const alignment = eleven.normalized_alignment || eleven.alignment;
-  const words = getWordTimestamps(alignment);
 
+  // map the voice's timings back onto the display tokens — never assumed 1:1
+  let mapped = mapAlignment(eleven.alignment, speechText, tokens);
+  if (!mapped.ok && eleven.normalized_alignment) {
+    mapped = mapAlignment(eleven.normalized_alignment, speechText, tokens);
+  }
+
+  const qa = {
+    strategy: mapped.report.strategy,
+    timedTokens: mapped.report.timedTokens,
+    totalTokens: mapped.report.totalTokens,
+    monotonic: mapped.report.monotonic,
+    notes: notes.slice(0, 60),
+    warnings: [...warnings, ...mapped.warnings]
+  };
+
+  if (!mapped.ok) {
+    // never silently ship a desynced page
+    return {
+      error: "The voice's timings could not be matched to the text, so nothing was saved. Send Alex this report.",
+      status: 422,
+      qa
+    };
+  }
+
+  const words = tokens.map((tok) => ({
+    word: tok.word,
+    lookup: tok.lookup,
+    start: Math.round(tok.start * 1000) / 1000,
+    end: Math.round(tok.end * 1000) / 1000,
+    block: tok.block,
+    ...(tok.glued ? { glued: true } : {})
+  }));
+
+  return {
+    audio,
+    qa,
+    page: {
+      title,
+      subline,
+      schemaVersion: 2,
+      text: display,
+      blocks,
+      words,
+      speechText,
+      qa
+    }
+  };
+}
+
+async function generatePage(request, env, origin) {
+  const body = await request.json().catch(() => null);
+  const rawText = String(body?.text || "").trim();
+  const title = typographize(String(body?.title || "").trim());
+  const subline = typographize(String(body?.subline || "").trim());
+  const voiceId = String(body?.voiceId || env.ELEVENLABS_VOICE_ID || "").trim();
+
+  if (!rawText) {
+    return json({ error: "Text is required." }, 400);
+  }
+
+  if (!title) {
+    return json({ error: "A title is required." }, 400);
+  }
+
+  if (!voiceId || voiceId === "replace-with-your-voice-id") {
+    return json({ error: "A valid ElevenLabs voice ID is required." }, 400);
+  }
+
+  const built = await buildSpeechPage(env, rawText, title, subline, voiceId);
+  if (built.error) {
+    return json({ error: built.error, qa: built.qa }, built.status);
+  }
+
+  const id = crypto.randomUUID().slice(0, 8);
   const page = {
     id,
-    title,
-    text,
-    words,
+    ...built.page,
     audioUrl: `/api/audio/${id}`,
     createdAt: new Date().toISOString()
   };
 
-  await env.PAGES_BUCKET.put(`items/${id}/audio.mp3`, audio, {
+  await env.PAGES_BUCKET.put(`items/${id}/audio.mp3`, built.audio, {
     httpMetadata: { contentType: "audio/mpeg" }
   });
   await env.PAGES_BUCKET.put(`items/${id}/transcript.json`, JSON.stringify(page), {
@@ -129,7 +243,86 @@ async function generatePage(request, env, origin) {
 
   return json({
     id,
-    url: `${publicBaseUrl(env, origin)}/play.html?id=${encodeURIComponent(id)}`
+    url: `${publicBaseUrl(env, origin)}/play.html?id=${encodeURIComponent(id)}`,
+    qa: built.qa
+  });
+}
+
+// Edit an existing page in place (same id, same share URL).
+//   metadata mode: { id, title?, subline? }           — instant, no audio touched
+//   text mode:     { id, text, ... }                   — re-records the audio
+async function updatePage(request, env, origin) {
+  const body = await request.json().catch(() => null);
+  const id = String(body?.id || "");
+
+  if (!/^[a-z0-9]{4,16}$/.test(id)) {
+    return json({ error: "Invalid page id." }, 400);
+  }
+
+  const existingObj = await env.PAGES_BUCKET.get(`items/${id}/transcript.json`);
+  if (!existingObj) {
+    return json({ error: "Page not found." }, 404);
+  }
+  const existing = await existingObj.json();
+
+  const rawText = typeof body?.text === "string" ? body.text.trim() : "";
+  const title = typeof body?.title === "string" && body.title.trim()
+    ? typographize(body.title.trim())
+    : existing.title;
+  const subline = typeof body?.subline === "string"
+    ? typographize(body.subline.trim())
+    : existing.subline;
+
+  const now = new Date().toISOString();
+
+  if (rawText) {
+    const voiceId = String(body?.voiceId || env.ELEVENLABS_VOICE_ID || "").trim();
+    if (!voiceId || voiceId === "replace-with-your-voice-id") {
+      return json({ error: "A valid ElevenLabs voice ID is required." }, 400);
+    }
+
+    const built = await buildSpeechPage(env, rawText, title, subline, voiceId);
+    if (built.error) {
+      return json({ error: built.error, qa: built.qa }, built.status);
+    }
+
+    const page = {
+      id,
+      ...built.page,
+      audioUrl: existing.audioUrl || `/api/audio/${id}`,
+      createdAt: existing.createdAt || now,
+      updatedAt: now
+    };
+
+    await env.PAGES_BUCKET.put(`items/${id}/audio.mp3`, built.audio, {
+      httpMetadata: { contentType: "audio/mpeg" }
+    });
+    await env.PAGES_BUCKET.put(`items/${id}/transcript.json`, JSON.stringify(page), {
+      httpMetadata: { contentType: "application/json; charset=utf-8" }
+    });
+
+    return json({
+      id,
+      url: `${publicBaseUrl(env, origin)}/play.html?id=${encodeURIComponent(id)}`,
+      updated: "text",
+      qa: built.qa
+    });
+  }
+
+  const page = {
+    ...existing,
+    title,
+    subline,
+    updatedAt: now
+  };
+  await env.PAGES_BUCKET.put(`items/${id}/transcript.json`, JSON.stringify(page), {
+    httpMetadata: { contentType: "application/json; charset=utf-8" }
+  });
+
+  return json({
+    id,
+    url: `${publicBaseUrl(env, origin)}/play.html?id=${encodeURIComponent(id)}`,
+    updated: "meta"
   });
 }
 
@@ -468,6 +661,49 @@ async function createSpeechWithTimestamps({ apiKey, voiceId, modelId, text }) {
   }
 
   return response.json();
+}
+
+async function listPages(env) {
+  const prefix = "items/";
+  const listed = await env.PAGES_BUCKET.list({ prefix, limit: 1000 });
+  const items = [];
+
+  for (const obj of listed.objects) {
+    if (!obj.key.endsWith("/transcript.json")) continue;
+    const id = obj.key.slice(prefix.length).replace(/\/transcript\.json$/, "");
+    let title = null;
+    let excerpt = null;
+    try {
+      // Range-read just the head of the JSON to grab title + the text opening,
+      // without pulling the entire (potentially huge) words array.
+      const rangeObj = await env.PAGES_BUCKET.get(obj.key, { range: { offset: 0, length: 2500 } });
+      if (rangeObj) {
+        const head = await rangeObj.text();
+        const tm = head.match(/"title"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+        if (tm) {
+          try { title = JSON.parse(`"${tm[1]}"`); } catch { title = tm[1]; }
+        }
+        const xm = head.match(/"text"\s*:\s*"((?:[^"\\]|\\.)*)/);
+        if (xm) {
+          excerpt = xm[1].slice(0, 200).replace(/\\n/g, " ");
+        }
+      }
+    } catch {
+      // fall through with nulls
+    }
+    // createdAt isn't in the head (it follows the words array) — use R2's upload time.
+    const uploaded = obj.uploaded ? new Date(obj.uploaded).toISOString() : null;
+    items.push({ id, title: title || "Untitled", createdAt: uploaded, excerpt });
+  }
+
+  items.sort((a, b) => {
+    if (a.createdAt && b.createdAt) return b.createdAt.localeCompare(a.createdAt);
+    if (a.createdAt) return -1;
+    if (b.createdAt) return 1;
+    return (b.id || "").localeCompare(a.id || "");
+  });
+
+  return json({ count: items.length, items });
 }
 
 async function getPage(id, env) {

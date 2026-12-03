@@ -108,6 +108,78 @@ body {
   font-size: 14px;
 }
 
+.admin-hint {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.create-form button[type="button"] {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.create-form button[type="button"]:hover {
+  background: #f3f4f6;
+}
+
+.qa-panel {
+  margin-top: 22px;
+  padding: 16px 18px;
+  background: var(--admin-panel);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.qa-panel h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.qa-block {
+  margin: 8px 0 14px;
+  padding: 10px 12px;
+  background: var(--admin-bg);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.qa-block.is-heading {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.qa-speech {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #374151;
+}
+
+.qa-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.qa-quiet {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.qa-warn {
+  color: #9a3412;
+}
+
 .reader-body {
   min-height: 100vh;
   color: var(--ink);
@@ -190,6 +262,15 @@ body {
   line-height: 1.05;
 }
 
+.page-subline {
+  margin: 12px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(17px, 1.7vw, 22px);
+  line-height: 1.45;
+  color: rgba(33, 29, 24, 0.6);
+}
+
 .reader-hint {
   width: fit-content;
   margin: 18px 0 0;
@@ -198,12 +279,65 @@ body {
   line-height: 1.35;
 }
 
+.resume-bar {
+  margin: 12px 0 0;
+}
+
+.resume-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: rgba(33, 29, 24, 0.06);
+  border: 1px solid rgba(33, 29, 24, 0.12);
+  border-radius: 8px;
+  color: rgba(33, 29, 24, 0.7);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.resume-btn:hover {
+  background: rgba(33, 29, 24, 0.1);
+}
+
 .transcript {
   max-width: 620px;
   margin: clamp(34px, 5vw, 62px) auto 96px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(23px, 2.25vw, 34px);
   line-height: 1.68;
+}
+
+.transcript-block {
+  margin: 0;
+}
+
+.transcript-paragraph {
+  margin: 0 0 1.15em;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+.transcript-heading {
+  margin: 2.4em 0 1em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.transcript-heading::after {
+  content: "";
+  display: block;
+  width: min(33%, 180px);
+  height: 1px;
+  margin-top: 0.9em;
+  background: rgba(33, 29, 24, 0.22);
+}
+
+.transcript-heading:first-child {
+  margin-top: 0;
 }
 
 .word {

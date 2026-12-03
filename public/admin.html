@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Synced Pages Admin</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body class="admin-body">
     <main class="admin-shell">
@@ -17,17 +18,32 @@
 
         <form id="create-form" class="create-form">
           <label for="title">Title</label>
-          <input id="title" name="title" value="A Quiet Page" />
+          <input id="title" name="title" placeholder="Title (required)" required />
+
+          <label for="subline">Subline (optional)</label>
+          <input id="subline" name="subline" placeholder="A quiet line under the title" />
 
           <label for="text">Text</label>
           <textarea id="text" name="text" rows="12">The page should feel calm and deliberate. Each word settles into focus as the voice reaches it, like ink warming on paper.</textarea>
+          <p class="admin-hint">
+            Blank line = new paragraph. Start a line with # for a section heading
+            (a short line with no ending punctuation becomes a heading automatically).
+            Times, numbers, dates and dashes are handled for the voice automatically &mdash;
+            press Preview to see exactly what will be shown and read.
+          </p>
 
-          <button id="submit-button" type="submit">Generate page</button>
+          <div class="admin-actions">
+            <button id="preview-button" type="button">Preview</button>
+            <button id="submit-button" type="submit">Generate page</button>
+          </div>
           <p id="form-status" class="form-status" role="status"></p>
         </form>
+
+        <section id="preview-panel" class="qa-panel" hidden></section>
+        <section id="result-panel" class="qa-panel" hidden></section>
       </section>
     </main>
 
-    <script src="upload.js?v=6"></script>
+    <script src="upload.js?v=8"></script>
   </body>
 </html>
