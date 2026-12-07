@@ -148,6 +148,22 @@ test("money, percent, numbers, abbreviations, symbols", () => {
   assert.match(speechOf("cats & dogs").speechText, /cats and dogs/);
 });
 
+test("FIXTURE: '$9 billion' is spoken as 'nine billion dollars'", () => {
+  const { speechText, notes } = speechOf("It cost $9 billion.");
+  assert.match(speechText, /nine billion dollars/);
+  assert.doesNotMatch(speechText, /dollars billion/);
+  assert.ok(notes.some((n) => n.includes("$9 billion")));
+});
+
+test("money with scales and decimals", () => {
+  assert.match(speechOf("$2.5 billion").speechText, /two point five billion dollars/);
+  assert.match(speechOf("$5k").speechText, /five thousand dollars/);
+  assert.match(speechOf("£3 million").speechText, /three million pounds/);
+  assert.match(speechOf("$1 billion").speechText, /one billion dollars/);
+  assert.match(speechOf("$1,200 trillion").speechText, /one thousand two hundred trillion dollars/);
+  assert.match(speechOf("the $9bn deal").speechText, /nine billion dollars/);
+});
+
 test("FIXTURE: em dashes become a spoken pause and never '--'", () => {
   const { speechText, tokens } = speechOf("She paused—then left.");
   assert.match(speechText, /She paused, then left/);

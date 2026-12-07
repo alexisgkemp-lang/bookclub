@@ -288,14 +288,25 @@ const SPEECH_RULES = [
   },
   {
     name: "money",
-    re: /([£$€])\s?(\d{1,3}(?:,\d{3})+|\d+)(?:[.](\d{1,2}))?\b/g,
+    // "$9 billion" -> "nine billion dollars"; scale words (and their casual
+    // forms bn/k/m) travel with the amount; unit is always plural with a scale
+    re: /([£$€])\s?(\d{1,3}(?:,\d{3})+|\d+(?:[.]\d+)?)(?:\s?((?:hundred|thousand|million|billion|trillion)s?|bn|k|m))?\b/gi,
     toSpeech(m) {
       const unit = m[1] === "£" ? "pound" : m[1] === "€" ? "euro" : "dollar";
-      const amount = Number(m[2].replace(/,/g, ""));
-      const cents = m[3] ? Number(m[3]) : 0;
+      const scale = m[3]
+        ? { hundred: "hundred", thousand: "thousand", million: "million", billion: "billion", trillion: "trillion", bn: "billion", k: "thousand", m: "million" }[m[3].toLowerCase().replace(/s$/, "")]
+        : null;
+      const whole = m[2].split(".")[0].replace(/,/g, "");
+      const frac = m[2].split(".")[1] || "";
+      const amount = Number(whole);
       if (!Number.isFinite(amount)) return null;
-      const main = `${numberToWords(amount)} ${unit}${amount === 1 ? "" : "s"}`;
-      return cents ? `${main} ${under100(cents)}` : main;
+
+      const wholeWords = numberToWords(whole);
+      const decimalWords = frac ? `${wholeWords} point ${frac.split("").map((d) => ONES[Number(d)]).join(" ")}` : wholeWords;
+
+      if (scale) return `${decimalWords} ${scale} ${unit}s`;
+      if (frac.length === 2) return `${wholeWords} ${unit}${amount === 1 ? "" : "s"} ${under100(Number(frac))}`;
+      return `${decimalWords} ${unit}${amount === 1 ? "" : "s"}`;
     }
   },
   {
