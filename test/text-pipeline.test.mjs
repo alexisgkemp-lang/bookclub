@@ -163,6 +163,23 @@ test("standalone spaced dashes are pauses too", () => {
   assert.match(speechOf("wait — really?").speechText, /wait, really/);
 });
 
+test("FIXTURE: headings get a spoken full stop and a hard pause before the body", () => {
+  const { speechText } = speechOf("# The Hour\n\nThe clock struck 2:00 AM.");
+  assert.equal(speechText, 'The Hour.\n<break time="1.2s" />\n\nThe clock struck two a.m.');
+});
+
+test("blocks without ending punctuation get a spoken stop too", () => {
+  const long = "This paragraph is long enough that the auto heading rule cannot mistake it for a heading and it just stops";
+  const { speechText } = speechOf(`# T\n\n${long}`);
+  assert.ok(speechText.startsWith('T.\n<break time="1.2s" />'), `heading not stopped: ${JSON.stringify(speechText.slice(0, 30))}`);
+  assert.ok(speechText.endsWith(`${long}.`), `paragraph not stopped: ${JSON.stringify(speechText.slice(-30))}`);
+});
+
+test("body paragraphs flow naturally (no hard break between them)", () => {
+  const { speechText } = speechOf("First paragraph here.\n\nSecond paragraph here.");
+  assert.equal(speechText, "First paragraph here.\n\nSecond paragraph here.");
+});
+
 // ── tokens + lookup ──────────────────────────────────────────────────────
 
 test("lookup strips punctuation for the dictionary", () => {

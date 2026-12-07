@@ -355,12 +355,31 @@ function splitDisplayToken(word) {
 
 function joinSpeechParts(parts) {
   let out = "";
-  for (const p of parts) {
+  for (let p of parts) {
     if (!p) continue;
     if (!out) { out = p; continue; }
+    // never double up the same punctuation ("a.m." + ".)" stays "a.m.)")
+    while (p.length && /[.,;:!?…]/.test(p[0]) && out.endsWith(p[0])) {
+      p = p.slice(1);
+    }
+    if (!p) continue;
     out += (/^[.,;:!?…)\]"”’]/.test(p) ? "" : " ") + p;
   }
   return out;
+}
+
+// A heading has no ending punctuation by definition, so the voice runs straight
+// on into the body (measured: comma intonation + 0.3s silence). Every block's
+// speech gets a sentence stop, and section boundaries get an explicit SSML
+// break = falling closure + ~1.5s of silence (Scribe-measured). Display text
+// is untouched. ElevenLabs' alignment covers the break tag characters exactly
+// as sent, so the token mapping is unaffected.
+const SPEECH_STOP = /[.!?…][^\p{L}\p{N}]*$/u;
+const HEADING_BREAK = '<break time="1.2s" />';
+
+function closeSentence(speech) {
+  if (!speech || SPEECH_STOP.test(speech)) return speech;
+  return `${speech}.`;
 }
 
 export function applySpeechRules(text) {
@@ -492,7 +511,17 @@ export function buildSpeech(blocks) {
     blockSpeech.push(joinSpeechParts(blockTokens.map((t) => t.speech)));
   });
 
-  const speechText = blockSpeech.join("\n\n");
+  // section boundaries (either side is a heading) get the explicit pause;
+  // body paragraphs keep their natural sentence flow
+  let speechText = "";
+  blocks.forEach((block, i) => {
+    const speech = closeSentence(blockSpeech[i]);
+    if (i > 0) {
+      const sectionBoundary = block.type === "heading" || blocks[i - 1].type === "heading";
+      speechText += sectionBoundary ? `\n${HEADING_BREAK}\n\n` : "\n\n";
+    }
+    speechText += speech;
+  });
 
   // exact char ranges inside speechText (strategy A)
   let pos = 0;
