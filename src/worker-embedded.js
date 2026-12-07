@@ -979,10 +979,11 @@ async function buildSpeechPage(env, rawText, title, subline, voiceId) {
     return { error: "Nothing readable was found in the text.", status: 400 };
   }
 
+  const modelId = env.ELEVENLABS_MODEL_ID || "eleven_v4_turbo";
   const eleven = await createSpeechWithTimestamps({
     apiKey: env.ELEVENLABS_API_KEY,
     voiceId,
-    modelId: env.ELEVENLABS_MODEL_ID || "eleven_multilingual_v2",
+    modelId,
     text: speechText // the voice reads the normalized text; the page shows `display`
   });
 
@@ -995,6 +996,7 @@ async function buildSpeechPage(env, rawText, title, subline, voiceId) {
   }
 
   const qa = {
+    model: modelId,
     strategy: mapped.report.strategy,
     timedTokens: mapped.report.timedTokens,
     totalTokens: mapped.report.totalTokens,
@@ -1301,7 +1303,7 @@ async function generateStudySpeech(request, env) {
   const eleven = await createSpeechWithTimestamps({
     apiKey: env.ELEVENLABS_API_KEY,
     voiceId,
-    modelId: env.ELEVENLABS_MODEL_ID || "eleven_turbo_v2_5",
+    modelId: env.ELEVENLABS_MODEL_ID || "eleven_v4_turbo",
     text
   });
 
