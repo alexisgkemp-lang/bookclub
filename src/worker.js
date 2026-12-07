@@ -3,7 +3,7 @@ const JSON_HEADERS = {
   "cache-control": "no-store"
 };
 
-import { buildPage, typographize, mapAlignment } from "./text-pipeline.mjs";
+import { buildPage, typographize, mapAlignment, mapWordsToTokens } from "./text-pipeline.mjs";
 
 const FIVE_MINUTES_SECONDS = 300;
 const ONE_YEAR_SECONDS = 31536000;
@@ -185,10 +185,16 @@ async function buildSpeechPage(env, rawText, title, subline, voice) {
 
   const audio = base64ToBytes(eleven.audio_base64);
 
-  // map the voice's timings back onto the display tokens — never assumed 1:1
-  let mapped = mapAlignment(eleven.alignment, speechText, tokens);
-  if (!mapped.ok && eleven.normalized_alignment) {
-    mapped = mapAlignment(eleven.normalized_alignment, speechText, tokens);
+  // Timings come from the AUDIO itself (Scribe ground truth): synthesis
+  // alignments can compress pauses and drift after section breaks (measured:
+  // one voice highlighted up to 0.44s early per break). The synthesis
+  // alignment is only the fallback when Scribe is unavailable.
+  let mapped = await mapAudioTimings(env, audio, speechText, tokens);
+  if (!mapped.ok) {
+    mapped = mapAlignment(eleven.alignment, speechText, tokens);
+    if (!mapped.ok && eleven.normalized_alignment) {
+      mapped = mapAlignment(eleven.normalized_alignment, speechText, tokens);
+    }
   }
 
   const qa = {
@@ -264,11 +270,13 @@ async function generatePage(request, env, origin) {
   }
 
   const id = crypto.randomUUID().slice(0, 8);
+  const now = new Date().toISOString();
   const page = {
     id,
     ...built.page,
     audioUrl: `/api/audio/${id}`,
-    createdAt: new Date().toISOString()
+    createdAt: now,
+    updatedAt: now
   };
 
   await env.PAGES_BUCKET.put(`items/${id}/audio.mp3`, built.audio, {
@@ -699,6 +707,47 @@ async function createSpeechWithTimestamps({ apiKey, voiceId, modelId, text }) {
   }
 
   return response.json();
+}
+
+// Word timings measured from the generated audio itself via Scribe — what
+// will actually play, so the karaoke can never drift from the sound.
+async function mapAudioTimings(env, audio, speechText, tokens) {
+  const words = await scribeWordTimings(env, audio);
+  if (!words.length) {
+    return {
+      ok: false,
+      tokens,
+      report: { strategy: null, timedTokens: 0, totalTokens: tokens.length, monotonic: true },
+      warnings: []
+    };
+  }
+  return mapWordsToTokens(words, speechText, tokens, "audio");
+}
+
+async function scribeWordTimings(env, audio) {
+  const key = env.ELEVENLABS_API_KEY;
+  if (!key) return [];
+
+  for (const model of ["scribe_v3", "scribe_v1"]) {
+    try {
+      const form = new FormData();
+      form.append("model_id", model);
+      form.append("file", new Blob([audio], { type: "audio/mpeg" }), "audio.mp3");
+      const res = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
+        method: "POST",
+        headers: { "xi-api-key": key },
+        body: form
+      });
+      const data = await res.json();
+      if (!res.ok) continue;
+      return (data.words || [])
+        .filter((w) => w.type !== "spacing" && Number.isFinite(w.start))
+        .map((w) => ({ word: w.text, start: w.start, end: Number.isFinite(w.end) ? w.end : w.start + 0.2 }));
+    } catch {
+      // try the next model
+    }
+  }
+  return [];
 }
 
 async function listPages(env) {

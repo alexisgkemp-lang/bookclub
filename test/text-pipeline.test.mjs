@@ -9,6 +9,7 @@ import {
   buildSpeech,
   buildPage,
   mapAlignment,
+  mapWordsToTokens,
   numberToWords,
   ordinalToWords,
   yearToWords
@@ -241,6 +242,40 @@ test("word-level fallback maps when spacing drifts", () => {
   for (const tok of result.tokens) {
     assert.ok(Number.isFinite(tok.start) && Number.isFinite(tok.end), `bad timing for ${tok.word}`);
   }
+});
+
+test("FIXTURE: audio ground-truth timings map onto the tokens", () => {
+  // Scribe writes digits where our speech text has words — both dialects must
+  // match with NO interpolation fallback (the regression: "2:00" vs "two")
+  const { tokens } = speechOf("The clock struck 2:00 AM and 50% left on the 19th of 1984.");
+  const heard = ["The", "clock", "struck", "2:00", "a.m.,", "and", "50%", "left", "on", "the", "19th", "of", "1984."];
+  const words = heard.map((word, i) => ({ word, start: i * 0.4, end: i * 0.4 + 0.3 }));
+  const result = mapWordsToTokens(words, "", tokens, "audio");
+  assert.equal(result.ok, true);
+  assert.equal(result.report.strategy, "audio");
+  assert.equal(result.warnings.filter((w) => w.includes("interpolation")).length, 0,
+    `unexpected interpolations: ${JSON.stringify(result.warnings)}`);
+  const twoTok = result.tokens.find((t) => t.word === "2:00");
+  const amTok = result.tokens.find((t) => t.word === "AM");
+  const pctTok = result.tokens.find((t) => t.word === "50%");
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  assert.ok(twoTok && near(twoTok.start, 1.2) && near(twoTok.end, 1.5), JSON.stringify(twoTok));
+  assert.ok(amTok && near(amTok.start, 1.6), JSON.stringify(amTok));
+  assert.ok(pctTok && near(pctTok.start, 2.4) && near(pctTok.end, 2.7), JSON.stringify(pctTok));
+});
+
+test("hyphen compounds match across transcription spellings", () => {
+  const { tokens } = speechOf("She was thirty-three in a navy-blue coat.");
+  const heard = ["She", "was", "33", "in", "a", "navy", "blue", "coat."];
+  const words = heard.map((word, i) => ({ word, start: i * 0.4, end: i * 0.4 + 0.3 }));
+  const result = mapWordsToTokens(words, "", tokens, "audio");
+  assert.equal(result.ok, true);
+  assert.equal(result.warnings.filter((w) => w.includes("interpolation")).length, 0,
+    `unexpected interpolations: ${JSON.stringify(result.warnings)}`);
+  const thirtyThree = result.tokens.find((t) => t.word === "thirty-three");
+  const navy = result.tokens.find((t) => t.word === "navy-blue");
+  assert.ok(thirtyThree && Math.abs(thirtyThree.start - 0.8) < 1e-9, JSON.stringify(thirtyThree));
+  assert.ok(navy && Math.abs(navy.start - 2.0) < 1e-9, JSON.stringify(navy));
 });
 
 test("garbage alignment fails loudly instead of shipping broken sync", () => {

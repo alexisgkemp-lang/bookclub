@@ -52,7 +52,10 @@ async function init() {
     sublineEl.textContent = page.subline;
     sublineEl.hidden = false;
   }
-  audio.src = page.audioUrl;
+  // re-records replace the audio under the same URL, and browsers cache that
+  // URL immutably for a year — version it so a page can never play a stale
+  // take against fresh timings
+  audio.src = page.updatedAt ? `${page.audioUrl}?v=${encodeURIComponent(page.updatedAt)}` : page.audioUrl;
   renderTranscript(page);
   playButton.disabled = false;
   pauseButton.disabled = true;

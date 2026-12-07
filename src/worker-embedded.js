@@ -31,7 +31,7 @@ const STATIC_ASSETS = {
   "/play.html": {
     "contentType": "text/html; charset=utf-8",
     "revalidate": true,
-    "body": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\r\n    <title>Atomic Reading</title>\r\n    <link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap\" />\r\n    <link rel=\"stylesheet\" href=\"styles.css?v=10\" />\r\n  </head>\r\n  <body class=\"reader-body\">\r\n    <main class=\"reader-shell\">\r\n      <section class=\"reader-page\">\r\n        <div id=\"marginalia-layer\" class=\"marginalia-layer\" aria-hidden=\"true\"></div>\r\n\r\n        <header class=\"reader-header\">\r\n          <div class=\"reader-top\">\r\n            <p class=\"reader-eyebrow\">Atomic &middot; Reading</p>\r\n            <a class=\"reader-back\" href=\"https://atomic.community\">&larr; atomic.community</a>\r\n          </div>\r\n          <div>\r\n            <h1 id=\"page-title\">Loading...</h1>\r\n            <p id=\"page-subline\" class=\"page-subline\" hidden></p>\r\n          </div>\r\n        </header>\r\n\r\n        <p class=\"reader-hint\">Tap a word to check its meaning.</p>\r\n\r\n        <div id=\"resume-bar\" class=\"resume-bar\" hidden></div>\r\n\r\n        <article id=\"transcript\" class=\"transcript\" aria-label=\"Synced transcript\"></article>\r\n\r\n        <footer class=\"player-bar\">\r\n          <div class=\"transport-controls\">\r\n            <button id=\"play-button\" class=\"play-button\" aria-label=\"Play\" disabled>\r\n              <span class=\"play-icon\" aria-hidden=\"true\"></span>\r\n            </button>\r\n            <button id=\"pause-button\" class=\"pause-button\" aria-label=\"Pause\" disabled>\r\n              <span class=\"pause-icon\" aria-hidden=\"true\"></span>\r\n            </button>\r\n          </div>\r\n          <div class=\"timeline\">\r\n            <div id=\"progress\" class=\"progress\"></div>\r\n          </div>\r\n          <span id=\"time-label\" class=\"time-label\">0:00</span>\r\n          <audio id=\"audio\" preload=\"auto\"></audio>\r\n        </footer>\r\n\r\n        <section id=\"word-sheet\" class=\"word-sheet\" aria-live=\"polite\">\r\n          <div class=\"word-sheet-handle\"></div>\r\n          <div class=\"word-sheet-top\">\r\n            <div class=\"word-sheet-heading\">\r\n              <div class=\"language-pill\">\r\n                <span aria-hidden=\"true\">Translation</span>\r\n                <select id=\"language-select\" class=\"language-select\" aria-label=\"Translation language\">\r\n                  <option>Turkish</option>\r\n                  <option>Spanish</option>\r\n                  <option>French</option>\r\n                  <option>Italian</option>\r\n                  <option>German</option>\r\n                  <option>Portuguese</option>\r\n                  <option>Arabic</option>\r\n                  <option>Chinese</option>\r\n                  <option>Japanese</option>\r\n                  <option>Korean</option>\r\n                  <option>Polish</option>\r\n                  <option>Russian</option>\r\n                </select>\r\n              </div>\r\n              <h2 id=\"sheet-word\">Choose a word</h2>\r\n            </div>\r\n            <button id=\"sheet-close\" class=\"sheet-close\" aria-label=\"Close word help\">&times;</button>\r\n          </div>\r\n\r\n          <div id=\"sheet-content\" class=\"sheet-content\">\r\n            <p>Select your language, then tap any word for a definition and translation.</p>\r\n          </div>\r\n        </section>\r\n      </section>\r\n    </main>\r\n\r\n    <script src=\"play.js?v=9\"></script>\r\n  </body>\r\n</html>\r\n"
+    "body": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\r\n    <title>Atomic Reading</title>\r\n    <link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap\" />\r\n    <link rel=\"stylesheet\" href=\"styles.css?v=10\" />\r\n  </head>\r\n  <body class=\"reader-body\">\r\n    <main class=\"reader-shell\">\r\n      <section class=\"reader-page\">\r\n        <div id=\"marginalia-layer\" class=\"marginalia-layer\" aria-hidden=\"true\"></div>\r\n\r\n        <header class=\"reader-header\">\r\n          <div class=\"reader-top\">\r\n            <p class=\"reader-eyebrow\">Atomic &middot; Reading</p>\r\n            <a class=\"reader-back\" href=\"https://atomic.community\">&larr; atomic.community</a>\r\n          </div>\r\n          <div>\r\n            <h1 id=\"page-title\">Loading...</h1>\r\n            <p id=\"page-subline\" class=\"page-subline\" hidden></p>\r\n          </div>\r\n        </header>\r\n\r\n        <p class=\"reader-hint\">Tap a word to check its meaning.</p>\r\n\r\n        <div id=\"resume-bar\" class=\"resume-bar\" hidden></div>\r\n\r\n        <article id=\"transcript\" class=\"transcript\" aria-label=\"Synced transcript\"></article>\r\n\r\n        <footer class=\"player-bar\">\r\n          <div class=\"transport-controls\">\r\n            <button id=\"play-button\" class=\"play-button\" aria-label=\"Play\" disabled>\r\n              <span class=\"play-icon\" aria-hidden=\"true\"></span>\r\n            </button>\r\n            <button id=\"pause-button\" class=\"pause-button\" aria-label=\"Pause\" disabled>\r\n              <span class=\"pause-icon\" aria-hidden=\"true\"></span>\r\n            </button>\r\n          </div>\r\n          <div class=\"timeline\">\r\n            <div id=\"progress\" class=\"progress\"></div>\r\n          </div>\r\n          <span id=\"time-label\" class=\"time-label\">0:00</span>\r\n          <audio id=\"audio\" preload=\"auto\"></audio>\r\n        </footer>\r\n\r\n        <section id=\"word-sheet\" class=\"word-sheet\" aria-live=\"polite\">\r\n          <div class=\"word-sheet-handle\"></div>\r\n          <div class=\"word-sheet-top\">\r\n            <div class=\"word-sheet-heading\">\r\n              <div class=\"language-pill\">\r\n                <span aria-hidden=\"true\">Translation</span>\r\n                <select id=\"language-select\" class=\"language-select\" aria-label=\"Translation language\">\r\n                  <option>Turkish</option>\r\n                  <option>Spanish</option>\r\n                  <option>French</option>\r\n                  <option>Italian</option>\r\n                  <option>German</option>\r\n                  <option>Portuguese</option>\r\n                  <option>Arabic</option>\r\n                  <option>Chinese</option>\r\n                  <option>Japanese</option>\r\n                  <option>Korean</option>\r\n                  <option>Polish</option>\r\n                  <option>Russian</option>\r\n                </select>\r\n              </div>\r\n              <h2 id=\"sheet-word\">Choose a word</h2>\r\n            </div>\r\n            <button id=\"sheet-close\" class=\"sheet-close\" aria-label=\"Close word help\">&times;</button>\r\n          </div>\r\n\r\n          <div id=\"sheet-content\" class=\"sheet-content\">\r\n            <p>Select your language, then tap any word for a definition and translation.</p>\r\n          </div>\r\n        </section>\r\n      </section>\r\n    </main>\r\n\r\n    <script src=\"play.js?v=10\"></script>\r\n  </body>\r\n</html>\r\n"
   },
   "/daily.html": {
     "contentType": "text/html; charset=utf-8",
@@ -61,7 +61,7 @@ const STATIC_ASSETS = {
   },
   "/play.js": {
     "contentType": "text/javascript; charset=utf-8",
-    "body": "const params = new URLSearchParams(window.location.search);\r\nconst pageId = params.get(\"id\");\r\nconst fresh = params.get(\"fresh\");\r\n\r\nconst title = document.querySelector(\"#page-title\");\r\nconst sublineEl = document.querySelector(\"#page-subline\");\r\nconst transcript = document.querySelector(\"#transcript\");\r\nconst resumeBar = document.querySelector(\"#resume-bar\");\r\nconst audio = document.querySelector(\"#audio\");\r\nconst playButton = document.querySelector(\"#play-button\");\r\nconst pauseButton = document.querySelector(\"#pause-button\");\r\nconst progress = document.querySelector(\"#progress\");\r\nconst timeLabel = document.querySelector(\"#time-label\");\r\nconst marginaliaLayer = document.querySelector(\"#marginalia-layer\");\r\nconst wordSheet = document.querySelector(\"#word-sheet\");\r\nconst sheetWord = document.querySelector(\"#sheet-word\");\r\nconst sheetContent = document.querySelector(\"#sheet-content\");\r\nconst sheetClose = document.querySelector(\"#sheet-close\");\r\nconst languageSelect = document.querySelector(\"#language-select\");\r\n\r\nlet wordSpans = [];\r\nlet syncFrame = null;\r\nlet marginaliaTimer = null;\r\nlet marginaliaShown = false;\r\nlet lastAutoScrollAt = 0;\r\nlet lastSavedIndex = -1;\r\nconst definitionCache = new Map();\r\n\r\ninit();\r\n\r\nlanguageSelect.value = localStorage.getItem(\"readerTargetLanguage\") || \"Turkish\";\r\n\r\nasync function init() {\r\n  if (!pageId) {\r\n    title.textContent = \"Page not found\";\r\n    transcript.textContent = \"This reading page is missing its ID.\";\r\n    return;\r\n  }\r\n\r\n  // ?fresh=1 busts the 5-minute page cache right after an edit\r\n  const response = await fetch(`/api/pages/${encodeURIComponent(pageId)}${fresh ? `?fresh=${Date.now()}` : \"\"}`);\r\n  const page = await response.json();\r\n\r\n  if (!response.ok) {\r\n    title.textContent = \"Page not found\";\r\n    transcript.textContent = page.error || \"The reading page could not be loaded.\";\r\n    return;\r\n  }\r\n\r\n  title.textContent = page.title;\r\n  if (page.subline) {\r\n    sublineEl.textContent = page.subline;\r\n    sublineEl.hidden = false;\r\n  }\r\n  audio.src = page.audioUrl;\r\n  renderTranscript(page);\r\n  playButton.disabled = false;\r\n  pauseButton.disabled = true;\r\n}\r\n\r\nfunction renderTranscript(page) {\r\n  transcript.textContent = \"\";\r\n  wordSpans = [];\r\n  const words = page.words || [];\r\n\r\n  if (page.blocks && page.blocks.length) {\r\n    // v2 pages: real structure — headings and paragraphs, words inside\r\n    let blockEl = null;\r\n    let currentBlock = -1;\r\n\r\n    words.forEach((item, index) => {\r\n      const blockIndex = Number.isInteger(item.block) ? item.block : 0;\r\n      if (blockIndex !== currentBlock) {\r\n        currentBlock = blockIndex;\r\n        const block = page.blocks[blockIndex] || { type: \"paragraph\" };\r\n        blockEl = document.createElement(block.type === \"heading\" ? \"h2\" : \"p\");\r\n        blockEl.className = block.type === \"heading\"\r\n          ? \"transcript-block transcript-heading\"\r\n          : \"transcript-block transcript-paragraph\";\r\n        transcript.append(blockEl);\r\n      }\r\n\r\n      blockEl.append(makeWordSpan(item, index));\r\n      const next = words[index + 1];\r\n      const nextBlock = next && Number.isInteger(next.block) ? next.block : currentBlock;\r\n      if (next && nextBlock === currentBlock && !next.glued) {\r\n        blockEl.append(document.createTextNode(\" \"));\r\n      }\r\n    });\r\n    return;\r\n  }\r\n\r\n  // legacy pages: one flat stream of words\r\n  words.forEach((item, index) => {\r\n    transcript.append(makeWordSpan(item, index));\r\n    if (index < words.length - 1) {\r\n      transcript.append(document.createTextNode(\" \"));\r\n    }\r\n  });\r\n}\r\n\r\nfunction makeWordSpan(item, index) {\r\n  const span = document.createElement(\"span\");\r\n  span.className = \"word\";\r\n  span.textContent = item.word;\r\n  span.dataset.start = item.start;\r\n  span.dataset.end = item.end;\r\n  span.dataset.index = index;\r\n  if (item.lookup) span.dataset.lookup = item.lookup;\r\n  if (item.glued) span.dataset.glued = \"1\";\r\n  span.tabIndex = 0;\r\n  span.setAttribute(\"role\", \"button\");\r\n  span.addEventListener(\"click\", () => openWordHelp(span));\r\n  span.addEventListener(\"keydown\", (event) => {\r\n    if (event.key === \"Enter\" || event.key === \" \") {\r\n      event.preventDefault();\r\n      openWordHelp(span);\r\n    }\r\n  });\r\n  wordSpans.push(span);\r\n  return span;\r\n}\r\n\r\nplayButton.addEventListener(\"click\", async () => {\r\n  await audio.play();\r\n});\r\n\r\nsheetClose.addEventListener(\"click\", () => {\r\n  wordSheet.classList.remove(\"is-open\");\r\n});\r\n\r\nlanguageSelect.addEventListener(\"change\", () => {\r\n  localStorage.setItem(\"readerTargetLanguage\", languageSelect.value);\r\n});\r\n\r\npauseButton.addEventListener(\"click\", () => {\r\n  audio.pause();\r\n});\r\n\r\naudio.addEventListener(\"play\", () => {\r\n  playButton.disabled = true;\r\n  pauseButton.disabled = false;\r\n  startSyncLoop();\r\n  scheduleMarginalia();\r\n});\r\n\r\naudio.addEventListener(\"pause\", () => {\r\n  playButton.disabled = false;\r\n  pauseButton.disabled = true;\r\n  stopSyncLoop();\r\n  clearMarginaliaTimer();\r\n});\r\n\r\naudio.addEventListener(\"timeupdate\", syncWords);\r\naudio.addEventListener(\"ended\", () => {\r\n  stopSyncLoop();\r\n  syncWords();\r\n});\r\n\r\nfunction startSyncLoop() {\r\n  stopSyncLoop();\r\n\r\n  const tick = () => {\r\n    syncWords();\r\n    syncFrame = requestAnimationFrame(tick);\r\n  };\r\n\r\n  syncFrame = requestAnimationFrame(tick);\r\n}\r\n\r\nfunction stopSyncLoop() {\r\n  if (syncFrame !== null) {\r\n    cancelAnimationFrame(syncFrame);\r\n    syncFrame = null;\r\n  }\r\n}\r\n\r\nfunction scheduleMarginalia() {\r\n  if (marginaliaShown) return;\r\n\r\n  clearMarginaliaTimer();\r\n  marginaliaTimer = window.setTimeout(() => {\r\n    marginaliaShown = true;\r\n    showMarginalia();\r\n  }, 1000);\r\n}\r\n\r\nfunction clearMarginaliaTimer() {\r\n  if (marginaliaTimer !== null) {\r\n    window.clearTimeout(marginaliaTimer);\r\n    marginaliaTimer = null;\r\n  }\r\n}\r\n\r\nfunction showMarginalia() {\r\n  if (!marginaliaLayer) return;\r\n\r\n  const item = document.createElement(\"div\");\r\n  item.className = \"marginalia marginalia-letter\";\r\n  item.innerHTML = letterDoodleSvg();\r\n  marginaliaLayer.append(item);\r\n  item.addEventListener(\"animationend\", () => item.remove(), { once: true });\r\n}\r\n\r\nfunction letterDoodleSvg() {\r\n  return `\r\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" role=\"img\" aria-label=\"Ink doodle sealed letter\">\r\n      <g fill=\"none\" stroke=\"#1f1c18\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n        <path d=\"M24.5 42.5c12.5-2.2 63.2-2.1 79.6.4 1.8 10.8 1.4 35.4-.5 46.8-17.1 2.2-61.2 2.5-79.5-.3-1.5-12.6-1.9-34.8.4-46.9z\" stroke-width=\"1.75\"/>\r\n        <path d=\"M26.2 41.1c17.9.8 54.4-1.1 76.3 1.4\" stroke-width=\".75\" opacity=\".65\"/>\r\n        <path d=\"M23.1 45.6c-.9 11.1-1 27.8.7 41.1\" stroke-width=\".75\" opacity=\".55\"/>\r\n        <path d=\"M105.4 46.4c.8 12.1.3 27.6-1.4 40.8\" stroke-width=\".75\" opacity=\".55\"/>\r\n        <path d=\"M27.6 45.2c9.8 7.3 23.7 18.2 36.4 26.7 12.9-8.7 27.2-20.2 37.2-27.1\" stroke-width=\"1.45\"/>\r\n        <path d=\"M29.3 47.4c11.7 9.2 23.2 17.8 34.1 24.9\" stroke-width=\".7\" opacity=\".52\"/>\r\n        <path d=\"M98.8 48c-10.2 8.1-21.3 16.3-33.1 24\" stroke-width=\".7\" opacity=\".5\"/>\r\n        <path d=\"M27.9 86.5c7.5-6.7 16.8-14.7 27.1-24.2\" stroke-width=\"1.2\"/>\r\n        <path d=\"M100.7 86.9c-7.9-7.1-17.4-15.2-27.4-24.5\" stroke-width=\"1.2\"/>\r\n        <path d=\"M31.4 86.4c7-5.8 14.3-12 22.1-19.3\" stroke-width=\".65\" opacity=\".45\"/>\r\n        <path d=\"M97.1 86.1c-6.7-5.7-14.1-12-22.4-19.6\" stroke-width=\".65\" opacity=\".45\"/>\r\n        <path d=\"M57.8 70.2c.8-5.8 7.3-9.7 12.2-6.2 4.8 3.4 4.8 11.2-.3 14.6-5.1 3.5-12.7-1.2-11.9-8.4z\" fill=\"#b24a3c\" stroke=\"#1f1c18\" stroke-width=\"1.1\"/>\r\n        <path d=\"M59.2 69.3c1.6-3.9 6.6-6.2 10.1-3.8\" stroke-width=\".55\" opacity=\".55\"/>\r\n        <path d=\"M61.5 71.2c2.5 1.8 5.1 1.7 7.4-.2\" stroke=\"#783229\" stroke-width=\".85\"/>\r\n        <path d=\"M62.8 75.4c1.6.8 3.7.7 5.5-.3\" stroke=\"#783229\" stroke-width=\".65\"/>\r\n        <path d=\"M38.5 34.1c3.4-2.5 8.1-3.1 12.2-1.1\" stroke-width=\"1.05\"/>\r\n        <path d=\"M41.1 31.1c2.2-.7 4.8-.8 7.1-.1\" stroke-width=\".55\" opacity=\".62\"/>\r\n        <path d=\"M80.4 97.9c5.8 2.4 12.1 1.5 17.2-2.4\" stroke-width=\"1.05\"/>\r\n        <path d=\"M84.1 101.5c3.7.8 7.2.1 10.3-1.6\" stroke-width=\".55\" opacity=\".62\"/>\r\n        <path d=\"M35.8 55.1l4.1-2.5\" stroke-width=\".55\" opacity=\".42\"/>\r\n        <path d=\"M43.5 60.6l3.8-2.4\" stroke-width=\".55\" opacity=\".38\"/>\r\n        <path d=\"M88.7 58.7l3.7-2.5\" stroke-width=\".55\" opacity=\".36\"/>\r\n        <path d=\"M32.6 76.8l3.1-2.7\" stroke-width=\".5\" opacity=\".32\"/>\r\n        <path d=\"M94.2 76.7l-3.1-2.8\" stroke-width=\".5\" opacity=\".32\"/>\r\n      </g>\r\n    </svg>\r\n  `;\r\n}\r\n\r\nfunction syncWords() {\r\n  const time = audio.currentTime;\r\n  let currentSpan = null;\r\n\r\n  wordSpans.forEach((span) => {\r\n    const start = Number(span.dataset.start);\r\n    const end = Number(span.dataset.end);\r\n    const isCurrent = time >= start && time <= end;\r\n    span.classList.toggle(\"spoken\", time >= start);\r\n    span.classList.toggle(\"current\", isCurrent);\r\n\r\n    if (isCurrent) {\r\n      currentSpan = span;\r\n    }\r\n  });\r\n\r\n  if (currentSpan && !audio.paused) {\r\n    maybeAutoScroll(currentSpan);\r\n    saveProgress(Number(currentSpan.dataset.index));\r\n  }\r\n\r\n  progress.style.width = `${Math.min(100, (time / audio.duration) * 100 || 0)}%`;\r\n  timeLabel.textContent = formatTime(time);\r\n}\r\n\r\nfunction maybeAutoScroll(span) {\r\n  const now = performance.now();\r\n  if (now - lastAutoScrollAt < 900) return;\r\n\r\n  const rect = span.getBoundingClientRect();\r\n  const lowerFold = window.innerHeight * 0.68;\r\n  const upperComfort = window.innerHeight * 0.22;\r\n\r\n  if (rect.bottom > lowerFold || rect.top < upperComfort) {\r\n    lastAutoScrollAt = now;\r\n    const targetTop = window.scrollY + rect.top - window.innerHeight * 0.42;\r\n    window.scrollTo({\r\n      top: Math.max(0, targetTop),\r\n      behavior: \"smooth\"\r\n    });\r\n  }\r\n}\r\n\r\nasync function openWordHelp(span) {\r\n  const word = span.dataset.lookup || span.textContent.trim().replace(/^[^\\p{L}\\p{N}'’]+|[^\\p{L}\\p{N}'’]+$/gu, \"\");\r\n  const targetLanguage = languageSelect.value;\r\n  localStorage.setItem(\"readerTargetLanguage\", targetLanguage);\r\n  wordSheet.classList.add(\"is-open\");\r\n  sheetWord.textContent = word;\r\n  sheetContent.innerHTML = \"<p>Looking that up...</p>\";\r\n\r\n  const context = getWordContext(Number(span.dataset.index));\r\n  const cacheKey = `${targetLanguage}:${word}:${context}`;\r\n\r\n  if (definitionCache.has(cacheKey)) {\r\n    renderWordHelp(definitionCache.get(cacheKey));\r\n    return;\r\n  }\r\n\r\n  try {\r\n    const response = await fetch(\"/api/define\", {\r\n      method: \"POST\",\r\n      headers: { \"content-type\": \"application/json\" },\r\n      body: JSON.stringify({ word, context, targetLanguage })\r\n    });\r\n    const data = await response.json();\r\n\r\n    if (!response.ok) {\r\n      throw new Error(data.error || \"Could not load the definition.\");\r\n    }\r\n\r\n    definitionCache.set(cacheKey, data);\r\n    renderWordHelp(data);\r\n  } catch (error) {\r\n    sheetContent.innerHTML = `<p>${escapeHtml(error.message)}</p>`;\r\n  }\r\n}\r\n\r\nfunction getWordContext(index) {\r\n  const start = Math.max(0, index - 8);\r\n  const end = Math.min(wordSpans.length, index + 9);\r\n  return wordSpans.slice(start, end)\r\n    .map((span, i) => (i && span.dataset.glued ? span.textContent : (i ? \" \" : \"\") + span.textContent))\r\n    .join(\"\");\r\n}\r\n\r\nfunction renderWordHelp(data) {\r\n  sheetContent.innerHTML = `\r\n    <div class=\"definition-card\">\r\n      <p class=\"definition-line\">${escapeHtml(data.definition)}</p>\r\n      <p class=\"translation-line\">${escapeHtml(data.translation)}</p>\r\n      <p class=\"example-line\">${escapeHtml(data.example)}</p>\r\n    </div>\r\n  `;\r\n}\r\n\r\nfunction escapeHtml(value) {\r\n  return String(value || \"\").replace(/[&<>\"']/g, (char) => ({\r\n    \"&\": \"&amp;\",\r\n    \"<\": \"&lt;\",\r\n    \">\": \"&gt;\",\r\n    '\"': \"&quot;\",\r\n    \"'\": \"&#039;\"\r\n  })[char]);\r\n}\r\n\r\nfunction formatTime(seconds) {\r\n  const safeSeconds = Number.isFinite(seconds) ? seconds : 0;\r\n  const mins = Math.floor(safeSeconds / 60);\r\n  const secs = Math.floor(safeSeconds % 60).toString().padStart(2, \"0\");\r\n  return `${mins}:${secs}`;\r\n}\r\n\r\n// ── Save / Restore progress ──\r\n\r\nfunction saveProgress(wordIndex) {\r\n  if (!pageId || wordIndex === lastSavedIndex) return;\r\n  if (wordIndex < 3) return; // don't save very start\r\n  lastSavedIndex = wordIndex;\r\n  localStorage.setItem(`reading_progress_${pageId}`, JSON.stringify({\r\n    wordIndex,\r\n    timestamp: Date.now()\r\n  }));\r\n}\r\n\r\nfunction getSavedProgress() {\r\n  if (!pageId) return null;\r\n  try {\r\n    const raw = localStorage.getItem(`reading_progress_${pageId}`);\r\n    if (!raw) return null;\r\n    const data = JSON.parse(raw);\r\n    if (!data.wordIndex || data.wordIndex < 1) return null;\r\n    return data;\r\n  } catch {\r\n    return null;\r\n  }\r\n}\r\n\r\nfunction resumeFromProgress(wordIndex) {\r\n  if (wordIndex < 1 || wordIndex >= wordSpans.length) return;\r\n  const target = wordSpans[wordIndex];\r\n  if (!target) return;\r\n\r\n  // Mark all previous words as spoken\r\n  for (let i = 0; i < wordIndex; i++) {\r\n    wordSpans[i].classList.add(\"spoken\");\r\n  }\r\n\r\n  // Seek audio to the target word's start time\r\n  const start = Number(target.dataset.start);\r\n  if (Number.isFinite(start)) {\r\n    audio.currentTime = start;\r\n  }\r\n\r\n  // Sync words immediately so the current word is highlighted\r\n  syncWords();\r\n\r\n  // Scroll to the word\r\n  setTimeout(() => {\r\n    target.scrollIntoView({ behavior: \"smooth\", block: \"center\" });\r\n  }, 100);\r\n}\r\n"
+    "body": "const params = new URLSearchParams(window.location.search);\r\nconst pageId = params.get(\"id\");\r\nconst fresh = params.get(\"fresh\");\r\n\r\nconst title = document.querySelector(\"#page-title\");\r\nconst sublineEl = document.querySelector(\"#page-subline\");\r\nconst transcript = document.querySelector(\"#transcript\");\r\nconst resumeBar = document.querySelector(\"#resume-bar\");\r\nconst audio = document.querySelector(\"#audio\");\r\nconst playButton = document.querySelector(\"#play-button\");\r\nconst pauseButton = document.querySelector(\"#pause-button\");\r\nconst progress = document.querySelector(\"#progress\");\r\nconst timeLabel = document.querySelector(\"#time-label\");\r\nconst marginaliaLayer = document.querySelector(\"#marginalia-layer\");\r\nconst wordSheet = document.querySelector(\"#word-sheet\");\r\nconst sheetWord = document.querySelector(\"#sheet-word\");\r\nconst sheetContent = document.querySelector(\"#sheet-content\");\r\nconst sheetClose = document.querySelector(\"#sheet-close\");\r\nconst languageSelect = document.querySelector(\"#language-select\");\r\n\r\nlet wordSpans = [];\r\nlet syncFrame = null;\r\nlet marginaliaTimer = null;\r\nlet marginaliaShown = false;\r\nlet lastAutoScrollAt = 0;\r\nlet lastSavedIndex = -1;\r\nconst definitionCache = new Map();\r\n\r\ninit();\r\n\r\nlanguageSelect.value = localStorage.getItem(\"readerTargetLanguage\") || \"Turkish\";\r\n\r\nasync function init() {\r\n  if (!pageId) {\r\n    title.textContent = \"Page not found\";\r\n    transcript.textContent = \"This reading page is missing its ID.\";\r\n    return;\r\n  }\r\n\r\n  // ?fresh=1 busts the 5-minute page cache right after an edit\r\n  const response = await fetch(`/api/pages/${encodeURIComponent(pageId)}${fresh ? `?fresh=${Date.now()}` : \"\"}`);\r\n  const page = await response.json();\r\n\r\n  if (!response.ok) {\r\n    title.textContent = \"Page not found\";\r\n    transcript.textContent = page.error || \"The reading page could not be loaded.\";\r\n    return;\r\n  }\r\n\r\n  title.textContent = page.title;\r\n  if (page.subline) {\r\n    sublineEl.textContent = page.subline;\r\n    sublineEl.hidden = false;\r\n  }\r\n  // re-records replace the audio under the same URL, and browsers cache that\r\n  // URL immutably for a year — version it so a page can never play a stale\r\n  // take against fresh timings\r\n  audio.src = page.updatedAt ? `${page.audioUrl}?v=${encodeURIComponent(page.updatedAt)}` : page.audioUrl;\r\n  renderTranscript(page);\r\n  playButton.disabled = false;\r\n  pauseButton.disabled = true;\r\n}\r\n\r\nfunction renderTranscript(page) {\r\n  transcript.textContent = \"\";\r\n  wordSpans = [];\r\n  const words = page.words || [];\r\n\r\n  if (page.blocks && page.blocks.length) {\r\n    // v2 pages: real structure — headings and paragraphs, words inside\r\n    let blockEl = null;\r\n    let currentBlock = -1;\r\n\r\n    words.forEach((item, index) => {\r\n      const blockIndex = Number.isInteger(item.block) ? item.block : 0;\r\n      if (blockIndex !== currentBlock) {\r\n        currentBlock = blockIndex;\r\n        const block = page.blocks[blockIndex] || { type: \"paragraph\" };\r\n        blockEl = document.createElement(block.type === \"heading\" ? \"h2\" : \"p\");\r\n        blockEl.className = block.type === \"heading\"\r\n          ? \"transcript-block transcript-heading\"\r\n          : \"transcript-block transcript-paragraph\";\r\n        transcript.append(blockEl);\r\n      }\r\n\r\n      blockEl.append(makeWordSpan(item, index));\r\n      const next = words[index + 1];\r\n      const nextBlock = next && Number.isInteger(next.block) ? next.block : currentBlock;\r\n      if (next && nextBlock === currentBlock && !next.glued) {\r\n        blockEl.append(document.createTextNode(\" \"));\r\n      }\r\n    });\r\n    return;\r\n  }\r\n\r\n  // legacy pages: one flat stream of words\r\n  words.forEach((item, index) => {\r\n    transcript.append(makeWordSpan(item, index));\r\n    if (index < words.length - 1) {\r\n      transcript.append(document.createTextNode(\" \"));\r\n    }\r\n  });\r\n}\r\n\r\nfunction makeWordSpan(item, index) {\r\n  const span = document.createElement(\"span\");\r\n  span.className = \"word\";\r\n  span.textContent = item.word;\r\n  span.dataset.start = item.start;\r\n  span.dataset.end = item.end;\r\n  span.dataset.index = index;\r\n  if (item.lookup) span.dataset.lookup = item.lookup;\r\n  if (item.glued) span.dataset.glued = \"1\";\r\n  span.tabIndex = 0;\r\n  span.setAttribute(\"role\", \"button\");\r\n  span.addEventListener(\"click\", () => openWordHelp(span));\r\n  span.addEventListener(\"keydown\", (event) => {\r\n    if (event.key === \"Enter\" || event.key === \" \") {\r\n      event.preventDefault();\r\n      openWordHelp(span);\r\n    }\r\n  });\r\n  wordSpans.push(span);\r\n  return span;\r\n}\r\n\r\nplayButton.addEventListener(\"click\", async () => {\r\n  await audio.play();\r\n});\r\n\r\nsheetClose.addEventListener(\"click\", () => {\r\n  wordSheet.classList.remove(\"is-open\");\r\n});\r\n\r\nlanguageSelect.addEventListener(\"change\", () => {\r\n  localStorage.setItem(\"readerTargetLanguage\", languageSelect.value);\r\n});\r\n\r\npauseButton.addEventListener(\"click\", () => {\r\n  audio.pause();\r\n});\r\n\r\naudio.addEventListener(\"play\", () => {\r\n  playButton.disabled = true;\r\n  pauseButton.disabled = false;\r\n  startSyncLoop();\r\n  scheduleMarginalia();\r\n});\r\n\r\naudio.addEventListener(\"pause\", () => {\r\n  playButton.disabled = false;\r\n  pauseButton.disabled = true;\r\n  stopSyncLoop();\r\n  clearMarginaliaTimer();\r\n});\r\n\r\naudio.addEventListener(\"timeupdate\", syncWords);\r\naudio.addEventListener(\"ended\", () => {\r\n  stopSyncLoop();\r\n  syncWords();\r\n});\r\n\r\nfunction startSyncLoop() {\r\n  stopSyncLoop();\r\n\r\n  const tick = () => {\r\n    syncWords();\r\n    syncFrame = requestAnimationFrame(tick);\r\n  };\r\n\r\n  syncFrame = requestAnimationFrame(tick);\r\n}\r\n\r\nfunction stopSyncLoop() {\r\n  if (syncFrame !== null) {\r\n    cancelAnimationFrame(syncFrame);\r\n    syncFrame = null;\r\n  }\r\n}\r\n\r\nfunction scheduleMarginalia() {\r\n  if (marginaliaShown) return;\r\n\r\n  clearMarginaliaTimer();\r\n  marginaliaTimer = window.setTimeout(() => {\r\n    marginaliaShown = true;\r\n    showMarginalia();\r\n  }, 1000);\r\n}\r\n\r\nfunction clearMarginaliaTimer() {\r\n  if (marginaliaTimer !== null) {\r\n    window.clearTimeout(marginaliaTimer);\r\n    marginaliaTimer = null;\r\n  }\r\n}\r\n\r\nfunction showMarginalia() {\r\n  if (!marginaliaLayer) return;\r\n\r\n  const item = document.createElement(\"div\");\r\n  item.className = \"marginalia marginalia-letter\";\r\n  item.innerHTML = letterDoodleSvg();\r\n  marginaliaLayer.append(item);\r\n  item.addEventListener(\"animationend\", () => item.remove(), { once: true });\r\n}\r\n\r\nfunction letterDoodleSvg() {\r\n  return `\r\n    <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\" role=\"img\" aria-label=\"Ink doodle sealed letter\">\r\n      <g fill=\"none\" stroke=\"#1f1c18\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\r\n        <path d=\"M24.5 42.5c12.5-2.2 63.2-2.1 79.6.4 1.8 10.8 1.4 35.4-.5 46.8-17.1 2.2-61.2 2.5-79.5-.3-1.5-12.6-1.9-34.8.4-46.9z\" stroke-width=\"1.75\"/>\r\n        <path d=\"M26.2 41.1c17.9.8 54.4-1.1 76.3 1.4\" stroke-width=\".75\" opacity=\".65\"/>\r\n        <path d=\"M23.1 45.6c-.9 11.1-1 27.8.7 41.1\" stroke-width=\".75\" opacity=\".55\"/>\r\n        <path d=\"M105.4 46.4c.8 12.1.3 27.6-1.4 40.8\" stroke-width=\".75\" opacity=\".55\"/>\r\n        <path d=\"M27.6 45.2c9.8 7.3 23.7 18.2 36.4 26.7 12.9-8.7 27.2-20.2 37.2-27.1\" stroke-width=\"1.45\"/>\r\n        <path d=\"M29.3 47.4c11.7 9.2 23.2 17.8 34.1 24.9\" stroke-width=\".7\" opacity=\".52\"/>\r\n        <path d=\"M98.8 48c-10.2 8.1-21.3 16.3-33.1 24\" stroke-width=\".7\" opacity=\".5\"/>\r\n        <path d=\"M27.9 86.5c7.5-6.7 16.8-14.7 27.1-24.2\" stroke-width=\"1.2\"/>\r\n        <path d=\"M100.7 86.9c-7.9-7.1-17.4-15.2-27.4-24.5\" stroke-width=\"1.2\"/>\r\n        <path d=\"M31.4 86.4c7-5.8 14.3-12 22.1-19.3\" stroke-width=\".65\" opacity=\".45\"/>\r\n        <path d=\"M97.1 86.1c-6.7-5.7-14.1-12-22.4-19.6\" stroke-width=\".65\" opacity=\".45\"/>\r\n        <path d=\"M57.8 70.2c.8-5.8 7.3-9.7 12.2-6.2 4.8 3.4 4.8 11.2-.3 14.6-5.1 3.5-12.7-1.2-11.9-8.4z\" fill=\"#b24a3c\" stroke=\"#1f1c18\" stroke-width=\"1.1\"/>\r\n        <path d=\"M59.2 69.3c1.6-3.9 6.6-6.2 10.1-3.8\" stroke-width=\".55\" opacity=\".55\"/>\r\n        <path d=\"M61.5 71.2c2.5 1.8 5.1 1.7 7.4-.2\" stroke=\"#783229\" stroke-width=\".85\"/>\r\n        <path d=\"M62.8 75.4c1.6.8 3.7.7 5.5-.3\" stroke=\"#783229\" stroke-width=\".65\"/>\r\n        <path d=\"M38.5 34.1c3.4-2.5 8.1-3.1 12.2-1.1\" stroke-width=\"1.05\"/>\r\n        <path d=\"M41.1 31.1c2.2-.7 4.8-.8 7.1-.1\" stroke-width=\".55\" opacity=\".62\"/>\r\n        <path d=\"M80.4 97.9c5.8 2.4 12.1 1.5 17.2-2.4\" stroke-width=\"1.05\"/>\r\n        <path d=\"M84.1 101.5c3.7.8 7.2.1 10.3-1.6\" stroke-width=\".55\" opacity=\".62\"/>\r\n        <path d=\"M35.8 55.1l4.1-2.5\" stroke-width=\".55\" opacity=\".42\"/>\r\n        <path d=\"M43.5 60.6l3.8-2.4\" stroke-width=\".55\" opacity=\".38\"/>\r\n        <path d=\"M88.7 58.7l3.7-2.5\" stroke-width=\".55\" opacity=\".36\"/>\r\n        <path d=\"M32.6 76.8l3.1-2.7\" stroke-width=\".5\" opacity=\".32\"/>\r\n        <path d=\"M94.2 76.7l-3.1-2.8\" stroke-width=\".5\" opacity=\".32\"/>\r\n      </g>\r\n    </svg>\r\n  `;\r\n}\r\n\r\nfunction syncWords() {\r\n  const time = audio.currentTime;\r\n  let currentSpan = null;\r\n\r\n  wordSpans.forEach((span) => {\r\n    const start = Number(span.dataset.start);\r\n    const end = Number(span.dataset.end);\r\n    const isCurrent = time >= start && time <= end;\r\n    span.classList.toggle(\"spoken\", time >= start);\r\n    span.classList.toggle(\"current\", isCurrent);\r\n\r\n    if (isCurrent) {\r\n      currentSpan = span;\r\n    }\r\n  });\r\n\r\n  if (currentSpan && !audio.paused) {\r\n    maybeAutoScroll(currentSpan);\r\n    saveProgress(Number(currentSpan.dataset.index));\r\n  }\r\n\r\n  progress.style.width = `${Math.min(100, (time / audio.duration) * 100 || 0)}%`;\r\n  timeLabel.textContent = formatTime(time);\r\n}\r\n\r\nfunction maybeAutoScroll(span) {\r\n  const now = performance.now();\r\n  if (now - lastAutoScrollAt < 900) return;\r\n\r\n  const rect = span.getBoundingClientRect();\r\n  const lowerFold = window.innerHeight * 0.68;\r\n  const upperComfort = window.innerHeight * 0.22;\r\n\r\n  if (rect.bottom > lowerFold || rect.top < upperComfort) {\r\n    lastAutoScrollAt = now;\r\n    const targetTop = window.scrollY + rect.top - window.innerHeight * 0.42;\r\n    window.scrollTo({\r\n      top: Math.max(0, targetTop),\r\n      behavior: \"smooth\"\r\n    });\r\n  }\r\n}\r\n\r\nasync function openWordHelp(span) {\r\n  const word = span.dataset.lookup || span.textContent.trim().replace(/^[^\\p{L}\\p{N}'’]+|[^\\p{L}\\p{N}'’]+$/gu, \"\");\r\n  const targetLanguage = languageSelect.value;\r\n  localStorage.setItem(\"readerTargetLanguage\", targetLanguage);\r\n  wordSheet.classList.add(\"is-open\");\r\n  sheetWord.textContent = word;\r\n  sheetContent.innerHTML = \"<p>Looking that up...</p>\";\r\n\r\n  const context = getWordContext(Number(span.dataset.index));\r\n  const cacheKey = `${targetLanguage}:${word}:${context}`;\r\n\r\n  if (definitionCache.has(cacheKey)) {\r\n    renderWordHelp(definitionCache.get(cacheKey));\r\n    return;\r\n  }\r\n\r\n  try {\r\n    const response = await fetch(\"/api/define\", {\r\n      method: \"POST\",\r\n      headers: { \"content-type\": \"application/json\" },\r\n      body: JSON.stringify({ word, context, targetLanguage })\r\n    });\r\n    const data = await response.json();\r\n\r\n    if (!response.ok) {\r\n      throw new Error(data.error || \"Could not load the definition.\");\r\n    }\r\n\r\n    definitionCache.set(cacheKey, data);\r\n    renderWordHelp(data);\r\n  } catch (error) {\r\n    sheetContent.innerHTML = `<p>${escapeHtml(error.message)}</p>`;\r\n  }\r\n}\r\n\r\nfunction getWordContext(index) {\r\n  const start = Math.max(0, index - 8);\r\n  const end = Math.min(wordSpans.length, index + 9);\r\n  return wordSpans.slice(start, end)\r\n    .map((span, i) => (i && span.dataset.glued ? span.textContent : (i ? \" \" : \"\") + span.textContent))\r\n    .join(\"\");\r\n}\r\n\r\nfunction renderWordHelp(data) {\r\n  sheetContent.innerHTML = `\r\n    <div class=\"definition-card\">\r\n      <p class=\"definition-line\">${escapeHtml(data.definition)}</p>\r\n      <p class=\"translation-line\">${escapeHtml(data.translation)}</p>\r\n      <p class=\"example-line\">${escapeHtml(data.example)}</p>\r\n    </div>\r\n  `;\r\n}\r\n\r\nfunction escapeHtml(value) {\r\n  return String(value || \"\").replace(/[&<>\"']/g, (char) => ({\r\n    \"&\": \"&amp;\",\r\n    \"<\": \"&lt;\",\r\n    \">\": \"&gt;\",\r\n    '\"': \"&quot;\",\r\n    \"'\": \"&#039;\"\r\n  })[char]);\r\n}\r\n\r\nfunction formatTime(seconds) {\r\n  const safeSeconds = Number.isFinite(seconds) ? seconds : 0;\r\n  const mins = Math.floor(safeSeconds / 60);\r\n  const secs = Math.floor(safeSeconds % 60).toString().padStart(2, \"0\");\r\n  return `${mins}:${secs}`;\r\n}\r\n\r\n// ── Save / Restore progress ──\r\n\r\nfunction saveProgress(wordIndex) {\r\n  if (!pageId || wordIndex === lastSavedIndex) return;\r\n  if (wordIndex < 3) return; // don't save very start\r\n  lastSavedIndex = wordIndex;\r\n  localStorage.setItem(`reading_progress_${pageId}`, JSON.stringify({\r\n    wordIndex,\r\n    timestamp: Date.now()\r\n  }));\r\n}\r\n\r\nfunction getSavedProgress() {\r\n  if (!pageId) return null;\r\n  try {\r\n    const raw = localStorage.getItem(`reading_progress_${pageId}`);\r\n    if (!raw) return null;\r\n    const data = JSON.parse(raw);\r\n    if (!data.wordIndex || data.wordIndex < 1) return null;\r\n    return data;\r\n  } catch {\r\n    return null;\r\n  }\r\n}\r\n\r\nfunction resumeFromProgress(wordIndex) {\r\n  if (wordIndex < 1 || wordIndex >= wordSpans.length) return;\r\n  const target = wordSpans[wordIndex];\r\n  if (!target) return;\r\n\r\n  // Mark all previous words as spoken\r\n  for (let i = 0; i < wordIndex; i++) {\r\n    wordSpans[i].classList.add(\"spoken\");\r\n  }\r\n\r\n  // Seek audio to the target word's start time\r\n  const start = Number(target.dataset.start);\r\n  if (Number.isFinite(start)) {\r\n    audio.currentTime = start;\r\n  }\r\n\r\n  // Sync words immediately so the current word is highlighted\r\n  syncWords();\r\n\r\n  // Scroll to the word\r\n  setTimeout(() => {\r\n    target.scrollIntoView({ behavior: \"smooth\", block: \"center\" });\r\n  }, 100);\r\n}\r\n"
   },
   "/daily.js": {
     "contentType": "text/javascript; charset=utf-8",
@@ -716,6 +716,161 @@ function normWord(w) {
   return String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
+// Canonical units for a word: transcription services write digits ("2:00",
+// "19th", "50%", "1984") where our speech text has words ("two", "nineteenth",
+// "fifty percent", "nineteen eighty four"). Expanding both sides through the
+// same canonical form lets the matcher recognise either spelling.
+function canonUnits(raw) {
+  const t = String(raw).trim().replace(/^[("“‘\[']+|[).,;:!?"”’\]']+$/g, "");
+  if (!t) return [];
+
+  // hyphen/space compounds: our "navy-blue" must match a transcription's
+  // "navy blue" or its own "navy-blue" — both become [navy, blue]
+  if (/[\s-]/.test(t) && !/^\d/.test(t)) {
+    return t.split(/[\s-]+/).flatMap((p) => canonUnits(p));
+  }
+
+  const time = t.match(/^(\d{1,2}):([0-5]\d)\s*(a\.?\s?m\.?|p\.?\s?m\.?)?$/i);
+  if (time) {
+    const h = Number(time[1]);
+    if (h <= 23) {
+      const units = [hourWord(h)];
+      const mm = Number(time[2]);
+      if (mm) units.push(...minutesToWords(mm).split(" "));
+      if (time[3]) units.push(meridiemWord(time[3]));
+      return units.map(normWord).filter(Boolean);
+    }
+  }
+
+  const ord = t.match(/^(\d{1,4})(st|nd|rd|th)$/i);
+  if (ord) return ordinalToWords(Number(ord[1])).split(" ").map(normWord);
+
+  const pct = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*%$/);
+  if (pct) {
+    const units = pct[2]
+      ? `${numberToWords(pct[1].replace(/,/g, ""))} point ${pct[2].split("").map((d) => ONES[Number(d)]).join(" ")}`
+      : numberToWords(pct[1].replace(/,/g, ""));
+    return [...units.split(" "), "percent"].map(normWord);
+  }
+
+  const dec = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)\.(\d+)$/);
+  if (dec) {
+    return [
+      ...numberToWords(dec[1].replace(/,/g, "")).split(" "),
+      "point",
+      ...dec[2].split("").map((d) => ONES[Number(d)])
+    ].map(normWord);
+  }
+
+  const int = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)$/);
+  if (int) {
+    const clean = int[1].replace(/,/g, "");
+    // our own speech rules read 4-digit numbers as years — stay symmetric
+    const words = /^\d{4}$/.test(clean) && Number(clean) >= 1000 && Number(clean) <= 2999
+      ? yearToWords(Number(clean))
+      : numberToWords(clean);
+    return words.split(" ").map(normWord);
+  }
+
+  return [normWord(t)].filter(Boolean);
+}
+
+// Word-level mapping: match expected speech words (from the token map) against
+// measured word timings and hand each display token its window. Used for the
+// alignment fallback AND for Scribe ground-truth timings (which measure the
+// audio itself — synthesis alignments can compress pauses and drift).
+function mapWordsToTokens(actualWords, speechText, tokens, via = "aligned") {
+  const warnings = [];
+  const report = { strategy: via, timedTokens: 0, totalTokens: tokens.length, monotonic: true };
+
+  const expected = [];
+  tokens.forEach((tok, tokenIndex) => {
+    for (const w of tok.speech.split(/\s+/).filter(Boolean)) {
+      for (const unit of canonUnits(w)) expected.push({ norm: unit, tokenIndex });
+    }
+  });
+
+  const actual = [];
+  actualWords.forEach((word, ai) => {
+    for (const unit of canonUnits(word.word)) actual.push({ norm: unit, ai });
+  });
+
+  // greedy walk with a small lookahead window (both sequences are near-identical)
+  const matched = [];
+  let ei = 0;
+  let ai = 0;
+  while (ei < expected.length && ai < actual.length) {
+    if (expected[ei].norm && expected[ei].norm === actual[ai].norm) {
+      matched.push({ ei, ai });
+      ei += 1;
+      ai += 1;
+      continue;
+    }
+    let resolved = false;
+    for (let w = 1; w <= 8 && !resolved; w += 1) {
+      if (ai + w < actual.length && expected[ei].norm === actual[ai + w].norm) {
+        ai += w;
+        resolved = true;
+      } else if (ei + w < expected.length && expected[ei + w].norm === actual[ai].norm) {
+        ei += w;
+        resolved = true;
+      }
+    }
+    if (!resolved) {
+      ei += 1;
+      ai += 1;
+    }
+  }
+
+  const byToken = new Map();
+  for (const { ei: e, ai: a } of matched) {
+    const tokenIndex = expected[e].tokenIndex;
+    const src = actualWords[actual[a].ai];
+    const entry = byToken.get(tokenIndex) || { start: Infinity, end: -Infinity };
+    entry.start = Math.min(entry.start, src.start);
+    entry.end = Math.max(entry.end, src.end);
+    byToken.set(tokenIndex, entry);
+  }
+
+  report.timedTokens = byToken.size;
+  const coverage = expected.length ? matched.length / expected.length : 0;
+  if (coverage < 0.6 || byToken.size === 0) {
+    warnings.push(`only ${Math.round(coverage * 100)}% of the spoken words could be matched to timings`);
+    return { ok: false, tokens, report, warnings };
+  }
+
+  // fill gaps by interpolation so every display token has a usable time
+  let lastEnd = 0;
+  tokens.forEach((tok, i) => {
+    const hit = byToken.get(i);
+    if (hit) {
+      tok.start = hit.start;
+      tok.end = hit.end;
+      lastEnd = hit.end;
+    } else {
+      const next = byToken.get(i + 1);
+      tok.start = lastEnd;
+      tok.end = next ? next.start : lastEnd;
+      warnings.push(`“${tok.word}” had no spoken match — timed by interpolation`);
+    }
+  });
+  report.timedTokens = tokens.filter((t) => Number.isFinite(t.start)).length;
+
+  // sanity: monotonic-ish, finite times
+  let prevEnd = -Infinity;
+  for (const tok of tokens) {
+    if (!Number.isFinite(tok.start) || !Number.isFinite(tok.end)) {
+      report.monotonic = false;
+      tok.start = Number.isFinite(tok.start) ? tok.start : 0;
+      tok.end = Number.isFinite(tok.end) ? tok.end : tok.start;
+    }
+    if (tok.start < prevEnd - 0.75) report.monotonic = false;
+    prevEnd = Math.max(prevEnd, tok.end);
+  }
+
+  return { ok: report.timedTokens > 0, tokens, report, warnings };
+}
+
 function mapAlignment(alignment, speechText, tokens) {
   const warnings = [];
   const characters = alignment?.characters || [];
@@ -750,75 +905,9 @@ function mapAlignment(alignment, speechText, tokens) {
     });
     report.timedTokens = tokens.filter((t) => t.end > t.start).length;
   } else {
-    // strategy B — word-level alignment between expected speech words and the
-    // alignment's words (tolerates whitespace / minor normalization drift)
-    report.strategy = "aligned";
-    const actual = alignmentWords(alignment);
-    const expected = [];
-    tokens.forEach((tok, tokenIndex) => {
-      for (const w of tok.speech.split(/\s+/).filter(Boolean)) {
-        expected.push({ norm: normWord(w), tokenIndex });
-      }
-    });
-
-    // greedy walk with a small lookahead window (both sequences are near-identical)
-    const matched = []; // {ei, ai}
-    let ei = 0;
-    let ai = 0;
-    while (ei < expected.length && ai < actual.length) {
-      if (expected[ei].norm && expected[ei].norm === normWord(actual[ai].word)) {
-        matched.push({ ei, ai });
-        ei += 1;
-        ai += 1;
-        continue;
-      }
-      let resolved = false;
-      for (let w = 1; w <= 8 && !resolved; w += 1) {
-        if (ai + w < actual.length && expected[ei].norm === normWord(actual[ai + w].word)) {
-          ai += w;
-          resolved = true;
-        } else if (ei + w < expected.length && expected[ei + w].norm === normWord(actual[ai].word)) {
-          ei += w;
-          resolved = true;
-        }
-      }
-      if (!resolved) {
-        ei += 1;
-        ai += 1;
-      }
-    }
-
-    const byToken = new Map();
-    for (const { ei: e, ai: a } of matched) {
-      const tokenIndex = expected[e].tokenIndex;
-      const entry = byToken.get(tokenIndex) || { start: Infinity, end: -Infinity };
-      entry.start = Math.min(entry.start, actual[a].start);
-      entry.end = Math.max(entry.end, actual[a].end);
-      byToken.set(tokenIndex, entry);
-    }
-
-    const coverage = expected.length ? matched.length / expected.length : 0;
-    if (coverage < 0.6 || byToken.size === 0) {
-      warnings.push(`only ${Math.round(coverage * 100)}% of the spoken words could be matched to timings`);
-      return { ok: false, tokens, report, warnings };
-    }
-
-    // fill gaps by interpolation so every display token has a usable time
-    let lastEnd = 0;
-    tokens.forEach((tok, i) => {
-      const hit = byToken.get(i);
-      if (hit) {
-        tok.start = hit.start;
-        tok.end = hit.end;
-        lastEnd = hit.end;
-      } else {
-        const next = byToken.get(i + 1);
-        tok.start = lastEnd;
-        tok.end = next ? next.start : lastEnd;
-        warnings.push(`“${tok.word}” had no spoken match — timed by interpolation`);
-      }
-    });
-    report.timedTokens = tokens.filter((t) => Number.isFinite(t.start)).length;
+    // strategy B — the alignment's words mapped onto the tokens (tolerates
+    // whitespace / minor normalization drift)
+    return mapWordsToTokens(alignmentWords(alignment), speechText, tokens, "aligned");
   }
 
   // sanity: monotonic-ish, finite times
@@ -1031,10 +1120,16 @@ async function buildSpeechPage(env, rawText, title, subline, voice) {
 
   const audio = base64ToBytes(eleven.audio_base64);
 
-  // map the voice's timings back onto the display tokens — never assumed 1:1
-  let mapped = mapAlignment(eleven.alignment, speechText, tokens);
-  if (!mapped.ok && eleven.normalized_alignment) {
-    mapped = mapAlignment(eleven.normalized_alignment, speechText, tokens);
+  // Timings come from the AUDIO itself (Scribe ground truth): synthesis
+  // alignments can compress pauses and drift after section breaks (measured:
+  // one voice highlighted up to 0.44s early per break). The synthesis
+  // alignment is only the fallback when Scribe is unavailable.
+  let mapped = await mapAudioTimings(env, audio, speechText, tokens);
+  if (!mapped.ok) {
+    mapped = mapAlignment(eleven.alignment, speechText, tokens);
+    if (!mapped.ok && eleven.normalized_alignment) {
+      mapped = mapAlignment(eleven.normalized_alignment, speechText, tokens);
+    }
   }
 
   const qa = {
@@ -1110,11 +1205,13 @@ async function generatePage(request, env, origin) {
   }
 
   const id = crypto.randomUUID().slice(0, 8);
+  const now = new Date().toISOString();
   const page = {
     id,
     ...built.page,
     audioUrl: `/api/audio/${id}`,
-    createdAt: new Date().toISOString()
+    createdAt: now,
+    updatedAt: now
   };
 
   await env.PAGES_BUCKET.put(`items/${id}/audio.mp3`, built.audio, {
@@ -1545,6 +1642,47 @@ async function createSpeechWithTimestamps({ apiKey, voiceId, modelId, text }) {
   }
 
   return response.json();
+}
+
+// Word timings measured from the generated audio itself via Scribe — what
+// will actually play, so the karaoke can never drift from the sound.
+async function mapAudioTimings(env, audio, speechText, tokens) {
+  const words = await scribeWordTimings(env, audio);
+  if (!words.length) {
+    return {
+      ok: false,
+      tokens,
+      report: { strategy: null, timedTokens: 0, totalTokens: tokens.length, monotonic: true },
+      warnings: []
+    };
+  }
+  return mapWordsToTokens(words, speechText, tokens, "audio");
+}
+
+async function scribeWordTimings(env, audio) {
+  const key = env.ELEVENLABS_API_KEY;
+  if (!key) return [];
+
+  for (const model of ["scribe_v3", "scribe_v1"]) {
+    try {
+      const form = new FormData();
+      form.append("model_id", model);
+      form.append("file", new Blob([audio], { type: "audio/mpeg" }), "audio.mp3");
+      const res = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
+        method: "POST",
+        headers: { "xi-api-key": key },
+        body: form
+      });
+      const data = await res.json();
+      if (!res.ok) continue;
+      return (data.words || [])
+        .filter((w) => w.type !== "spacing" && Number.isFinite(w.start))
+        .map((w) => ({ word: w.text, start: w.start, end: Number.isFinite(w.end) ? w.end : w.start + 0.2 }));
+    } catch {
+      // try the next model
+    }
+  }
+  return [];
 }
 
 async function listPages(env) {

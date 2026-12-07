@@ -579,6 +579,161 @@ function normWord(w) {
   return String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
+// Canonical units for a word: transcription services write digits ("2:00",
+// "19th", "50%", "1984") where our speech text has words ("two", "nineteenth",
+// "fifty percent", "nineteen eighty four"). Expanding both sides through the
+// same canonical form lets the matcher recognise either spelling.
+function canonUnits(raw) {
+  const t = String(raw).trim().replace(/^[("“‘\[']+|[).,;:!?"”’\]']+$/g, "");
+  if (!t) return [];
+
+  // hyphen/space compounds: our "navy-blue" must match a transcription's
+  // "navy blue" or its own "navy-blue" — both become [navy, blue]
+  if (/[\s-]/.test(t) && !/^\d/.test(t)) {
+    return t.split(/[\s-]+/).flatMap((p) => canonUnits(p));
+  }
+
+  const time = t.match(/^(\d{1,2}):([0-5]\d)\s*(a\.?\s?m\.?|p\.?\s?m\.?)?$/i);
+  if (time) {
+    const h = Number(time[1]);
+    if (h <= 23) {
+      const units = [hourWord(h)];
+      const mm = Number(time[2]);
+      if (mm) units.push(...minutesToWords(mm).split(" "));
+      if (time[3]) units.push(meridiemWord(time[3]));
+      return units.map(normWord).filter(Boolean);
+    }
+  }
+
+  const ord = t.match(/^(\d{1,4})(st|nd|rd|th)$/i);
+  if (ord) return ordinalToWords(Number(ord[1])).split(" ").map(normWord);
+
+  const pct = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*%$/);
+  if (pct) {
+    const units = pct[2]
+      ? `${numberToWords(pct[1].replace(/,/g, ""))} point ${pct[2].split("").map((d) => ONES[Number(d)]).join(" ")}`
+      : numberToWords(pct[1].replace(/,/g, ""));
+    return [...units.split(" "), "percent"].map(normWord);
+  }
+
+  const dec = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)\.(\d+)$/);
+  if (dec) {
+    return [
+      ...numberToWords(dec[1].replace(/,/g, "")).split(" "),
+      "point",
+      ...dec[2].split("").map((d) => ONES[Number(d)])
+    ].map(normWord);
+  }
+
+  const int = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)$/);
+  if (int) {
+    const clean = int[1].replace(/,/g, "");
+    // our own speech rules read 4-digit numbers as years — stay symmetric
+    const words = /^\d{4}$/.test(clean) && Number(clean) >= 1000 && Number(clean) <= 2999
+      ? yearToWords(Number(clean))
+      : numberToWords(clean);
+    return words.split(" ").map(normWord);
+  }
+
+  return [normWord(t)].filter(Boolean);
+}
+
+// Word-level mapping: match expected speech words (from the token map) against
+// measured word timings and hand each display token its window. Used for the
+// alignment fallback AND for Scribe ground-truth timings (which measure the
+// audio itself — synthesis alignments can compress pauses and drift).
+export function mapWordsToTokens(actualWords, speechText, tokens, via = "aligned") {
+  const warnings = [];
+  const report = { strategy: via, timedTokens: 0, totalTokens: tokens.length, monotonic: true };
+
+  const expected = [];
+  tokens.forEach((tok, tokenIndex) => {
+    for (const w of tok.speech.split(/\s+/).filter(Boolean)) {
+      for (const unit of canonUnits(w)) expected.push({ norm: unit, tokenIndex });
+    }
+  });
+
+  const actual = [];
+  actualWords.forEach((word, ai) => {
+    for (const unit of canonUnits(word.word)) actual.push({ norm: unit, ai });
+  });
+
+  // greedy walk with a small lookahead window (both sequences are near-identical)
+  const matched = [];
+  let ei = 0;
+  let ai = 0;
+  while (ei < expected.length && ai < actual.length) {
+    if (expected[ei].norm && expected[ei].norm === actual[ai].norm) {
+      matched.push({ ei, ai });
+      ei += 1;
+      ai += 1;
+      continue;
+    }
+    let resolved = false;
+    for (let w = 1; w <= 8 && !resolved; w += 1) {
+      if (ai + w < actual.length && expected[ei].norm === actual[ai + w].norm) {
+        ai += w;
+        resolved = true;
+      } else if (ei + w < expected.length && expected[ei + w].norm === actual[ai].norm) {
+        ei += w;
+        resolved = true;
+      }
+    }
+    if (!resolved) {
+      ei += 1;
+      ai += 1;
+    }
+  }
+
+  const byToken = new Map();
+  for (const { ei: e, ai: a } of matched) {
+    const tokenIndex = expected[e].tokenIndex;
+    const src = actualWords[actual[a].ai];
+    const entry = byToken.get(tokenIndex) || { start: Infinity, end: -Infinity };
+    entry.start = Math.min(entry.start, src.start);
+    entry.end = Math.max(entry.end, src.end);
+    byToken.set(tokenIndex, entry);
+  }
+
+  report.timedTokens = byToken.size;
+  const coverage = expected.length ? matched.length / expected.length : 0;
+  if (coverage < 0.6 || byToken.size === 0) {
+    warnings.push(`only ${Math.round(coverage * 100)}% of the spoken words could be matched to timings`);
+    return { ok: false, tokens, report, warnings };
+  }
+
+  // fill gaps by interpolation so every display token has a usable time
+  let lastEnd = 0;
+  tokens.forEach((tok, i) => {
+    const hit = byToken.get(i);
+    if (hit) {
+      tok.start = hit.start;
+      tok.end = hit.end;
+      lastEnd = hit.end;
+    } else {
+      const next = byToken.get(i + 1);
+      tok.start = lastEnd;
+      tok.end = next ? next.start : lastEnd;
+      warnings.push(`“${tok.word}” had no spoken match — timed by interpolation`);
+    }
+  });
+  report.timedTokens = tokens.filter((t) => Number.isFinite(t.start)).length;
+
+  // sanity: monotonic-ish, finite times
+  let prevEnd = -Infinity;
+  for (const tok of tokens) {
+    if (!Number.isFinite(tok.start) || !Number.isFinite(tok.end)) {
+      report.monotonic = false;
+      tok.start = Number.isFinite(tok.start) ? tok.start : 0;
+      tok.end = Number.isFinite(tok.end) ? tok.end : tok.start;
+    }
+    if (tok.start < prevEnd - 0.75) report.monotonic = false;
+    prevEnd = Math.max(prevEnd, tok.end);
+  }
+
+  return { ok: report.timedTokens > 0, tokens, report, warnings };
+}
+
 export function mapAlignment(alignment, speechText, tokens) {
   const warnings = [];
   const characters = alignment?.characters || [];
@@ -613,75 +768,9 @@ export function mapAlignment(alignment, speechText, tokens) {
     });
     report.timedTokens = tokens.filter((t) => t.end > t.start).length;
   } else {
-    // strategy B — word-level alignment between expected speech words and the
-    // alignment's words (tolerates whitespace / minor normalization drift)
-    report.strategy = "aligned";
-    const actual = alignmentWords(alignment);
-    const expected = [];
-    tokens.forEach((tok, tokenIndex) => {
-      for (const w of tok.speech.split(/\s+/).filter(Boolean)) {
-        expected.push({ norm: normWord(w), tokenIndex });
-      }
-    });
-
-    // greedy walk with a small lookahead window (both sequences are near-identical)
-    const matched = []; // {ei, ai}
-    let ei = 0;
-    let ai = 0;
-    while (ei < expected.length && ai < actual.length) {
-      if (expected[ei].norm && expected[ei].norm === normWord(actual[ai].word)) {
-        matched.push({ ei, ai });
-        ei += 1;
-        ai += 1;
-        continue;
-      }
-      let resolved = false;
-      for (let w = 1; w <= 8 && !resolved; w += 1) {
-        if (ai + w < actual.length && expected[ei].norm === normWord(actual[ai + w].word)) {
-          ai += w;
-          resolved = true;
-        } else if (ei + w < expected.length && expected[ei + w].norm === normWord(actual[ai].word)) {
-          ei += w;
-          resolved = true;
-        }
-      }
-      if (!resolved) {
-        ei += 1;
-        ai += 1;
-      }
-    }
-
-    const byToken = new Map();
-    for (const { ei: e, ai: a } of matched) {
-      const tokenIndex = expected[e].tokenIndex;
-      const entry = byToken.get(tokenIndex) || { start: Infinity, end: -Infinity };
-      entry.start = Math.min(entry.start, actual[a].start);
-      entry.end = Math.max(entry.end, actual[a].end);
-      byToken.set(tokenIndex, entry);
-    }
-
-    const coverage = expected.length ? matched.length / expected.length : 0;
-    if (coverage < 0.6 || byToken.size === 0) {
-      warnings.push(`only ${Math.round(coverage * 100)}% of the spoken words could be matched to timings`);
-      return { ok: false, tokens, report, warnings };
-    }
-
-    // fill gaps by interpolation so every display token has a usable time
-    let lastEnd = 0;
-    tokens.forEach((tok, i) => {
-      const hit = byToken.get(i);
-      if (hit) {
-        tok.start = hit.start;
-        tok.end = hit.end;
-        lastEnd = hit.end;
-      } else {
-        const next = byToken.get(i + 1);
-        tok.start = lastEnd;
-        tok.end = next ? next.start : lastEnd;
-        warnings.push(`“${tok.word}” had no spoken match — timed by interpolation`);
-      }
-    });
-    report.timedTokens = tokens.filter((t) => Number.isFinite(t.start)).length;
+    // strategy B — the alignment's words mapped onto the tokens (tolerates
+    // whitespace / minor normalization drift)
+    return mapWordsToTokens(alignmentWords(alignment), speechText, tokens, "aligned");
   }
 
   // sanity: monotonic-ish, finite times
