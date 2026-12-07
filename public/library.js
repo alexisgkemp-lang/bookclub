@@ -9,6 +9,7 @@ const editorTitle = document.getElementById("lib-editor-title");
 const editTitle = document.getElementById("lib-edit-title");
 const editSubline = document.getElementById("lib-edit-subline");
 const editText = document.getElementById("lib-edit-text");
+const editVoice = document.getElementById("lib-edit-voice");
 const editStatus = document.getElementById("lib-edit-status");
 const saveMetaBtn = document.getElementById("lib-save-meta");
 const rebuildBtn = document.getElementById("lib-rebuild");
@@ -17,6 +18,22 @@ const openLink = document.getElementById("lib-open-link");
 
 let items = [];
 let editingId = null;
+let voiceDefault = "";
+
+async function loadVoices() {
+  try {
+    const res = await fetch("/api/voices", { credentials: "same-origin" });
+    if (!res.ok) return;
+    const data = await res.json();
+    voiceDefault = data.default || "";
+    editVoice.innerHTML = (data.voices || [])
+      .map((v) => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.label)} · ${escapeHtml(v.detail)}</option>`)
+      .join("");
+    if (voiceDefault) editVoice.value = voiceDefault;
+  } catch {
+    // catalog unavailable; the editor falls back to the page's own voice
+  }
+}
 
 function formatDate(iso) {
   if (!iso) return "";
@@ -109,6 +126,14 @@ async function openEditor(id) {
     editTitle.value = page.title || "";
     editSubline.value = page.subline || "";
     editText.value = page.text || "";
+    const wanted = page.voiceId || voiceDefault;
+    if (wanted && ![...editVoice.options].some((o) => o.value === wanted)) {
+      const opt = document.createElement("option");
+      opt.value = wanted;
+      opt.textContent = `${page.voice || wanted} · current`;
+      editVoice.append(opt);
+    }
+    if (wanted) editVoice.value = wanted;
     openLink.href = `/play?id=${encodeURIComponent(id)}&fresh=1`;
     editStatus.textContent = "";
   } catch (err) {
@@ -177,13 +202,13 @@ async function rebuild() {
       method: "POST",
       credentials: "same-origin",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ id: editingId, title, subline: editSubline.value.trim(), text })
+      body: JSON.stringify({ id: editingId, title, subline: editSubline.value.trim(), voice: editVoice.value, text })
     });
     const data = await readResponse(res);
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
     const qa = data.qa || {};
-    editStatus.textContent = `Re-recorded. Timings mapped for ${qa.timedTokens}/${qa.totalTokens} words.`;
+    editStatus.textContent = `Re-recorded with ${qa.voice || "the selected voice"}. Timings mapped for ${qa.timedTokens}/${qa.totalTokens} words.`;
     openLink.href = `/play?id=${encodeURIComponent(editingId)}&fresh=1`;
     await load();
   } catch (err) {
@@ -206,4 +231,5 @@ closeBtn.addEventListener("click", closeEditor);
 
 searchEl.addEventListener("input", () => render(searchEl.value));
 
+loadVoices();
 load();

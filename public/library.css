@@ -170,7 +170,8 @@
 }
 
 .lib-editor input,
-.lib-editor textarea {
+.lib-editor textarea,
+.lib-editor select {
   width: 100%;
   box-sizing: border-box;
   border: 1px solid #d1d5db;

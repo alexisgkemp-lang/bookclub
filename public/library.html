@@ -6,8 +6,8 @@
     <meta name="robots" content="noindex" />
     <title>Atomic Reading &mdash; Library</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=9" />
-    <link rel="stylesheet" href="library.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="library.css?v=3" />
   </head>
   <body class="lib-body">
     <main class="lib-shell">
@@ -43,9 +43,11 @@
 
         <p class="lib-label lib-edit-section">Text &amp; audio</p>
         <p class="lib-edit-note">
-          Saving here re-records the audio with the same voice and replaces the old one.
-          The page URL stays the same.
+          Saving here re-records the audio with the voice selected below and replaces
+          the current recording. The page URL stays the same.
         </p>
+        <label for="lib-edit-voice">Voice</label>
+        <select id="lib-edit-voice"></select>
         <textarea id="lib-edit-text" rows="10"></textarea>
         <div class="lib-edit-actions">
           <button id="lib-rebuild" type="button">Re-record with edited text</button>
@@ -58,6 +60,6 @@
       <p id="lib-error" class="lib-error" hidden></p>
     </main>
 
-    <script src="library.js?v=2"></script>
+    <script src="library.js?v=3"></script>
   </body>
 </html>

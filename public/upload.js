@@ -4,6 +4,23 @@ const previewButton = document.querySelector("#preview-button");
 const status = document.querySelector("#form-status");
 const previewPanel = document.querySelector("#preview-panel");
 const resultPanel = document.querySelector("#result-panel");
+const voiceSelect = document.querySelector("#voice");
+
+loadVoices();
+
+async function loadVoices() {
+  try {
+    const res = await fetch("/api/voices", { credentials: "same-origin" });
+    if (!res.ok) return;
+    const data = await res.json();
+    voiceSelect.innerHTML = (data.voices || [])
+      .map((v) => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.label)} &middot; ${escapeHtml(v.detail)}</option>`)
+      .join("");
+    if (data.default) voiceSelect.value = data.default;
+  } catch {
+    // leave the selector empty; generate falls back to the default voice
+  }
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -11,6 +28,7 @@ form.addEventListener("submit", async (event) => {
   const payload = {
     title: document.querySelector("#title").value.trim(),
     subline: document.querySelector("#subline").value.trim(),
+    voice: voiceSelect.value,
     text: document.querySelector("#text").value
   };
 
@@ -118,6 +136,7 @@ function renderResult(data) {
     <p><a href="${escapeHtml(data.url)}" target="_blank" rel="noopener">${escapeHtml(data.url)}</a></p>
     <p class="admin-label">Quality check</p>
     <ul class="qa-list">
+      <li>Voice: ${escapeHtml(qa.voice || "unknown")}${qa.model ? ` (${escapeHtml(qa.model)})` : ""}</li>
       <li>Timings mapped for ${escapeHtml(String(qa.timedTokens))} of ${escapeHtml(String(qa.totalTokens))} words (${escapeHtml(qa.strategy || "exact")} match)</li>
       <li>Timings in order: ${qa.monotonic ? "yes" : "no &mdash; check the page"}</li>
     </ul>

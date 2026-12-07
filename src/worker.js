@@ -10,6 +10,31 @@ const ONE_YEAR_SECONDS = 31536000;
 const FEATURED_PAGE_ID = "abbbdcc3";
 const ADMIN_PATHS = new Set(["/admin.html", "/upload.js", "/library.html", "/library.js"]);
 
+// Voice catalog for the admin selector. Add entries here to offer more voices.
+const VOICES = [
+  { id: "jfIS2w2yJi0grJZPyEsk", label: "Oliver Silk", detail: "British male" },
+  { id: "l44xfhOdhk7oOVblkI8l", label: "Jessica", detail: "British female" }
+];
+
+function findVoice(id) {
+  return VOICES.find((v) => v.id === id) || null;
+}
+
+function defaultVoice(env) {
+  return findVoice(String(env.ELEVENLABS_VOICE_ID || "").trim()) || VOICES[0];
+}
+
+// body.voice = catalog id (validated); legacy body.voiceId = raw override;
+// fallbackVoiceId = the page's existing voice (re-records keep it).
+function resolveVoice(env, body, fallbackVoiceId) {
+  const requested = String(body?.voice || "").trim();
+  if (requested) return findVoice(requested);
+  const raw = String(body?.voiceId || "").trim();
+  if (raw && raw !== "replace-with-your-voice-id") return { id: raw, label: raw, detail: "custom" };
+  if (fallbackVoiceId) return findVoice(fallbackVoiceId) || { id: fallbackVoiceId, label: fallbackVoiceId, detail: "" };
+  return defaultVoice(env);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -29,6 +54,12 @@ export default {
     if (ADMIN_PATHS.has(url.pathname)) {
       const guard = requireAdmin(request, env);
       if (guard) return guard;
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/voices") {
+      const guard = requireAdmin(request, env);
+      if (guard) return guard;
+      return json({ voices: VOICES, default: defaultVoice(env).id });
     }
 
     if (request.method === "GET" && url.pathname === "/api/list") {
@@ -138,7 +169,7 @@ async function prepareText(request) {
 // Build the display/speech/map triple + audio for one text. Shared by
 // /api/generate and the in-place re-record path of /api/update.
 // Returns { audio, page } on success or { error, status, qa } on failure.
-async function buildSpeechPage(env, rawText, title, subline, voiceId) {
+async function buildSpeechPage(env, rawText, title, subline, voice) {
   const { display, blocks, speechText, tokens, notes, warnings } = buildPage(rawText);
   if (!blocks.length || !tokens.length) {
     return { error: "Nothing readable was found in the text.", status: 400 };
@@ -147,7 +178,7 @@ async function buildSpeechPage(env, rawText, title, subline, voiceId) {
   const modelId = env.ELEVENLABS_MODEL_ID || "eleven_v4_turbo";
   const eleven = await createSpeechWithTimestamps({
     apiKey: env.ELEVENLABS_API_KEY,
-    voiceId,
+    voiceId: voice.id,
     modelId,
     text: speechText // the voice reads the normalized text; the page shows `display`
   });
@@ -162,6 +193,8 @@ async function buildSpeechPage(env, rawText, title, subline, voiceId) {
 
   const qa = {
     model: modelId,
+    voice: voice.label,
+    voiceId: voice.id,
     strategy: mapped.report.strategy,
     timedTokens: mapped.report.timedTokens,
     totalTokens: mapped.report.totalTokens,
@@ -194,6 +227,8 @@ async function buildSpeechPage(env, rawText, title, subline, voiceId) {
     page: {
       title,
       subline,
+      voice: voice.label,
+      voiceId: voice.id,
       schemaVersion: 2,
       text: display,
       blocks,
@@ -209,7 +244,6 @@ async function generatePage(request, env, origin) {
   const rawText = String(body?.text || "").trim();
   const title = typographize(String(body?.title || "").trim());
   const subline = typographize(String(body?.subline || "").trim());
-  const voiceId = String(body?.voiceId || env.ELEVENLABS_VOICE_ID || "").trim();
 
   if (!rawText) {
     return json({ error: "Text is required." }, 400);
@@ -219,11 +253,12 @@ async function generatePage(request, env, origin) {
     return json({ error: "A title is required." }, 400);
   }
 
-  if (!voiceId || voiceId === "replace-with-your-voice-id") {
-    return json({ error: "A valid ElevenLabs voice ID is required." }, 400);
+  const voice = resolveVoice(env, body);
+  if (!voice || !voice.id) {
+    return json({ error: "Unknown voice. Pick one from the voice list." }, 400);
   }
 
-  const built = await buildSpeechPage(env, rawText, title, subline, voiceId);
+  const built = await buildSpeechPage(env, rawText, title, subline, voice);
   if (built.error) {
     return json({ error: built.error, qa: built.qa }, built.status);
   }
@@ -278,12 +313,13 @@ async function updatePage(request, env, origin) {
   const now = new Date().toISOString();
 
   if (rawText) {
-    const voiceId = String(body?.voiceId || env.ELEVENLABS_VOICE_ID || "").trim();
-    if (!voiceId || voiceId === "replace-with-your-voice-id") {
-      return json({ error: "A valid ElevenLabs voice ID is required." }, 400);
+    // re-records keep the page's voice unless a different one is picked
+    const voice = resolveVoice(env, body, existing.voiceId);
+    if (!voice || !voice.id) {
+      return json({ error: "Unknown voice. Pick one from the voice list." }, 400);
     }
 
-    const built = await buildSpeechPage(env, rawText, title, subline, voiceId);
+    const built = await buildSpeechPage(env, rawText, title, subline, voice);
     if (built.error) {
       return json({ error: built.error, qa: built.qa }, built.status);
     }

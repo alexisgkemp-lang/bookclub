@@ -71,7 +71,8 @@ body {
 }
 
 .create-form input,
-.create-form textarea {
+.create-form textarea,
+.create-form select {
   width: 100%;
   border: 1px solid #d1d5db;
   border-radius: 6px;
