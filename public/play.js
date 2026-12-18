@@ -306,13 +306,18 @@ async function openWordHelp(span) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Could not load the definition.");
+      // never let raw API errors reach the reader
+      const raw = data.error || "Could not load the definition.";
+      throw new Error(/deprecated|OpenAI|model|\{|<html/i.test(raw)
+        ? "The dictionary is taking a moment. Please try again."
+        : raw);
     }
 
     definitionCache.set(cacheKey, data);
     renderWordHelp(data);
   } catch (error) {
-    sheetContent.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
+    console.error("word lookup failed:", error);
+    sheetContent.innerHTML = "<p>The dictionary is taking a moment. Please try again.</p>";
   }
 }
 

@@ -419,6 +419,48 @@ function getBasicAuthPassword(authHeader) {
   }
 }
 
+// OpenAI model resilience: models get retired (the gpt-5 family shut down
+// 2026-12-11 and killed tap-a-word for a week), so fall back to documented
+// successors instead of breaking. Only model-gone errors trigger the retry.
+const OPENAI_MODEL_FALLBACKS = ["gpt-5.4-mini", "gpt-5.4-nano"];
+
+function isModelGone(status, text) {
+  if (status === 404) return true;
+  try {
+    const parsed = JSON.parse(text);
+    const code = parsed?.error?.code;
+    const message = parsed?.error?.message || "";
+    return code === "model_not_found" || /deprecated|does not exist|not found/i.test(message);
+  } catch {
+    return false;
+  }
+}
+
+async function openAIFetch(env, url, init) {
+  const models = [env.OPENAI_MODEL, ...OPENAI_MODEL_FALLBACKS]
+    .map((m) => String(m || "").trim())
+    .filter(Boolean)
+    .filter((m, i, all) => all.indexOf(m) === i);
+
+  let last = null;
+  for (const model of models) {
+    const body = JSON.parse(init.body);
+    body.model = model;
+    const response = await fetch(url, { ...init, body: JSON.stringify(body) });
+    const text = await response.text();
+    const wrapped = new Response(text, {
+      status: response.status,
+      headers: { "content-type": "application/json; charset=utf-8" }
+    });
+    if (response.ok || !isModelGone(response.status, text)) return wrapped;
+    last = wrapped;
+  }
+  return last || new Response(JSON.stringify({ error: { message: "No OpenAI model available." } }), {
+    status: 500,
+    headers: { "content-type": "application/json" }
+  });
+}
+
 async function defineWord(request, env) {
   if (!env.OPENAI_API_KEY) {
     return json({ error: "OpenAI API key is missing. Add OPENAI_API_KEY as a Worker secret." }, 500);
@@ -433,14 +475,14 @@ async function defineWord(request, env) {
     return json({ error: "Word is required." }, 400);
   }
 
-  const response = await fetch("https://api.openai.com/v1/responses", {
+  const response = await openAIFetch(env, "https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
       "authorization": `Bearer ${env.OPENAI_API_KEY}`,
       "content-type": "application/json"
     },
     body: JSON.stringify({
-      model: env.OPENAI_MODEL || "gpt-5-mini",
+      model: env.OPENAI_MODEL || "gpt-5.4-mini",
       input: [
         {
           role: "system",
@@ -481,7 +523,7 @@ async function defineWord(request, env) {
         }
       },
       reasoning: {
-        effort: "minimal"
+        effort: "none"
       },
       max_output_tokens: 1600
     })
@@ -490,7 +532,8 @@ async function defineWord(request, env) {
   const responseText = await response.text();
 
   if (!response.ok) {
-    return json({ error: `OpenAI failed (${response.status}): ${responseText || response.statusText}` }, 500);
+    console.error("OpenAI model call failed:", response.status, String(responseText).slice(0, 500));
+    return json({ error: "The dictionary is taking a moment. Please try again.", detail: String(responseText).slice(0, 300) }, 502);
   }
 
   return json(parseOpenAIJson(responseText));
@@ -546,14 +589,14 @@ async function generateStudyHelp(request, env) {
     return json({ error: "Sentence and target are required." }, 400);
   }
 
-  const response = await fetch("https://api.openai.com/v1/responses", {
+  const response = await openAIFetch(env, "https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
       "authorization": `Bearer ${apiKey}`,
       "content-type": "application/json"
     },
     body: JSON.stringify({
-      model: env.OPENAI_MODEL || "gpt-5-mini",
+      model: env.OPENAI_MODEL || "gpt-5.4-mini",
       input: [
         {
           role: "system",
@@ -611,7 +654,7 @@ async function generateStudyHelp(request, env) {
         }
       },
       reasoning: {
-        effort: "minimal"
+        effort: "none"
       },
       max_output_tokens: 900
     })
@@ -620,7 +663,8 @@ async function generateStudyHelp(request, env) {
   const responseText = await response.text();
 
   if (!response.ok) {
-    return json({ error: `OpenAI failed (${response.status}): ${responseText || response.statusText}` }, 500);
+    console.error("OpenAI model call failed:", response.status, String(responseText).slice(0, 500));
+    return json({ error: "The dictionary is taking a moment. Please try again.", detail: String(responseText).slice(0, 300) }, 502);
   }
 
   return json(parseOpenAIJson(responseText));
