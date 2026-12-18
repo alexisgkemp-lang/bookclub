@@ -201,6 +201,21 @@ const check = (ok, label, detail) => {
   }));
   check(tap.open && tap.hasCard, "tap-a-word shows a definition card", JSON.stringify(tap));
   check(!/deprecated|OpenAI|model_not_found/i.test(tap.text), "no raw API errors on tap", JSON.stringify(tap.text));
+
+  // the close cross must sit on the language dropdown's row
+  const sheetAlign = await page.evaluate(() => {
+    const pill = document.querySelector(".language-pill");
+    const close = document.querySelector(".sheet-close");
+    const p = pill.getBoundingClientRect();
+    const c = close.getBoundingClientRect();
+    return {
+      pillCenter: Math.round(p.top + p.height / 2),
+      closeCenter: Math.round(c.top + c.height / 2),
+      offset: Math.round((c.top + c.height / 2) - (p.top + p.height / 2))
+    };
+  });
+  check(Math.abs(sheetAlign.offset) <= 6, "close cross aligns with the language dropdown row",
+    JSON.stringify(sheetAlign));
   check(consoleErrors.length === 0, "still zero console errors after tapping", JSON.stringify(consoleErrors.slice(0, 3)));
 
   await browser.close();

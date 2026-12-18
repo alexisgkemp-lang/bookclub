@@ -486,7 +486,8 @@ body {
   flex: 0 0 auto;
   width: 42px;
   height: 42px;
-  margin-top: 28px;
+  /* centre the 42px cross on the language pill row (~33px tall) */
+  margin-top: -4px;
   border: 1px solid rgba(22, 24, 29, 0.1);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.72);
@@ -652,10 +653,6 @@ body {
     max-height: 78vh;
     padding: 10px 16px 22px;
     border-radius: 22px;
-  }
-
-  .sheet-close {
-    margin-top: 24px;
   }
 
   .time-label {
