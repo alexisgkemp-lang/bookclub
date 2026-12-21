@@ -25,7 +25,7 @@
     }
   ],
   "secrets": {
-    "required": ["ELEVENLABS_API_KEY", "OPENAI_API_KEY", "ADMIN_PASSWORD"]
+    "required": ["ELEVENLABS_API_KEY", "OPENAI_API_KEY", "ADMIN_PASSWORD", "SAIDWIRE_API_KEY"]
   },
   "vars": {
     "ELEVENLABS_VOICE_ID": "jfIS2w2yJi0grJZPyEsk",

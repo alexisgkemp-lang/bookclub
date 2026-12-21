@@ -28,6 +28,12 @@ const check = (ok, label, detail) => {
 
   await page.click(".lib-edit-btn");
   await page.waitForSelector("#lib-editor:not([hidden])", { timeout: 10000 });
+  // the editor fills after an async page fetch — wait for the load itself
+  await page.waitForFunction(
+    () => document.getElementById("lib-edit-title").value.length > 0
+      && document.getElementById("lib-edit-text").value.length > 0,
+    null, { timeout: 15000 }
+  );
 
   const loaded = await page.evaluate(() => ({
     title: document.getElementById("lib-edit-title").value,

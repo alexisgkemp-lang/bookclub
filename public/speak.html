@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atomic Speak</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" />
+    <link rel="stylesheet" href="speak.css?v=10" />
+  </head>
+  <body class="speak-body">
+    <main class="speak-shell">
+      <header class="speak-header">
+        <div class="speak-top">
+          <p class="speak-eyebrow">Atomic · Speak</p>
+          <a class="speak-back" href="https://atomic.community">← atomic.community</a>
+        </div>
+        <h1 id="set-title">Loading…</h1>
+        <p id="set-subtitle" class="set-subtitle"></p>
+      </header>
+
+      <div class="drill-progress">
+        <span id="progress-label">Sentence 1 of 6</span>
+      </div>
+
+      <section class="drill-card">
+        <div class="sentence-row">
+          <button id="hear-button" class="hear-button" aria-label="Hear the model sentence">
+            <span class="hear-icon" aria-hidden="true"></span>
+            <span>Hear it</span>
+          </button>
+          <p id="drill-sentence" class="drill-sentence" aria-label="Sentence to say"></p>
+        </div>
+
+        <aside class="language-point" id="language-point">
+          <p class="point-label" id="point-label"></p>
+          <p class="point-text" id="point-text"></p>
+          <p class="point-trap"><span class="trap-label">Watch out:</span> <span id="point-trap"></span></p>
+        </aside>
+      </section>
+
+      <section class="speak-stage">
+        <button id="speak-button" class="speak-button">
+          <span class="mic-icon" aria-hidden="true"></span>
+          <span id="speak-label">Speak</span>
+        </button>
+        <p id="stage-hint" class="stage-hint">Press, then read the sentence aloud — keep up with the pop.</p>
+      </section>
+
+      <audio id="model-audio" preload="auto"></audio>
+
+      <section id="result-panel" class="result-panel" hidden>
+        <div class="marks" id="marks" aria-label="words, rhythm, stress">
+          <div class="mark" id="mark-line" title="Words came through">
+            <svg class="mark-svg" viewBox="0 0 132 36" aria-hidden="true"><g id="mark-line-bars"></g></svg>
+          </div>
+          <div class="mark" id="mark-waves" title="Rhythm vs the model">
+            <svg class="mark-svg" viewBox="0 0 132 36" aria-hidden="true">
+              <path id="wave-ghost" class="wave-ghost" fill="none"></path>
+              <path id="wave-user" class="wave-user" fill="none"></path>
+            </svg>
+          </div>
+          <div class="mark" id="mark-stress" title="Stress vs the model">
+            <svg class="mark-svg stress-svg" viewBox="0 0 60 36" aria-hidden="true">
+              <text id="stress-glyph" class="stress-glyph" x="30" y="33" text-anchor="middle">ˈ</text>
+              <circle id="stress-dot" class="stress-dot" cx="30" cy="35" r="2.6"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <p id="keepup" class="keepup"></p>
+
+        <div class="result-actions">
+          <button id="replay-button" class="action-button">Hear yourself</button>
+          <button id="retry-button" class="action-button">Try again</button>
+          <button id="next-button" class="action-button primary">Next sentence</button>
+        </div>
+      </section>
+
+      <!-- coaching machinery: built, tested, switched off for the minimal
+           design (SHOW_COACHING in speak.js brings it all back) -->
+      <section id="feedback-card" class="feedback-card" hidden>
+        <p class="feedback-title">Coach</p>
+        <ul id="feedback-checks" class="feedback-checks"></ul>
+        <p id="feedback-praise" class="feedback-praise"></p>
+        <p id="feedback-rhythm" class="feedback-rhythm"></p>
+        <ul id="feedback-sounds" class="feedback-sounds"></ul>
+        <p id="feedback-tip" class="feedback-tip"></p>
+      </section>
+    </main>
+
+    <script src="speak.js?v=17"></script>
+  </body>
+</html>

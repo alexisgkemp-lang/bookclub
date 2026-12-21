@@ -55,6 +55,21 @@ const check = (ok, label, detail) => {
   check(/—/.test(prep.display || ""), "display keeps true em dashes");
   check((prep.notes || []).length > 0, "normalisation notes present", JSON.stringify(prep.notes?.slice(0, 3)));
 
+  // 3b. FIXTURE (2026-12-20): line-structured fiction — the Hemingway bug,
+  // where single-newline dialogue parsed as ONE block. Must stay separate.
+  const DIALOGUE = "“Last week he tried to commit suicide,” one waiter said.\n“Why?”\n“He was in despair.”\nThey sat together at a table.";
+  const dialRes = await fetch(`${BASE}/api/prepare`, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: AUTH },
+    body: JSON.stringify({ text: DIALOGUE })
+  });
+  const dial = await dialRes.json();
+  check(
+    (dial.blocks || []).length === 4,
+    "dialogue lines stay separate blocks (single newlines)",
+    JSON.stringify(dial.blocks?.map((b) => b.text.slice(0, 24)))
+  );
+
   // 4. generate (real ElevenLabs call)
   const genRes = await fetch(`${BASE}/api/generate`, {
     method: "POST",

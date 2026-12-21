@@ -33,11 +33,20 @@ const assets = {
 
 let source = fs.readFileSync(workerPath, "utf8");
 
-// inline the ESM text-pipeline module: this build produces a single-file worker
-const pipelineSource = fs.readFileSync(path.join(root, "src", "text-pipeline.mjs"), "utf8")
-  .replace(/^export\s+/gm, "");
-source = source.replace(/^import\s+\{[^}]*\}\s+from\s+"\.\/text-pipeline\.mjs";\s*$/m, "");
-source = `${pipelineSource}\n${source}`;
+// inline the ESM modules: this build produces a single-file worker
+const inlinedModules = ["text-pipeline.mjs", "drill.mjs", "drills.mjs"];
+const inlined = inlinedModules
+  .map((name) => fs.readFileSync(path.join(root, "src", name), "utf8")
+    .replace(/^import\s+\{[^}]*\}\s+from\s+"\.\/[\w.-]+";\s*$/gm, "") // cross-module imports vanish inlined
+    .replace(/^export\s+/gm, ""))
+  .join("\n");
+for (const name of inlinedModules) {
+  source = source.replace(
+    new RegExp(`^import\\s+\\{[^}]*\\}\\s+from\\s+"\\.\\/${name.replace(".", "\\.")}";\\s*$`, "m"),
+    ""
+  );
+}
+source = `${inlined}\n${source}`;
 
 source = source.replace(
   "    return env.ASSETS.fetch(request);\n",

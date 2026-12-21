@@ -108,6 +108,49 @@ test("parseBlocks: soft line breaks merge into one paragraph", () => {
   assert.equal(blocks[0].text, "one line wraps onto the next line.");
 });
 
+// ── FIXTURE (2026-12-20): speech lines in fiction are separated by SINGLE
+// newlines — the story "A Clean, Well-Lighted Place" parsed as ONE block. ──
+
+test("FIXTURE: dialogue lines separated by single newlines stay separate blocks", () => {
+  const blocks = parseBlocks(
+    "“Last week he tried to commit suicide,” one waiter said.\n“Why?”\n“He was in despair.”"
+  );
+  assert.equal(blocks.length, 3);
+  assert.equal(blocks[0].text, "“Last week he tried to commit suicide,” one waiter said.");
+  assert.equal(blocks[1].text, "“Why?”");
+  assert.equal(blocks[2].text, "“He was in despair.”");
+});
+
+test("FIXTURE: narrative after a closed speech line starts a new block", () => {
+  const blocks = parseBlocks("“He has plenty of money.”\nThey sat together at a table that was close against the wall.");
+  assert.equal(blocks.length, 2);
+});
+
+test("FIXTURE: speech opening mid-paragraph after narrative still splits", () => {
+  const blocks = parseBlocks("him.\n“Last week he tried to commit suicide,” one waiter said.");
+  assert.equal(blocks.length, 2);
+});
+
+test("typographic wraps inside a paragraph still merge (incl. wrapped dialogue)", () => {
+  const blocks = parseBlocks(
+    "the old man liked to sit late because he was deaf and he felt the\ndifference.\n\nAnd a new paragraph."
+  );
+  assert.equal(blocks.length, 2);
+  const speech = parseBlocks("“This speech line wraps\nonto the next line,” he said.");
+  assert.equal(speech.length, 1, "a wrapped speech line stays one block");
+});
+
+test("a possessive ending in bare ’ does NOT split the paragraph", () => {
+  const blocks = parseBlocks("the James boys’\nreputation was on the line.");
+  assert.equal(blocks.length, 1);
+});
+
+test("FIXTURE: stray combining marks are stripped, real accents survive", () => {
+  assert.equal(typographize("night.” ̊\n“What did he want?"), "night.”\n“What did he want?");
+  // decomposed "é" (e + combining acute) must NOT be stripped
+  assert.equal(typographize("caf\u0065\u0301"), "caf\u0065\u0301");
+});
+
 test("parseBlocks: short unpunctuated single line becomes a heading", () => {
   const blocks = parseBlocks("The Notice\n\nIt was a temporary matter.");
   assert.deepEqual(blocks.map((b) => b.type), ["heading", "paragraph"]);

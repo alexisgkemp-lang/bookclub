@@ -254,6 +254,11 @@ export const SPEECH_RULES = [
 export function typographize(text) {
   let s = String(text ?? "").replace(/\r\n?/g, "\n");
 
+  // stray combining marks (footnote markers like "̊" in web pastes) render as
+  // floating junk and become meaningless tokens — strip any mark that is NOT
+  // attached to a base letter (decomposed accents survive)
+  s = s.replace(/(?<!\p{L})\p{M}/gu, "");
+
   // dashes: hyphen runs and spaced em dashes become a closed-up em dash (book style)
   s = s.replace(/(\S)\s*--+\s*(\S)/g, "$1—$2");
   s = s.replace(/--+/g, "—");
@@ -288,6 +293,20 @@ function looksLikeHeading(line) {
   );
 }
 
+// Line-structured fiction: a line that OPENS speech begins a new block, and
+// so does a line that FOLLOWS closed speech (narrative resumes). Everything
+// else is a typographic wrap and merges — the standing rule for hard-wrapped
+// prose. Possessives ending in bare ’ do NOT close speech (boys’\nreputation).
+const OPEN_SPEECH = /^[“"‘'—–]/;
+const CLOSE_SPEECH_DOUBLE = /[”"][.!?…]?$/;
+const CLOSE_SPEECH_SINGLE = /[.!?…][’']$/;
+
+function startsNewBlock(prevLine, line) {
+  return OPEN_SPEECH.test(line)
+    || CLOSE_SPEECH_DOUBLE.test(prevLine)
+    || CLOSE_SPEECH_SINGLE.test(prevLine);
+}
+
 export function parseBlocks(text) {
   const src = String(text ?? "").replace(/\r\n?/g, "\n").trim();
   if (!src) return [];
@@ -317,6 +336,7 @@ export function parseBlocks(text) {
         blocks.push({ type: "heading", level: 2, text: hash[1].trim() });
         continue;
       }
+      if (buffer.length && startsNewBlock(buffer[buffer.length - 1], line)) flush();
       buffer.push(line);
     }
     flush();
@@ -583,7 +603,9 @@ function normWord(w) {
 // "19th", "50%", "1984") where our speech text has words ("two", "nineteenth",
 // "fifty percent", "nineteen eighty four"). Expanding both sides through the
 // same canonical form lets the matcher recognise either spelling.
-function canonUnits(raw) {
+// Exported for the speak-drill matcher (src/drill.mjs) — one canonicalisation
+// for every text↔speech matching in the app.
+export function canonUnits(raw) {
   const t = String(raw).trim().replace(/^[("“‘\[']+|[).,;:!?"”’\]']+$/g, "");
   if (!t) return [];
 
@@ -637,6 +659,8 @@ function canonUnits(raw) {
 
   return [normWord(t)].filter(Boolean);
 }
+
+export { normWord };
 
 // Word-level mapping: match expected speech words (from the token map) against
 // measured word timings and hand each display token its window. Used for the

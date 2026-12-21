@@ -31,7 +31,7 @@ const STATIC_ASSETS = {
   "/play.html": {
     "contentType": "text/html; charset=utf-8",
     "revalidate": true,
-    "body": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\r\n    <title>Atomic Reading</title>\r\n    <link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap\" />\r\n    <link rel=\"stylesheet\" href=\"styles.css?v=10\" />\r\n  </head>\r\n  <body class=\"reader-body\">\r\n    <main class=\"reader-shell\">\r\n      <section class=\"reader-page\">\r\n        <div id=\"marginalia-layer\" class=\"marginalia-layer\" aria-hidden=\"true\"></div>\r\n\r\n        <header class=\"reader-header\">\r\n          <div class=\"reader-top\">\r\n            <p class=\"reader-eyebrow\">Atomic &middot; Reading</p>\r\n            <a class=\"reader-back\" href=\"https://atomic.community\">&larr; atomic.community</a>\r\n          </div>\r\n          <div>\r\n            <h1 id=\"page-title\">Loading...</h1>\r\n            <p id=\"page-subline\" class=\"page-subline\" hidden></p>\r\n          </div>\r\n        </header>\r\n\r\n        <p class=\"reader-hint\">Tap a word to check its meaning.</p>\r\n\r\n        <div id=\"resume-bar\" class=\"resume-bar\" hidden></div>\r\n\r\n        <article id=\"transcript\" class=\"transcript\" aria-label=\"Synced transcript\"></article>\r\n\r\n        <footer class=\"player-bar\">\r\n          <div class=\"transport-controls\">\r\n            <button id=\"play-button\" class=\"play-button\" aria-label=\"Play\" disabled>\r\n              <span class=\"play-icon\" aria-hidden=\"true\"></span>\r\n            </button>\r\n            <button id=\"pause-button\" class=\"pause-button\" aria-label=\"Pause\" disabled>\r\n              <span class=\"pause-icon\" aria-hidden=\"true\"></span>\r\n            </button>\r\n          </div>\r\n          <div class=\"timeline\">\r\n            <div id=\"progress\" class=\"progress\"></div>\r\n          </div>\r\n          <span id=\"time-label\" class=\"time-label\">0:00</span>\r\n          <audio id=\"audio\" preload=\"auto\"></audio>\r\n        </footer>\r\n\r\n        <section id=\"word-sheet\" class=\"word-sheet\" aria-live=\"polite\">\r\n          <div class=\"word-sheet-handle\"></div>\r\n          <div class=\"word-sheet-top\">\r\n            <div class=\"word-sheet-heading\">\r\n              <div class=\"language-pill\">\r\n                <span aria-hidden=\"true\">Translation</span>\r\n                <select id=\"language-select\" class=\"language-select\" aria-label=\"Translation language\">\r\n                  <option>Turkish</option>\r\n                  <option>Spanish</option>\r\n                  <option>French</option>\r\n                  <option>Italian</option>\r\n                  <option>German</option>\r\n                  <option>Portuguese</option>\r\n                  <option>Arabic</option>\r\n                  <option>Chinese</option>\r\n                  <option>Japanese</option>\r\n                  <option>Korean</option>\r\n                  <option>Polish</option>\r\n                  <option>Russian</option>\r\n                </select>\r\n              </div>\r\n              <h2 id=\"sheet-word\">Choose a word</h2>\r\n            </div>\r\n            <button id=\"sheet-close\" class=\"sheet-close\" aria-label=\"Close word help\">&times;</button>\r\n          </div>\r\n\r\n          <div id=\"sheet-content\" class=\"sheet-content\">\r\n            <p>Select your language, then tap any word for a definition and translation.</p>\r\n          </div>\r\n        </section>\r\n      </section>\r\n    </main>\r\n\r\n    <script src=\"play.js?v=10\"></script>\r\n  </body>\r\n</html>\r\n"
+    "body": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\r\n    <title>Atomic Reading</title>\r\n    <link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\r\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\r\n    <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap\" />\r\n    <link rel=\"stylesheet\" href=\"styles.css?v=11\" />\r\n  </head>\r\n  <body class=\"reader-body\">\r\n    <main class=\"reader-shell\">\r\n      <section class=\"reader-page\">\r\n        <div id=\"marginalia-layer\" class=\"marginalia-layer\" aria-hidden=\"true\"></div>\r\n\r\n        <header class=\"reader-header\">\r\n          <div class=\"reader-top\">\r\n            <p class=\"reader-eyebrow\">Atomic &middot; Reading</p>\r\n            <a class=\"reader-back\" href=\"https://atomic.community\">&larr; atomic.community</a>\r\n          </div>\r\n          <div>\r\n            <h1 id=\"page-title\">Loading...</h1>\r\n            <p id=\"page-subline\" class=\"page-subline\" hidden></p>\r\n          </div>\r\n        </header>\r\n\r\n        <p class=\"reader-hint\">Tap a word to check its meaning.</p>\r\n\r\n        <div id=\"resume-bar\" class=\"resume-bar\" hidden></div>\r\n\r\n        <article id=\"transcript\" class=\"transcript\" aria-label=\"Synced transcript\"></article>\r\n\r\n        <footer class=\"player-bar\">\r\n          <div class=\"transport-controls\">\r\n            <button id=\"play-button\" class=\"play-button\" aria-label=\"Play\" disabled>\r\n              <span class=\"play-icon\" aria-hidden=\"true\"></span>\r\n            </button>\r\n            <button id=\"pause-button\" class=\"pause-button\" aria-label=\"Pause\" disabled>\r\n              <span class=\"pause-icon\" aria-hidden=\"true\"></span>\r\n            </button>\r\n          </div>\r\n          <div class=\"timeline\">\r\n            <div id=\"progress\" class=\"progress\"></div>\r\n          </div>\r\n          <span id=\"time-label\" class=\"time-label\">0:00</span>\r\n          <audio id=\"audio\" preload=\"auto\"></audio>\r\n        </footer>\r\n\r\n        <section id=\"word-sheet\" class=\"word-sheet\" aria-live=\"polite\">\r\n          <div class=\"word-sheet-handle\"></div>\r\n          <div class=\"word-sheet-top\">\r\n            <div class=\"word-sheet-heading\">\r\n              <div class=\"language-pill\">\r\n                <span aria-hidden=\"true\">Translation</span>\r\n                <select id=\"language-select\" class=\"language-select\" aria-label=\"Translation language\">\r\n                  <option>Turkish</option>\r\n                  <option>Spanish</option>\r\n                  <option>French</option>\r\n                  <option>Italian</option>\r\n                  <option>German</option>\r\n                  <option>Portuguese</option>\r\n                  <option>Arabic</option>\r\n                  <option>Chinese</option>\r\n                  <option>Japanese</option>\r\n                  <option>Korean</option>\r\n                  <option>Polish</option>\r\n                  <option>Russian</option>\r\n                </select>\r\n              </div>\r\n              <h2 id=\"sheet-word\">Choose a word</h2>\r\n            </div>\r\n            <button id=\"sheet-close\" class=\"sheet-close\" aria-label=\"Close word help\">&times;</button>\r\n          </div>\r\n\r\n          <div id=\"sheet-content\" class=\"sheet-content\">\r\n            <p>Select your language, then tap any word for a definition and translation.</p>\r\n          </div>\r\n        </section>\r\n      </section>\r\n    </main>\r\n\r\n    <script src=\"play.js?v=11\"></script>\r\n  </body>\r\n</html>\r\n"
   },
   "/daily.html": {
     "contentType": "text/html; charset=utf-8",
@@ -45,7 +45,7 @@ const STATIC_ASSETS = {
   },
   "/styles.css": {
     "contentType": "text/css; charset=utf-8",
-    "body": ":root {\r\n  --ink: #05007a;\r\n  --muted: #7c746b;\r\n  --line: rgba(5, 0, 122, 0.14);\r\n  --paper: #f7f6f2;\r\n  --admin-bg: #f3f4f6;\r\n  --admin-panel: #ffffff;\r\n}\r\n\r\n* {\r\n  box-sizing: border-box;\r\n}\r\n\r\nbody {\r\n  margin: 0;\r\n  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\r\n}\r\n\r\n.admin-body {\r\n  min-height: 100vh;\r\n  background: var(--admin-bg);\r\n  color: #171717;\r\n}\r\n\r\n.admin-shell {\r\n  width: min(860px, calc(100vw - 32px));\r\n  margin: 0 auto;\r\n  padding: 56px 0;\r\n}\r\n\r\n.admin-panel {\r\n  background: var(--admin-panel);\r\n  border: 1px solid #e5e7eb;\r\n  border-radius: 8px;\r\n  padding: 32px;\r\n}\r\n\r\n.admin-label {\r\n  margin: 0 0 10px;\r\n  color: var(--muted);\r\n  font-size: 12px;\r\n  font-weight: 700;\r\n  letter-spacing: 0.08em;\r\n  text-transform: uppercase;\r\n}\r\n\r\n.admin-panel h1 {\r\n  margin: 0;\r\n  font-size: clamp(30px, 4vw, 48px);\r\n  line-height: 1.05;\r\n}\r\n\r\n.admin-copy {\r\n  max-width: 620px;\r\n  margin: 18px 0 28px;\r\n  color: #565f6a;\r\n  font-size: 17px;\r\n  line-height: 1.6;\r\n}\r\n\r\n.create-form {\r\n  display: grid;\r\n  gap: 12px;\r\n}\r\n\r\n.create-form label {\r\n  margin-top: 8px;\r\n  color: #374151;\r\n  font-size: 14px;\r\n  font-weight: 700;\r\n}\r\n\r\n.create-form input,\r\n.create-form textarea,\r\n.create-form select {\r\n  width: 100%;\r\n  border: 1px solid #d1d5db;\r\n  border-radius: 6px;\r\n  padding: 12px 13px;\r\n  font: inherit;\r\n}\r\n\r\n.create-form textarea {\r\n  resize: vertical;\r\n  line-height: 1.5;\r\n}\r\n\r\n.create-form button {\r\n  margin-top: 12px;\r\n  border: 0;\r\n  border-radius: 6px;\r\n  background: #1f2937;\r\n  color: #ffffff;\r\n  cursor: pointer;\r\n  font: inherit;\r\n  font-weight: 700;\r\n  padding: 13px 18px;\r\n}\r\n\r\n.create-form button:disabled {\r\n  cursor: wait;\r\n  opacity: 0.65;\r\n}\r\n\r\n.form-status {\r\n  min-height: 24px;\r\n  margin: 4px 0 0;\r\n  color: #4b5563;\r\n  font-size: 14px;\r\n}\r\n\r\n.admin-home {\r\n  display: inline-block;\r\n  margin-bottom: 14px;\r\n  color: var(--muted);\r\n  font-size: 13px;\r\n  text-decoration: none;\r\n}\r\n\r\n.admin-home:hover {\r\n  color: var(--ink);\r\n  text-decoration: underline;\r\n}\r\n\r\n.admin-hint {\r\n  margin: 2px 0 0;\r\n  color: var(--muted);\r\n  font-size: 13px;\r\n  line-height: 1.55;\r\n}\r\n\r\n.admin-actions {\r\n  display: flex;\r\n  gap: 10px;\r\n}\r\n\r\n.create-form button[type=\"button\"] {\r\n  background: transparent;\r\n  border: 1px solid #d1d5db;\r\n  color: #374151;\r\n}\r\n\r\n.create-form button[type=\"button\"]:hover {\r\n  background: #f3f4f6;\r\n}\r\n\r\n.qa-panel {\r\n  margin-top: 22px;\r\n  padding: 16px 18px;\r\n  background: var(--admin-panel);\r\n  border: 1px solid #e5e7eb;\r\n  border-radius: 8px;\r\n}\r\n\r\n.qa-panel h2 {\r\n  margin: 0 0 10px;\r\n  font-size: 17px;\r\n}\r\n\r\n.qa-block {\r\n  margin: 8px 0 14px;\r\n  padding: 10px 12px;\r\n  background: var(--admin-bg);\r\n  border-radius: 6px;\r\n  font-size: 14px;\r\n  line-height: 1.55;\r\n  white-space: pre-wrap;\r\n}\r\n\r\n.qa-block.is-heading {\r\n  font-weight: 700;\r\n  font-size: 15px;\r\n}\r\n\r\n.qa-speech {\r\n  font-family: Georgia, \"Times New Roman\", serif;\r\n  color: #374151;\r\n}\r\n\r\n.qa-list {\r\n  margin: 6px 0 0;\r\n  padding-left: 18px;\r\n  color: #4b5563;\r\n  font-size: 13px;\r\n  line-height: 1.65;\r\n}\r\n\r\n.qa-quiet {\r\n  color: var(--muted);\r\n  font-size: 13px;\r\n}\r\n\r\n.qa-warn {\r\n  color: #9a3412;\r\n}\r\n\r\n.reader-body {\r\n  min-height: 100vh;\r\n  color: var(--ink);\r\n  background:\r\n    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.92), transparent 34rem),\r\n    linear-gradient(135deg, #f0f0ec 0%, #fbfaf6 45%, #e9e8e2 100%);\r\n}\r\n\r\n.reader-shell {\r\n  min-height: 100vh;\r\n  display: grid;\r\n  place-items: center;\r\n  padding: 40px 18px;\r\n}\r\n\r\n.reader-page {\r\n  position: relative;\r\n  overflow: hidden;\r\n  width: min(820px, 100%);\r\n  min-height: min(1040px, calc(100vh - 80px));\r\n  padding: clamp(28px, 5vw, 64px) clamp(26px, 5vw, 64px) 150px;\r\n  background:\r\n    linear-gradient(90deg, rgba(255, 255, 255, 0.46), transparent 18%, transparent 82%, rgba(61, 67, 72, 0.04)),\r\n    var(--paper);\r\n  border: 1px solid rgba(70, 76, 82, 0.12);\r\n  box-shadow: 0 30px 80px rgba(45, 48, 51, 0.14), inset 0 0 70px rgba(70, 76, 82, 0.035);\r\n}\r\n\r\n.marginalia-layer {\r\n  position: fixed;\r\n  inset: 0;\r\n  overflow: hidden;\r\n  pointer-events: none;\r\n  z-index: 20;\r\n}\r\n\r\n.marginalia {\r\n  position: absolute;\r\n  right: max(28px, calc((100vw - 820px) / 2 + 54px));\r\n  bottom: 96px;\r\n  width: clamp(54px, 9vw, 86px);\r\n  opacity: 0;\r\n  filter: drop-shadow(0 10px 12px rgba(5, 0, 122, 0.08));\r\n  animation: floatMarginalia 5.2s ease-out forwards;\r\n}\r\n\r\n.marginalia svg {\r\n  display: block;\r\n  width: 100%;\r\n  height: auto;\r\n}\r\n\r\n@keyframes floatMarginalia {\r\n  0% {\r\n    opacity: 0;\r\n    transform: translate3d(0, 18px, 0) rotate(-4deg) scale(0.95);\r\n  }\r\n  14% {\r\n    opacity: 0.72;\r\n  }\r\n  72% {\r\n    opacity: 0.64;\r\n  }\r\n  100% {\r\n    opacity: 0;\r\n    transform: translate3d(-26px, -210px, 0) rotate(3deg) scale(1.04);\r\n  }\r\n}\r\n\r\n.reader-header {\r\n  padding-bottom: 38px;\r\n  border-bottom: 1px solid var(--line);\r\n}\r\n\r\n.reader-top {\r\n  display: flex;\r\n  align-items: baseline;\r\n  justify-content: space-between;\r\n  gap: 12px;\r\n  margin-bottom: 20px;\r\n}\r\n\r\n.reader-eyebrow {\r\n  margin: 0;\r\n  color: var(--muted);\r\n  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;\r\n  font-size: 12px;\r\n  font-weight: 700;\r\n  letter-spacing: 0.14em;\r\n  text-transform: uppercase;\r\n}\r\n\r\n.reader-back {\r\n  color: rgba(5, 0, 122, 0.55);\r\n  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;\r\n  font-size: 13px;\r\n  text-decoration: none;\r\n  white-space: nowrap;\r\n}\r\n\r\n.reader-back:hover {\r\n  color: var(--ink);\r\n  text-decoration: underline;\r\n}\r\n\r\n.reader-header h1 {\r\n  margin: 0;\r\n  font-family: \"Newsreader\", Georgia, \"Times New Roman\", serif;\r\n  font-size: clamp(32px, 4vw, 50px);\r\n  font-weight: 500;\r\n  line-height: 1.05;\r\n}\r\n\r\n.page-subline {\r\n  margin: 12px 0 0;\r\n  font-family: \"Newsreader\", Georgia, \"Times New Roman\", serif;\r\n  font-style: italic;\r\n  font-size: clamp(17px, 1.7vw, 22px);\r\n  line-height: 1.45;\r\n  color: rgba(5, 0, 122, 0.6);\r\n}\r\n\r\n.reader-hint {\r\n  width: fit-content;\r\n  margin: 18px 0 0;\r\n  color: rgba(5, 0, 122, 0.5);\r\n  font-size: 14px;\r\n  line-height: 1.35;\r\n}\r\n\r\n.resume-bar {\r\n  margin: 12px 0 0;\r\n}\r\n\r\n.resume-btn {\r\n  display: inline-block;\r\n  padding: 10px 20px;\r\n  background: rgba(5, 0, 122, 0.06);\r\n  border: 1px solid rgba(5, 0, 122, 0.12);\r\n  border-radius: 8px;\r\n  color: rgba(5, 0, 122, 0.7);\r\n  font-size: 14px;\r\n  cursor: pointer;\r\n  transition: background 0.2s;\r\n}\r\n.resume-btn:hover {\r\n  background: rgba(5, 0, 122, 0.1);\r\n}\r\n\r\n.transcript {\r\n  max-width: 620px;\r\n  margin: clamp(34px, 5vw, 62px) auto 96px;\r\n  font-family: Georgia, \"Times New Roman\", serif;\r\n  font-size: clamp(23px, 2.25vw, 34px);\r\n  line-height: 1.68;\r\n}\r\n\r\n.transcript-block {\r\n  margin: 0;\r\n}\r\n\r\n.transcript-paragraph {\r\n  margin: 0 0 1.15em;\r\n  text-wrap: pretty;\r\n  hyphens: auto;\r\n}\r\n\r\n.transcript-heading {\r\n  margin: 2.4em 0 1em;\r\n  font-family: Georgia, \"Times New Roman\", serif;\r\n  font-size: 0.8em;\r\n  font-weight: 600;\r\n  font-variant: small-caps;\r\n  letter-spacing: 0.07em;\r\n  line-height: 1.4;\r\n  text-wrap: balance;\r\n}\r\n\r\n.transcript-heading::after {\r\n  content: \"\";\r\n  display: block;\r\n  width: min(33%, 180px);\r\n  height: 1px;\r\n  margin-top: 0.9em;\r\n  background: rgba(5, 0, 122, 0.22);\r\n}\r\n\r\n.transcript-heading:first-child {\r\n  margin-top: 0;\r\n}\r\n\r\n.word {\r\n  color: rgba(5, 0, 122, 0.24);\r\n  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);\r\n  transition: color 180ms ease, text-shadow 180ms ease;\r\n  cursor: pointer;\r\n}\r\n\r\n.word.spoken,\r\n.word.current {\r\n  color: rgba(5, 0, 122, 0.95);\r\n  text-shadow: none;\r\n}\r\n\r\n.word:focus-visible {\r\n  outline: 2px solid rgba(31, 41, 55, 0.35);\r\n  outline-offset: 3px;\r\n  border-radius: 3px;\r\n}\r\n\r\n.player-bar {\r\n  position: fixed;\r\n  left: 50%;\r\n  bottom: max(18px, env(safe-area-inset-bottom));\r\n  z-index: 40;\r\n  display: grid;\r\n  grid-template-columns: auto 1fr auto;\r\n  align-items: center;\r\n  gap: 16px;\r\n  width: min(680px, calc(100vw - 32px));\r\n  margin: 0;\r\n  padding: 14px 16px;\r\n  transform: translateX(-50%);\r\n  background: rgba(255, 255, 255, 0.82);\r\n  border: 1px solid rgba(52, 59, 66, 0.13);\r\n  border-radius: 8px;\r\n  box-shadow: 0 18px 50px rgba(45, 48, 51, 0.11);\r\n  backdrop-filter: blur(18px);\r\n}\r\n\r\n.word-sheet {\r\n  position: fixed;\r\n  left: 50%;\r\n  bottom: 10px;\r\n  z-index: 60;\r\n  width: min(760px, calc(100vw - 20px));\r\n  max-height: min(72vh, 540px);\r\n  overflow: auto;\r\n  padding: 12px 18px 24px;\r\n  transform: translate(-50%, calc(100% + 18px));\r\n  transition: transform 260ms ease, opacity 260ms ease;\r\n  opacity: 0;\r\n  background: rgba(250, 250, 249, 0.96);\r\n  border: 1px solid rgba(29, 31, 36, 0.12);\r\n  border-radius: 24px;\r\n  box-shadow: 0 24px 80px rgba(22, 24, 29, 0.18);\r\n  backdrop-filter: blur(20px) saturate(1.04);\r\n}\r\n\r\n.word-sheet.is-open {\r\n  transform: translate(-50%, 0);\r\n  opacity: 1;\r\n}\r\n\r\n.word-sheet-handle {\r\n  width: 44px;\r\n  height: 4px;\r\n  margin: 2px auto 18px;\r\n  border-radius: 999px;\r\n  background: rgba(22, 24, 29, 0.14);\r\n}\r\n\r\n.word-sheet-top {\r\n  display: flex;\r\n  align-items: stretch;\r\n  justify-content: space-between;\r\n  gap: 14px;\r\n  margin-bottom: 18px;\r\n}\r\n\r\n.word-sheet-heading {\r\n  display: grid;\r\n  gap: 18px;\r\n  min-width: 0;\r\n  flex: 1;\r\n}\r\n\r\n.word-sheet h2 {\r\n  margin: 0;\r\n  font-family: Georgia, \"Times New Roman\", serif;\r\n  font-size: clamp(34px, 8vw, 52px);\r\n  font-weight: 500;\r\n  line-height: 0.98;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.sheet-close {\r\n  display: grid;\r\n  place-items: center;\r\n  flex: 0 0 auto;\r\n  width: 42px;\r\n  height: 42px;\r\n  margin-top: 28px;\r\n  border: 1px solid rgba(22, 24, 29, 0.1);\r\n  border-radius: 12px;\r\n  background: rgba(255, 255, 255, 0.72);\r\n  color: #3a3d43;\r\n  cursor: pointer;\r\n  font: 300 24px/1 Arial, Helvetica, sans-serif;\r\n  padding: 0;\r\n  box-shadow: 0 4px 14px rgba(22, 24, 29, 0.06);\r\n}\r\n\r\n.language-pill {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  width: fit-content;\r\n  max-width: 100%;\r\n  gap: 8px;\r\n  border: 1px solid rgba(22, 24, 29, 0.12);\r\n  border-radius: 14px;\r\n  background: rgba(255, 255, 255, 0.84);\r\n  padding: 8px 10px;\r\n  color: #60646c;\r\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);\r\n  font: 500 14px/1.1 system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\r\n}\r\n\r\n.language-select {\r\n  min-width: 92px;\r\n  max-width: 150px;\r\n  border: 0;\r\n  background: transparent;\r\n  color: #191b20;\r\n  font: inherit;\r\n  padding: 0 18px 0 0;\r\n  cursor: pointer;\r\n}\r\n\r\n.sheet-content {\r\n  color: #2f2a24;\r\n  font-size: 16px;\r\n  line-height: 1.55;\r\n}\r\n\r\n.definition-card {\r\n  display: grid;\r\n  gap: 14px;\r\n  border-top: 1px solid rgba(22, 24, 29, 0.08);\r\n  padding-top: 18px;\r\n  font-size: 18px;\r\n  line-height: 1.5;\r\n}\r\n\r\n.definition-card p {\r\n  margin: 0;\r\n}\r\n\r\n.definition-line {\r\n  color: var(--ink);\r\n}\r\n\r\n.translation-line {\r\n  color: #41454d;\r\n  font-weight: 520;\r\n}\r\n\r\n.example-line {\r\n  color: #71757e;\r\n  font-style: italic;\r\n}\r\n\r\n.transport-controls {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n}\r\n\r\n.play-button,\r\n.pause-button {\r\n  display: grid;\r\n  place-items: center;\r\n  width: 42px;\r\n  height: 42px;\r\n  padding: 0;\r\n  background: #ffffff;\r\n  border: 1px solid rgba(31, 41, 55, 0.14);\r\n  border-radius: 999px;\r\n  box-shadow: 0 8px 18px rgba(31, 41, 55, 0.12);\r\n  cursor: pointer;\r\n}\r\n\r\n.play-button:disabled,\r\n.pause-button:disabled {\r\n  cursor: wait;\r\n  opacity: 0.5;\r\n}\r\n\r\n.play-icon {\r\n  width: 0;\r\n  height: 0;\r\n  margin-left: 3px;\r\n  border-top: 8px solid transparent;\r\n  border-bottom: 8px solid transparent;\r\n  border-left: 12px solid #111827;\r\n}\r\n\r\n.pause-icon {\r\n  width: 12px;\r\n  height: 16px;\r\n  background: linear-gradient(90deg, #111827 0 34%, transparent 34% 66%, #111827 66% 100%);\r\n}\r\n\r\n.timeline {\r\n  height: 5px;\r\n  overflow: hidden;\r\n  background: rgba(5, 0, 122, 0.12);\r\n  border-radius: 999px;\r\n}\r\n\r\n.progress {\r\n  width: 0;\r\n  height: 100%;\r\n  background: var(--ink);\r\n}\r\n\r\n.time-label {\r\n  color: var(--muted);\r\n  font-size: 13px;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n@media (max-width: 640px) {\r\n  .admin-panel {\r\n    padding: 22px;\r\n  }\r\n\r\n  .reader-shell {\r\n    padding: 0;\r\n    place-items: stretch;\r\n  }\r\n\r\n  .reader-page {\r\n    min-height: 100vh;\r\n    padding: 28px 22px 132px;\r\n    border: 0;\r\n  }\r\n\r\n  .transcript {\r\n    max-width: 100%;\r\n    font-size: clamp(22px, 6.1vw, 30px);\r\n    line-height: 1.62;\r\n  }\r\n\r\n  .player-bar {\r\n    grid-template-columns: auto 1fr;\r\n    width: calc(100vw - 24px);\r\n    bottom: max(12px, env(safe-area-inset-bottom));\r\n    padding: 12px;\r\n    gap: 12px;\r\n  }\r\n\r\n  .word-sheet {\r\n    bottom: max(8px, env(safe-area-inset-bottom));\r\n    width: calc(100vw - 12px);\r\n    max-height: 78vh;\r\n    padding: 10px 16px 22px;\r\n    border-radius: 22px;\r\n  }\r\n\r\n  .sheet-close {\r\n    margin-top: 24px;\r\n  }\r\n\r\n  .time-label {\r\n    display: none;\r\n  }\r\n}\r\n"
+    "body": ":root {\r\n  --ink: #05007a;\r\n  --muted: #7c746b;\r\n  --line: rgba(5, 0, 122, 0.14);\r\n  --paper: #f7f6f2;\r\n  --admin-bg: #f3f4f6;\r\n  --admin-panel: #ffffff;\r\n}\r\n\r\n* {\r\n  box-sizing: border-box;\r\n}\r\n\r\nbody {\r\n  margin: 0;\r\n  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\r\n}\r\n\r\n.admin-body {\r\n  min-height: 100vh;\r\n  background: var(--admin-bg);\r\n  color: #171717;\r\n}\r\n\r\n.admin-shell {\r\n  width: min(860px, calc(100vw - 32px));\r\n  margin: 0 auto;\r\n  padding: 56px 0;\r\n}\r\n\r\n.admin-panel {\r\n  background: var(--admin-panel);\r\n  border: 1px solid #e5e7eb;\r\n  border-radius: 8px;\r\n  padding: 32px;\r\n}\r\n\r\n.admin-label {\r\n  margin: 0 0 10px;\r\n  color: var(--muted);\r\n  font-size: 12px;\r\n  font-weight: 700;\r\n  letter-spacing: 0.08em;\r\n  text-transform: uppercase;\r\n}\r\n\r\n.admin-panel h1 {\r\n  margin: 0;\r\n  font-size: clamp(30px, 4vw, 48px);\r\n  line-height: 1.05;\r\n}\r\n\r\n.admin-copy {\r\n  max-width: 620px;\r\n  margin: 18px 0 28px;\r\n  color: #565f6a;\r\n  font-size: 17px;\r\n  line-height: 1.6;\r\n}\r\n\r\n.create-form {\r\n  display: grid;\r\n  gap: 12px;\r\n}\r\n\r\n.create-form label {\r\n  margin-top: 8px;\r\n  color: #374151;\r\n  font-size: 14px;\r\n  font-weight: 700;\r\n}\r\n\r\n.create-form input,\r\n.create-form textarea,\r\n.create-form select {\r\n  width: 100%;\r\n  border: 1px solid #d1d5db;\r\n  border-radius: 6px;\r\n  padding: 12px 13px;\r\n  font: inherit;\r\n}\r\n\r\n.create-form textarea {\r\n  resize: vertical;\r\n  line-height: 1.5;\r\n}\r\n\r\n.create-form button {\r\n  margin-top: 12px;\r\n  border: 0;\r\n  border-radius: 6px;\r\n  background: #1f2937;\r\n  color: #ffffff;\r\n  cursor: pointer;\r\n  font: inherit;\r\n  font-weight: 700;\r\n  padding: 13px 18px;\r\n}\r\n\r\n.create-form button:disabled {\r\n  cursor: wait;\r\n  opacity: 0.65;\r\n}\r\n\r\n.form-status {\r\n  min-height: 24px;\r\n  margin: 4px 0 0;\r\n  color: #4b5563;\r\n  font-size: 14px;\r\n}\r\n\r\n.admin-home {\r\n  display: inline-block;\r\n  margin-bottom: 14px;\r\n  color: var(--muted);\r\n  font-size: 13px;\r\n  text-decoration: none;\r\n}\r\n\r\n.admin-home:hover {\r\n  color: var(--ink);\r\n  text-decoration: underline;\r\n}\r\n\r\n.admin-hint {\r\n  margin: 2px 0 0;\r\n  color: var(--muted);\r\n  font-size: 13px;\r\n  line-height: 1.55;\r\n}\r\n\r\n.admin-actions {\r\n  display: flex;\r\n  gap: 10px;\r\n}\r\n\r\n.create-form button[type=\"button\"] {\r\n  background: transparent;\r\n  border: 1px solid #d1d5db;\r\n  color: #374151;\r\n}\r\n\r\n.create-form button[type=\"button\"]:hover {\r\n  background: #f3f4f6;\r\n}\r\n\r\n.qa-panel {\r\n  margin-top: 22px;\r\n  padding: 16px 18px;\r\n  background: var(--admin-panel);\r\n  border: 1px solid #e5e7eb;\r\n  border-radius: 8px;\r\n}\r\n\r\n.qa-panel h2 {\r\n  margin: 0 0 10px;\r\n  font-size: 17px;\r\n}\r\n\r\n.qa-block {\r\n  margin: 8px 0 14px;\r\n  padding: 10px 12px;\r\n  background: var(--admin-bg);\r\n  border-radius: 6px;\r\n  font-size: 14px;\r\n  line-height: 1.55;\r\n  white-space: pre-wrap;\r\n}\r\n\r\n.qa-block.is-heading {\r\n  font-weight: 700;\r\n  font-size: 15px;\r\n}\r\n\r\n.qa-speech {\r\n  font-family: Georgia, \"Times New Roman\", serif;\r\n  color: #374151;\r\n}\r\n\r\n.qa-list {\r\n  margin: 6px 0 0;\r\n  padding-left: 18px;\r\n  color: #4b5563;\r\n  font-size: 13px;\r\n  line-height: 1.65;\r\n}\r\n\r\n.qa-quiet {\r\n  color: var(--muted);\r\n  font-size: 13px;\r\n}\r\n\r\n.qa-warn {\r\n  color: #9a3412;\r\n}\r\n\r\n.reader-body {\r\n  min-height: 100vh;\r\n  color: var(--ink);\r\n  background:\r\n    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.92), transparent 34rem),\r\n    linear-gradient(135deg, #f0f0ec 0%, #fbfaf6 45%, #e9e8e2 100%);\r\n}\r\n\r\n.reader-shell {\r\n  min-height: 100vh;\r\n  display: grid;\r\n  place-items: center;\r\n  padding: 40px 18px;\r\n}\r\n\r\n.reader-page {\r\n  position: relative;\r\n  overflow: hidden;\r\n  width: min(820px, 100%);\r\n  min-height: min(1040px, calc(100vh - 80px));\r\n  padding: clamp(28px, 5vw, 64px) clamp(26px, 5vw, 64px) 150px;\r\n  background:\r\n    linear-gradient(90deg, rgba(255, 255, 255, 0.46), transparent 18%, transparent 82%, rgba(61, 67, 72, 0.04)),\r\n    var(--paper);\r\n  border: 1px solid rgba(70, 76, 82, 0.12);\r\n  box-shadow: 0 30px 80px rgba(45, 48, 51, 0.14), inset 0 0 70px rgba(70, 76, 82, 0.035);\r\n}\r\n\r\n.marginalia-layer {\r\n  position: fixed;\r\n  inset: 0;\r\n  overflow: hidden;\r\n  pointer-events: none;\r\n  z-index: 20;\r\n}\r\n\r\n.marginalia {\r\n  position: absolute;\r\n  right: max(28px, calc((100vw - 820px) / 2 + 54px));\r\n  bottom: 96px;\r\n  width: clamp(54px, 9vw, 86px);\r\n  opacity: 0;\r\n  filter: drop-shadow(0 10px 12px rgba(5, 0, 122, 0.08));\r\n  animation: floatMarginalia 5.2s ease-out forwards;\r\n}\r\n\r\n.marginalia svg {\r\n  display: block;\r\n  width: 100%;\r\n  height: auto;\r\n}\r\n\r\n@keyframes floatMarginalia {\r\n  0% {\r\n    opacity: 0;\r\n    transform: translate3d(0, 18px, 0) rotate(-4deg) scale(0.95);\r\n  }\r\n  14% {\r\n    opacity: 0.72;\r\n  }\r\n  72% {\r\n    opacity: 0.64;\r\n  }\r\n  100% {\r\n    opacity: 0;\r\n    transform: translate3d(-26px, -210px, 0) rotate(3deg) scale(1.04);\r\n  }\r\n}\r\n\r\n.reader-header {\r\n  padding-bottom: 38px;\r\n  border-bottom: 1px solid var(--line);\r\n}\r\n\r\n.reader-top {\r\n  display: flex;\r\n  align-items: baseline;\r\n  justify-content: space-between;\r\n  gap: 12px;\r\n  margin-bottom: 20px;\r\n}\r\n\r\n.reader-eyebrow {\r\n  margin: 0;\r\n  color: var(--muted);\r\n  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;\r\n  font-size: 12px;\r\n  font-weight: 700;\r\n  letter-spacing: 0.14em;\r\n  text-transform: uppercase;\r\n}\r\n\r\n.reader-back {\r\n  color: rgba(5, 0, 122, 0.55);\r\n  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;\r\n  font-size: 13px;\r\n  text-decoration: none;\r\n  white-space: nowrap;\r\n}\r\n\r\n.reader-back:hover {\r\n  color: var(--ink);\r\n  text-decoration: underline;\r\n}\r\n\r\n.reader-header h1 {\r\n  margin: 0;\r\n  font-family: \"Newsreader\", Georgia, \"Times New Roman\", serif;\r\n  font-size: clamp(32px, 4vw, 50px);\r\n  font-weight: 500;\r\n  line-height: 1.05;\r\n}\r\n\r\n.page-subline {\r\n  margin: 12px 0 0;\r\n  font-family: \"Newsreader\", Georgia, \"Times New Roman\", serif;\r\n  font-style: italic;\r\n  font-size: clamp(17px, 1.7vw, 22px);\r\n  line-height: 1.45;\r\n  color: rgba(5, 0, 122, 0.6);\r\n}\r\n\r\n.reader-hint {\r\n  width: fit-content;\r\n  margin: 18px 0 0;\r\n  color: rgba(5, 0, 122, 0.5);\r\n  font-size: 14px;\r\n  line-height: 1.35;\r\n}\r\n\r\n.resume-bar {\r\n  margin: 12px 0 0;\r\n}\r\n\r\n.resume-btn {\r\n  display: inline-block;\r\n  padding: 10px 20px;\r\n  background: rgba(5, 0, 122, 0.06);\r\n  border: 1px solid rgba(5, 0, 122, 0.12);\r\n  border-radius: 8px;\r\n  color: rgba(5, 0, 122, 0.7);\r\n  font-size: 14px;\r\n  cursor: pointer;\r\n  transition: background 0.2s;\r\n}\r\n.resume-btn:hover {\r\n  background: rgba(5, 0, 122, 0.1);\r\n}\r\n\r\n.transcript {\r\n  max-width: 620px;\r\n  margin: clamp(34px, 5vw, 62px) auto 96px;\r\n  font-family: Georgia, \"Times New Roman\", serif;\r\n  font-size: clamp(23px, 2.25vw, 34px);\r\n  line-height: 1.68;\r\n}\r\n\r\n.transcript-block {\r\n  margin: 0;\r\n}\r\n\r\n.transcript-paragraph {\r\n  margin: 0 0 1.15em;\r\n  text-wrap: pretty;\r\n  hyphens: auto;\r\n}\r\n\r\n.transcript-heading {\r\n  margin: 2.4em 0 1em;\r\n  font-family: Georgia, \"Times New Roman\", serif;\r\n  font-size: 0.8em;\r\n  font-weight: 600;\r\n  font-variant: small-caps;\r\n  letter-spacing: 0.07em;\r\n  line-height: 1.4;\r\n  text-wrap: balance;\r\n}\r\n\r\n.transcript-heading::after {\r\n  content: \"\";\r\n  display: block;\r\n  width: min(33%, 180px);\r\n  height: 1px;\r\n  margin-top: 0.9em;\r\n  background: rgba(5, 0, 122, 0.22);\r\n}\r\n\r\n.transcript-heading:first-child {\r\n  margin-top: 0;\r\n}\r\n\r\n.word {\r\n  color: rgba(5, 0, 122, 0.24);\r\n  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);\r\n  transition: color 180ms ease, text-shadow 180ms ease;\r\n  cursor: pointer;\r\n}\r\n\r\n.word.spoken,\r\n.word.current {\r\n  color: rgba(5, 0, 122, 0.95);\r\n  text-shadow: none;\r\n}\r\n\r\n.word:focus-visible {\r\n  outline: 2px solid rgba(31, 41, 55, 0.35);\r\n  outline-offset: 3px;\r\n  border-radius: 3px;\r\n}\r\n\r\n.player-bar {\r\n  position: fixed;\r\n  left: 50%;\r\n  bottom: max(18px, env(safe-area-inset-bottom));\r\n  z-index: 40;\r\n  display: grid;\r\n  grid-template-columns: auto 1fr auto;\r\n  align-items: center;\r\n  gap: 16px;\r\n  width: min(680px, calc(100vw - 32px));\r\n  margin: 0;\r\n  padding: 14px 16px;\r\n  transform: translateX(-50%);\r\n  background: rgba(255, 255, 255, 0.82);\r\n  border: 1px solid rgba(52, 59, 66, 0.13);\r\n  border-radius: 8px;\r\n  box-shadow: 0 18px 50px rgba(45, 48, 51, 0.11);\r\n  backdrop-filter: blur(18px);\r\n}\r\n\r\n.word-sheet {\r\n  position: fixed;\r\n  left: 50%;\r\n  bottom: 10px;\r\n  z-index: 60;\r\n  width: min(760px, calc(100vw - 20px));\r\n  max-height: min(72vh, 540px);\r\n  overflow: auto;\r\n  padding: 12px 18px 24px;\r\n  transform: translate(-50%, calc(100% + 18px));\r\n  transition: transform 260ms ease, opacity 260ms ease;\r\n  opacity: 0;\r\n  background: rgba(250, 250, 249, 0.96);\r\n  border: 1px solid rgba(29, 31, 36, 0.12);\r\n  border-radius: 24px;\r\n  box-shadow: 0 24px 80px rgba(22, 24, 29, 0.18);\r\n  backdrop-filter: blur(20px) saturate(1.04);\r\n}\r\n\r\n.word-sheet.is-open {\r\n  transform: translate(-50%, 0);\r\n  opacity: 1;\r\n}\r\n\r\n.word-sheet-handle {\r\n  width: 44px;\r\n  height: 4px;\r\n  margin: 2px auto 18px;\r\n  border-radius: 999px;\r\n  background: rgba(22, 24, 29, 0.14);\r\n}\r\n\r\n.word-sheet-top {\r\n  display: flex;\r\n  align-items: stretch;\r\n  justify-content: space-between;\r\n  gap: 14px;\r\n  margin-bottom: 18px;\r\n}\r\n\r\n.word-sheet-heading {\r\n  display: grid;\r\n  gap: 18px;\r\n  min-width: 0;\r\n  flex: 1;\r\n}\r\n\r\n.word-sheet h2 {\r\n  margin: 0;\r\n  font-family: Georgia, \"Times New Roman\", serif;\r\n  font-size: clamp(34px, 8vw, 52px);\r\n  font-weight: 500;\r\n  line-height: 0.98;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.sheet-close {\r\n  display: grid;\r\n  place-items: center;\r\n  flex: 0 0 auto;\r\n  width: 42px;\r\n  height: 42px;\r\n  /* centre the 42px cross on the language pill row (~33px tall) */\r\n  margin-top: -4px;\r\n  border: 1px solid rgba(22, 24, 29, 0.1);\r\n  border-radius: 12px;\r\n  background: rgba(255, 255, 255, 0.72);\r\n  color: #3a3d43;\r\n  cursor: pointer;\r\n  font: 300 24px/1 Arial, Helvetica, sans-serif;\r\n  padding: 0;\r\n  box-shadow: 0 4px 14px rgba(22, 24, 29, 0.06);\r\n}\r\n\r\n.language-pill {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  width: fit-content;\r\n  max-width: 100%;\r\n  gap: 8px;\r\n  border: 1px solid rgba(22, 24, 29, 0.12);\r\n  border-radius: 14px;\r\n  background: rgba(255, 255, 255, 0.84);\r\n  padding: 8px 10px;\r\n  color: #60646c;\r\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);\r\n  font: 500 14px/1.1 system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\r\n}\r\n\r\n.language-select {\r\n  min-width: 92px;\r\n  max-width: 150px;\r\n  border: 0;\r\n  background: transparent;\r\n  color: #191b20;\r\n  font: inherit;\r\n  padding: 0 18px 0 0;\r\n  cursor: pointer;\r\n}\r\n\r\n.sheet-content {\r\n  color: #2f2a24;\r\n  font-size: 16px;\r\n  line-height: 1.55;\r\n}\r\n\r\n.definition-card {\r\n  display: grid;\r\n  gap: 14px;\r\n  border-top: 1px solid rgba(22, 24, 29, 0.08);\r\n  padding-top: 18px;\r\n  font-size: 18px;\r\n  line-height: 1.5;\r\n}\r\n\r\n.definition-card p {\r\n  margin: 0;\r\n}\r\n\r\n.definition-line {\r\n  color: var(--ink);\r\n}\r\n\r\n.translation-line {\r\n  color: #41454d;\r\n  font-weight: 520;\r\n}\r\n\r\n.example-line {\r\n  color: #71757e;\r\n  font-style: italic;\r\n}\r\n\r\n.transport-controls {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n}\r\n\r\n.play-button,\r\n.pause-button {\r\n  display: grid;\r\n  place-items: center;\r\n  width: 42px;\r\n  height: 42px;\r\n  padding: 0;\r\n  background: #ffffff;\r\n  border: 1px solid rgba(31, 41, 55, 0.14);\r\n  border-radius: 999px;\r\n  box-shadow: 0 8px 18px rgba(31, 41, 55, 0.12);\r\n  cursor: pointer;\r\n}\r\n\r\n.play-button:disabled,\r\n.pause-button:disabled {\r\n  cursor: wait;\r\n  opacity: 0.5;\r\n}\r\n\r\n.play-icon {\r\n  width: 0;\r\n  height: 0;\r\n  margin-left: 3px;\r\n  border-top: 8px solid transparent;\r\n  border-bottom: 8px solid transparent;\r\n  border-left: 12px solid #111827;\r\n}\r\n\r\n.pause-icon {\r\n  width: 12px;\r\n  height: 16px;\r\n  background: linear-gradient(90deg, #111827 0 34%, transparent 34% 66%, #111827 66% 100%);\r\n}\r\n\r\n.timeline {\r\n  height: 5px;\r\n  overflow: hidden;\r\n  background: rgba(5, 0, 122, 0.12);\r\n  border-radius: 999px;\r\n}\r\n\r\n.progress {\r\n  width: 0;\r\n  height: 100%;\r\n  background: var(--ink);\r\n}\r\n\r\n.time-label {\r\n  color: var(--muted);\r\n  font-size: 13px;\r\n  font-variant-numeric: tabular-nums;\r\n}\r\n\r\n@media (max-width: 640px) {\r\n  .admin-panel {\r\n    padding: 22px;\r\n  }\r\n\r\n  .reader-shell {\r\n    padding: 0;\r\n    place-items: stretch;\r\n  }\r\n\r\n  .reader-page {\r\n    min-height: 100vh;\r\n    padding: 28px 22px 132px;\r\n    border: 0;\r\n  }\r\n\r\n  .transcript {\r\n    max-width: 100%;\r\n    font-size: clamp(22px, 6.1vw, 30px);\r\n    line-height: 1.62;\r\n  }\r\n\r\n  .player-bar {\r\n    grid-template-columns: auto 1fr;\r\n    width: calc(100vw - 24px);\r\n    bottom: max(12px, env(safe-area-inset-bottom));\r\n    padding: 12px;\r\n    gap: 12px;\r\n  }\r\n\r\n  .word-sheet {\r\n    bottom: max(8px, env(safe-area-inset-bottom));\r\n    width: calc(100vw - 12px);\r\n    max-height: 78vh;\r\n    padding: 10px 16px 22px;\r\n    border-radius: 22px;\r\n  }\r\n\r\n  .time-label {\r\n    display: none;\r\n  }\r\n}\r\n"
   },
   "/daily.css": {
     "contentType": "text/css; charset=utf-8",
@@ -391,6 +391,11 @@ const SPEECH_RULES = [
 function typographize(text) {
   let s = String(text ?? "").replace(/\r\n?/g, "\n");
 
+  // stray combining marks (footnote markers like "̊" in web pastes) render as
+  // floating junk and become meaningless tokens — strip any mark that is NOT
+  // attached to a base letter (decomposed accents survive)
+  s = s.replace(/(?<!\p{L})\p{M}/gu, "");
+
   // dashes: hyphen runs and spaced em dashes become a closed-up em dash (book style)
   s = s.replace(/(\S)\s*--+\s*(\S)/g, "$1—$2");
   s = s.replace(/--+/g, "—");
@@ -425,6 +430,20 @@ function looksLikeHeading(line) {
   );
 }
 
+// Line-structured fiction: a line that OPENS speech begins a new block, and
+// so does a line that FOLLOWS closed speech (narrative resumes). Everything
+// else is a typographic wrap and merges — the standing rule for hard-wrapped
+// prose. Possessives ending in bare ’ do NOT close speech (boys’\nreputation).
+const OPEN_SPEECH = /^[“"‘'—–]/;
+const CLOSE_SPEECH_DOUBLE = /[”"][.!?…]?$/;
+const CLOSE_SPEECH_SINGLE = /[.!?…][’']$/;
+
+function startsNewBlock(prevLine, line) {
+  return OPEN_SPEECH.test(line)
+    || CLOSE_SPEECH_DOUBLE.test(prevLine)
+    || CLOSE_SPEECH_SINGLE.test(prevLine);
+}
+
 function parseBlocks(text) {
   const src = String(text ?? "").replace(/\r\n?/g, "\n").trim();
   if (!src) return [];
@@ -454,6 +473,7 @@ function parseBlocks(text) {
         blocks.push({ type: "heading", level: 2, text: hash[1].trim() });
         continue;
       }
+      if (buffer.length && startsNewBlock(buffer[buffer.length - 1], line)) flush();
       buffer.push(line);
     }
     flush();
@@ -720,6 +740,8 @@ function normWord(w) {
 // "19th", "50%", "1984") where our speech text has words ("two", "nineteenth",
 // "fifty percent", "nineteen eighty four"). Expanding both sides through the
 // same canonical form lets the matcher recognise either spelling.
+// Exported for the speak-drill matcher (src/drill.mjs) — one canonicalisation
+// for every text↔speech matching in the app.
 function canonUnits(raw) {
   const t = String(raw).trim().replace(/^[("“‘\[']+|[).,;:!?"”’\]']+$/g, "");
   if (!t) return [];
@@ -774,6 +796,8 @@ function canonUnits(raw) {
 
   return [normWord(t)].filter(Boolean);
 }
+
+{ normWord };
 
 // Word-level mapping: match expected speech words (from the token map) against
 // measured word timings and hand each display token its window. Used for the
@@ -934,10 +958,1017 @@ function buildPage(text) {
   return { display, blocks, speechText, tokens, notes, warnings };
 }
 
+// Speak-drill scoring: match what a learner said against the target sentence.
+//
+// Design rules (from the accuracy review):
+// - ASR evidence and sound judgement are separate layers. This module ONLY
+//   reports what the recognizer heard: per-word status + substitution pairs
+//   ("think" was heard as "sink"). The LLM ear (worker layer) interprets.
+// - Never punish recognizer noise: words are graded at UNIT level through the
+//   same canonUnits canonicalisation the reader's karaoke trusts, so
+//   "twenty-one"/"21", "don't"/"dont" and number spellings always match.
+// - Feel-good comes from framing and progress elsewhere; the numbers here
+//   stay honest.
+
+
+// Filler words the recognizer may add or the learner may say — never scored.
+const FILLERS = new Set(["um", "uh", "erm", "er", "hmm", "mm", "mhm", "hm"]);
+
+// Function words weigh less than content words when scoring.
+const STOPWORDS = new Set([
+  "a", "an", "the", "of", "to", "in", "on", "at", "for", "and", "or", "but",
+  "is", "are", "was", "were", "be", "been", "am", "do", "does", "did", "so",
+  "as", "that", "this", "it", "its", "you", "your", "i", "me", "my", "we",
+  "us", "our", "they", "them", "their", "he", "she", "his", "her", "with",
+  "from", "by", "up", "down", "out", "off", "than", "then", "there", "here",
+  "would", "will", "can", "could", "should", "shall", "may", "might", "have",
+  "has", "had", "not", "no", "if", "when", "who", "what", "which", "how"
+]);
+
+const weight = (norm) => (STOPWORDS.has(norm) ? 1 : 1.6);
+
+// Display tokens for a target sentence: keep the printed word (punctuation
+// and all) alongside its canonical units for matching. Every whitespace
+// token is kept (even punctuation-only ones) so token indexes line up 1:1
+// with the spans the browser renders.
+function targetTokens(sentence) {
+  return String(sentence)
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((display) => {
+      const units = canonUnits(display);
+      return {
+        display,
+        units,
+        norm: units.join(" "),
+        // no spoken units = nothing to score (punctuation-only tokens)
+        weight: units.length ? Math.max(...units.map(weight)) : 0
+      };
+    });
+}
+
+function levenshtein(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    let diag = prev[0];
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const tmp = prev[j];
+      prev[j] = Math.min(
+        prev[j] + 1,
+        prev[j - 1] + 1,
+        diag + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+      diag = tmp;
+    }
+  }
+  return prev[b.length];
+}
+
+// "Near" = recognisably attempted: same word family ("walked"/"walk",
+// "sinks"/"sink") or a one-letter miss ("thre"/"three").
+function nearMatch(a, b) {
+  if (a === b) return true;
+  if (a.length >= 4 && b.length >= 4 && (a.startsWith(b) || b.startsWith(a))) {
+    return Math.abs(a.length - b.length) <= 3;
+  }
+  return a.length >= 3 && b.length >= 3 && levenshtein(a, b) <= 1;
+}
+
+// Unit-level alignment (Needleman-Wunsch). Sequences are tiny (≤30 units),
+// so the full DP is cheap and gives true alignments in the presence of
+// substitutions and dropped words — the greedy walk in mapWordsToTokens is
+// tuned for near-identical sequences and learner speech isn't that.
+function alignUnits(expected, heard) {
+  const n = expected.length;
+  const m = heard.length;
+  const gap = 1;
+  const cost = (e, h) => (e === h ? 0 : nearMatch(e, h) ? 0.4 : 1.1);
+
+  const dp = Array.from({ length: n + 1 }, () => new Float64Array(m + 1));
+  for (let i = 1; i <= n; i += 1) dp[i][0] = i * gap;
+  for (let j = 1; j <= m; j += 1) dp[0][j] = j * gap;
+  for (let i = 1; i <= n; i += 1) {
+    for (let j = 1; j <= m; j += 1) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j - 1] + cost(expected[i - 1], heard[j - 1]),
+        dp[i - 1][j] + gap,
+        dp[i][j - 1] + gap
+      );
+    }
+  }
+
+  const ops = [];
+  let i = n;
+  let j = m;
+  while (i > 0 || j > 0) {
+    // tie-break order matters: preferring "miss" on equal cost makes
+    // matches land LEFTMOST (heard words light the earliest plausible
+    // target words) instead of drifting to later repeats — "I think"
+    // must light the first "think", not the second.
+    if (i > 0 && dp[i][j] === dp[i - 1][j] + gap) {
+      ops.push({ type: "miss", e: expected[i - 1], hi: null });
+      i -= 1;
+    } else if (i > 0 && j > 0 &&
+        dp[i][j] === dp[i - 1][j - 1] + cost(expected[i - 1], heard[j - 1])) {
+      const e = expected[i - 1];
+      const h = heard[j - 1];
+      ops.push({ type: e === h ? "match" : nearMatch(e, h) ? "near" : "sub", e, h, hi: j - 1 });
+      i -= 1;
+      j -= 1;
+    } else {
+      ops.push({ type: "extra", h: heard[j - 1], hi: j - 1 });
+      j -= 1;
+    }
+  }
+  return ops.reverse();
+}
+
+// Match a target sentence against what the recognizer heard.
+//   heardWords: [{ word, start, end }]  (Scribe shape, fillers allowed)
+// Returns per-token status + substitution pairs + extra words.
+function matchAttempt(sentence, heardWords) {
+  const tokens = targetTokens(sentence);
+
+  // Flatten both sides to canonical units; remember which token/heard-word
+  // each unit came from so timings and evidence survive the expansion.
+  const expected = [];
+  tokens.forEach((tok, ti) => {
+    for (const u of tok.units) expected.push({ norm: u, ti });
+  });
+
+  const heard = [];
+  const keptWords = [];
+  for (const w of heardWords || []) {
+    const raw = String(w.word || "").trim();
+    if (!raw || /^[[({].*[\])}]$/.test(raw)) continue; // audio events like [laughter]
+    const units = canonUnits(raw);
+    if (!units.length) continue;
+    const fillers = units.every((u) => FILLERS.has(u));
+    const idx = keptWords.length;
+    keptWords.push({ display: raw, start: w.start, end: w.end, fillers });
+    if (fillers) continue;
+    for (const u of units) heard.push({ norm: u, wi: idx });
+  }
+
+  const ops = alignUnits(expected.map((e) => e.norm), heard.map((h) => h.norm));
+
+  const perToken = tokens.map((tok, ti) => ({
+    display: tok.display,
+    ti,
+    weight: tok.weight,
+    status: "missed",
+    heard: null,
+    start: null,
+    end: null,
+    units: []
+  }));
+  const extras = [];
+  const unitStatus = tokens.map(() => []);
+
+  // Walk the ops in expected-order with a moving token pointer: expected
+  // units were emitted token by token, so sequential ops map 1:1 in order.
+  let expPtr = 0;
+  for (const op of ops) {
+    if (op.type === "extra") {
+      const w = keptWords[heard[op.hi].wi];
+      extras.push({ word: w.display, start: w.start, end: w.end });
+      continue;
+    }
+    // consume expected units in order; "miss"/"match"/"near"/"sub" all
+    // consume exactly one expected unit
+    const expectedUnit = expected[expPtr];
+    expPtr += 1;
+    unitStatus[expectedUnit.ti].push(op);
+    if (op.hi !== null && op.hi !== undefined) {
+      const w = keptWords[heard[op.hi].wi];
+      const t = perToken[expectedUnit.ti];
+      t.start = t.start === null ? w.start : Math.min(t.start, w.start);
+      t.end = t.end === null ? w.end : Math.max(t.end, w.end);
+    }
+  }
+
+  for (const t of perToken) {
+    const opsFor = unitStatus[t.ti];
+    const heardBits = opsFor.filter((o) => o.hi !== null && o.hi !== undefined)
+      .map((o) => keptWords[heard[o.hi].wi].display);
+    t.heard = heardBits.length ? heardBits.join(" ") : null;
+
+    // punctuation-only tokens carry nothing to say — never "missed"
+    if (!tokens[t.ti].units.length) {
+      t.status = "clean";
+      continue;
+    }
+    const kinds = new Set(opsFor.map((o) => o.type));
+    if (kinds.has("match") && !kinds.has("sub") && !kinds.has("miss") && !kinds.has("near")) {
+      t.status = "clean";
+    } else if (kinds.has("match") || kinds.has("near")) {
+      // partially right ("thirty-three" heard "thirty-free")
+      t.status = "near";
+    } else if (t.heard) {
+      t.status = "substituted";
+    } else {
+      t.status = "missed";
+    }
+  }
+
+  return { tokens: perToken, extras };
+}
+
+// Delivery metrics: pace and hesitations vs the model take's timings.
+// Pure measurement — no LLM, no opinions.
+function deliveryMetrics(modelWords, heardWords, perToken) {
+  const heard = (heardWords || []).filter((w) => Number.isFinite(w.end));
+  const model = (modelWords || []).filter((w) => Number.isFinite(w.end));
+  const out = {
+    heardDuration: null, modelDuration: null, paceRatio: null,
+    hesitations: 0, longestGap: 0, rhythmScore: null
+  };
+  if (!heard.length || !model.length) return out;
+
+  const span = (ws) => Math.max(...ws.map((w) => w.end)) - Math.min(...ws.map((w) => w.start));
+  // pace is measured on the TARGET sentence's own delivery (its token
+  // windows), not the whole recording — a repeated line or stray audio at
+  // the edges must never read as "slow"
+  const tokenTimes = (perToken || []).filter((t) => Number.isFinite(t.start) && Number.isFinite(t.end));
+  const spoken = (perToken || []).filter((t) => t.status !== "missed").length;
+  const target = (perToken || []).length || 1;
+  const useTokens = tokenTimes.length >= 2 && tokenTimes.length >= Math.max(2, target * 0.5);
+  out.heardDuration = round2(useTokens ? span(tokenTimes) : span(heard));
+  out.modelDuration = round2(span(model));
+
+  const modelRate = model.length / out.modelDuration;   // words/sec
+  const heardRate = spoken / out.heardDuration;
+  out.paceRatio = out.modelDuration ? round2(heardRate / modelRate) : null;
+
+  // internal gaps (between consecutive spoken words) — hesitations
+  const sorted = [...heard].sort((a, b) => a.start - b.start);
+  for (let i = 1; i < sorted.length; i += 1) {
+    const gap = sorted[i].start - sorted[i - 1].end;
+    if (gap > 0.6) {
+      out.hesitations += 1;
+      out.longestGap = Math.max(out.longestGap, gap);
+    }
+  }
+  out.longestGap = round2(out.longestGap);
+
+  let score = 100;
+  // tempo band: 0.75x–1.33x the model's speed is natural STYLE — only
+  // deviation beyond the band costs anything. Speaking slower is not a flaw.
+  if (out.paceRatio !== null) {
+    const deviation = Math.max(0, Math.abs(out.paceRatio - 1) - 0.25);
+    score -= Math.min(25, deviation * 60);
+  }
+  score -= out.hesitations * 25;
+  if (out.longestGap > 1.2) score -= 20;
+  if (heard.length < target * 0.6) score -= 25; // gave up mid-sentence
+  out.rhythmScore = Math.max(0, Math.round(score));
+  return out;
+}
+
+const round2 = (n) => Math.round(n * 100) / 100;
+
+const UNIT_POINTS = { match: 1, near: 0.6, sub: 0.25, miss: 0 };
+const TOKEN_POINTS = { clean: 1, near: 0.6, substituted: 0.25, missed: 0 };
+
+// Full score for an attempt. Two axes stay separate (intelligibility from the
+// recognizer evidence; delivery from timing measurement) — never merged into
+// one vanity number, but stars use a blend for the reward.
+function scoreAttempt({ sentence, modelWords, heardWords }) {
+  const { tokens, extras } = matchAttempt(sentence, heardWords);
+  const metrics = deliveryMetrics(modelWords, heardWords, tokens);
+
+  let got = 0;
+  let total = 0;
+  for (const t of tokens) {
+    total += t.weight;
+    got += t.weight * TOKEN_POINTS[t.status];
+  }
+  const intelligibility = total ? Math.round((got / total) * 100) : 0;
+
+  const substitutions = tokens
+    .filter((t) => t.status === "substituted" || t.status === "near")
+    .filter((t) => t.heard && t.heard.toLowerCase() !== t.display.toLowerCase())
+    .map((t) => ({ target: t.display, heard: t.heard }));
+
+  const combined = Math.round(intelligibility * 0.72 + (metrics.rhythmScore ?? 0) * 0.28);
+  let stars = combined >= 85 ? 3 : combined >= 65 ? 2 : combined >= 40 ? 1 : 0;
+  // "Perfect" must never coexist with a red word: if a word didn't come
+  // through, the reward caps at 2 stars however good the rest was
+  const hasRed = tokens.some((t) => t.status === "substituted" || t.status === "missed");
+  if (hasRed) stars = Math.min(stars, 2);
+
+  return {
+    tokens,
+    extras,
+    substitutions,
+    metrics,
+    intelligibility,
+    combined,
+    stars
+  };
+}
+
+// ---------------------------------------------------------------------------
+// THE MARKS — the glance layer. Pure mapping from scores to the three
+// engraved semiotics' states: the Inked Line (a bar per word), the Two Waves
+// (onset arrays), the ˈ (stress verdict). The SVGs only draw what this says.
+// ---------------------------------------------------------------------------
+
+function markStates({ tokens, stress, rhythm } = {}) {
+  // the Inked Line: one bar per word — solid=came through, light=nearly,
+  // hollow=wrong word, gap=missing
+  const line = (tokens || []).map((t) => ({
+    width: Math.max(4, Math.min(26, stripPunct(t.display || "•").length * 5 + 4)),
+    state: t.status === "clean" ? "solid"
+      : t.status === "near" ? "light"
+      : t.status === "substituted" ? "hollow"
+      : "gap"
+  }));
+
+  // the Two Waves: onset patterns (already normalised 0..1) — the ghost is
+  // the model's beat, the navy is the learner's; matched = one clean stroke
+  const waves = {
+    model: (rhythm?.model || []).filter((x) => Number.isFinite(x)),
+    user: (rhythm?.user || []).filter((x) => Number.isFinite(x))
+  };
+
+  // the ˈ: filled = the beat landed, hollow = flattened, over = punched
+  const inversions = stress?.inversions || [];
+  const stressState = !stress ? "none"
+    : inversions.some((i) => i.kind === "over") ? "over"
+    : inversions.some((i) => i.kind === "missed")
+      || (Number.isFinite(stress.agreement) && stress.agreement < 0.5) ? "hollow"
+      : "landed";
+
+  return { line, waves, stress: stressState };
+}
+
+// KEEP-UP: the pacer (its realised pop windows) leads, the learner chases —
+// the game that makes reading aloud the point. A word counts as kept-up if
+// the learner had STARTED it before the pacer moved on (window end + grace).
+// Missed words are behind; being early always counts as kept-up; words the
+// pop never reached (a stalled take) are never counted against anyone.
+function keepUp(pacerWindows, userTokens, grace = 0.6) {
+  const total = (userTokens || []).length;
+  const behind = [];
+  let kept = 0;
+  for (let i = 0; i < total; i += 1) {
+    const p = (pacerWindows || [])[i];
+    const u = userTokens[i];
+    if (!u) continue;
+    if (!p || !Number.isFinite(p.end)) {
+      if (Number.isFinite(u.start)) kept += 1;
+      continue;
+    }
+    const ok = Number.isFinite(u.start) && u.start <= p.end + grace;
+    if (ok) kept += 1;
+    else behind.push(i);
+  }
+  return { kept, total, behind };
+}
+
+// Split a recording into attempts at LONG silences (> minGap seconds).
+// Hesitations inside a sentence stay part of the attempt (they are measured
+// as hesitations); only genuine gaps between tries split.
+function splitAttempts(heardWords, minGap = 2.5) {
+  const words = (heardWords || []).filter((w) => Number.isFinite(w.start) && Number.isFinite(w.end));
+  const out = [];
+  let cur = [];
+  for (const w of words) {
+    if (cur.length && w.start - cur[cur.length - 1].end > minGap) {
+      out.push(cur);
+      cur = [];
+    }
+    cur.push(w);
+  }
+  if (cur.length) out.push(cur);
+  return out.length ? out : [heardWords || []];
+}
+
+// BEST ATTEMPT WINS: a recording may hold repeats or babble around the take.
+// Scoring a MIX across copies produced phantom substitutions and false
+// stress inversions (the doubled-take artifact that nagged clean takes) —
+// each attempt is scored alone and the best one stands. Every attempt
+// contains its own honest try, and babble around it can never hurt.
+function scoreBestAttempt({ sentence, modelWords, heardWords, minGap = 2.5 }) {
+  const segments = splitAttempts(heardWords, minGap);
+  let best = null;
+  let bestHeard = [];
+  for (const seg of segments) {
+    const r = scoreAttempt({ sentence, modelWords, heardWords: seg });
+    if (!best || r.combined > best.combined) {
+      best = r;
+      bestHeard = seg;
+    }
+  }
+  return { score: best, heardWords: bestHeard };
+}
+
+// Live prefix matching for the streaming pop-in: which target words have we
+// heard SO FAR. Partials revise themselves ("I think 13." -> "I think 33 of
+// them…"), so results are monotonic — words only ever refine (pending ->
+// near -> heard) and never jump back. Pass the previous states in.
+const LIVE_RANK = { pending: 0, wrong: 0, near: 1, heard: 2 };
+
+function matchPartial(sentence, heardWords, prevStates = []) {
+  const { tokens } = matchAttempt(sentence, heardWords);
+  return tokens.map((t, i) => {
+    let live = t.status === "clean" ? "heard"
+      : t.status === "near" ? "near"
+      : t.status === "substituted" ? "wrong"
+      : "pending";
+    if (!t.weight) live = "heard"; // punctuation-only: nothing to hear
+    const prev = prevStates[i]?.live;
+    if (prev && LIVE_RANK[prev] > LIVE_RANK[live]) live = prev;
+    return { display: t.display, live };
+  });
+}
+
+// Two tiers of live evidence (the faded -> bold pop-in):
+// - base states come from COMMITTED words (engine-committed early words and
+//   final results): heard/near are bold and sticky
+// - tentative states come from the interim hypothesis, which REVISES
+//   ("I think" -> "I first" -> "I think 33"): words it supports are shown
+//   faded ("early") and may be taken back at any moment
+function mixLive(base, tentative) {
+  return base.map((t, i) => {
+    if (t.live === "heard" || t.live === "near" || t.live === "wrong") return t;
+    const tent = tentative[i]?.live;
+    if (tent === "heard" || tent === "near") return { display: t.display, live: "early" };
+    return t;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Language-point checks: the meaningful coaching layer. Every drill's friction
+// point is measurable (gaps, substitutions, compression, stress) — these
+// FACTS are the feedback; the LLM only phrases them. Deterministic, so a
+// perfect take can never be nagged with invented nitpicks.
+// ---------------------------------------------------------------------------
+
+const stripPunct = (s) => String(s).toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+
+// find phrase words in order (each search starts after the previous hit)
+function sequentialFind(tokens, words) {
+  const out = [];
+  let cursor = 0;
+  for (const word of words) {
+    let hit = -1;
+    for (let i = cursor; i < tokens.length; i += 1) {
+      if (stripPunct(tokens[i].display) === stripPunct(word)) { hit = i; break; }
+    }
+    out.push(hit >= 0 ? tokens[hit] : null);
+    if (hit >= 0) cursor = hit + 1;
+  }
+  return out;
+}
+
+const spanOf = (toks) => {
+  const withTime = toks.filter((t) => t && Number.isFinite(t.start) && Number.isFinite(t.end));
+  if (withTime.length < 2) return null;
+  return Math.max(...withTime.map((t) => t.end)) - Math.min(...withTime.map((t) => t.start));
+};
+
+// checks: data from drills.mjs; score: the speak-score result (tokens with
+// timings + extras + substitutions); modelWords: the model take's timings.
+function runChecks(checks, sentence, score, modelWords) {
+  const tokens = score?.tokens || [];
+  const extras = score?.extras || [];
+  const modelTokens = (modelWords && modelWords.length)
+    ? matchAttempt(sentence, modelWords).tokens
+    : [];
+  const out = [];
+
+  for (const check of checks || []) {
+    const result = { id: check.id, label: check.label, pass: null, detail: "not enough data" };
+
+    if (check.type === "phrase_gaps") {
+      const toks = sequentialFind(tokens, check.words);
+      if (toks.some((t) => !t || t.status === "missed")) {
+        result.detail = "some of these words were missed";
+      } else {
+        const gaps = [];
+        for (let i = 1; i < toks.length; i += 1) {
+          if (Number.isFinite(toks[i].start) && Number.isFinite(toks[i - 1].end)) {
+            gaps.push(Math.max(0, toks[i].start - toks[i - 1].end));
+          }
+        }
+        if (!gaps.length) {
+          result.detail = "no timings measured";
+        } else {
+          const worst = Math.max(...gaps);
+          result.pass = worst <= check.maxGap;
+          result.detail = `longest gap ${Math.round(worst * 1000)}ms (one beat = under ${Math.round(check.maxGap * 1000)}ms)`;
+        }
+      }
+    } else if (check.type === "clean_words") {
+      const toks = sequentialFind(tokens, check.words);
+      if (toks.some((t) => !t)) {
+        result.detail = "some of these words were missed";
+      } else {
+        const bad = toks.filter((t) => t.status !== "clean");
+        result.pass = bad.length === 0;
+        result.detail = bad.length
+          ? `heard as ${bad.map((t) => `“${t.heard || t.status}”`).join(", ")}`
+          : "every one came through clearly";
+      }
+    } else if (check.type === "no_extra") {
+      // the trap word must not be heard at all — as an extra OR as the
+      // recognizer's stand-in inside a target slot ("should OF" lands as a
+      // substitution for "have", not an extra)
+      const isHit = (w) => check.words.some((x) => stripPunct(w) === stripPunct(x));
+      const hits = [
+        ...extras.filter((e) => isHit(e.word)).map((e) => e.word),
+        ...(score.substitutions || []).filter((s) => isHit(s.heard)).map((s) => s.heard)
+      ];
+      result.pass = hits.length === 0;
+      result.detail = hits.length
+        ? `“${hits[0]}” slipped in where it doesn't belong`
+        : "no trap words in the take";
+    } else if (check.type === "compression") {
+      const userSpan = spanOf(sequentialFind(tokens, check.words));
+      const modelSpan = spanOf(sequentialFind(modelTokens, check.words));
+      if (userSpan === null || modelSpan === null) {
+        result.detail = "no timings measured";
+      } else {
+        const ratio = check.ratio || 1.3;
+        result.pass = userSpan <= modelSpan * ratio;
+        result.detail = `your phrase ${Math.round(userSpan * 1000)}ms vs model ${Math.round(modelSpan * 1000)}ms`;
+      }
+    } else if (check.type === "stress") {
+      const a = sequentialFind(tokens, [check.word])[0];
+      const b = sequentialFind(tokens, [check.against])[0];
+      const dur = (t) => (t && Number.isFinite(t.start) && Number.isFinite(t.end) ? t.end - t.start : null);
+      const da = dur(a);
+      const db = dur(b);
+      if (da === null || db === null) {
+        result.detail = "no timings measured";
+      } else {
+        result.pass = da >= db;
+        result.detail = `“${check.word}” ${Math.round(da * 1000)}ms vs “${check.against}” ${Math.round(db * 1000)}ms`;
+      }
+    }
+
+    out.push(result);
+  }
+
+  // Always-on system check: FLOW. The conversational band is 0.65–1.6x the
+  // model's pace — within it, tempo is style; beyond it a super-slow (or
+  // rushed) reading breaks connected speech. As named evidence it opens the
+  // coaching gate, so a slow take is told — gently and specifically.
+  const pace = score?.metrics?.paceRatio;
+  if (Number.isFinite(pace)) {
+    const ok = pace >= 0.65 && pace <= 1.6;
+    out.push({
+      id: "flow",
+      label: "flows at conversational speed",
+      pass: ok,
+      detail: ok
+        ? `pace ${pace}× the model — natural`
+        : `pace ${pace}× the model — conversational is 0.65–1.6×`
+    });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// The three measurable factors — profiles compared against the model take,
+// which IS the answer key (no accent rules, no absolute thresholds).
+//   stress:  prominence = z(word duration) + z(word loudness) per take.
+//            Loudness (RMS) comes from the PCM we already hold; when either
+//            side lacks PCM the comparison degrades to duration-only, and
+//            BOTH sides downgrade together so the scales stay comparable.
+//   rhythm:  word onsets vs the model's onsets (the beat lanes).
+// ---------------------------------------------------------------------------
+
+// Stress cues (the "Gemini method", implemented in pure JS so the math is
+// fixture-able in one place): per word
+//   pitch      = 90th-percentile voiced F0 in semitones vs the speaker's own
+//                median (cancels voice identity; 90th pct rejects mic clicks)
+//   duration   = seconds per SYLLABLE, relative to the sentence average
+//                (a 4-syllable weak word must not outscore a punched "NO!")
+//   loudness   = RMS -> dB, minus the sentence's average dB (cancels mic gain)
+// blended 0.45 / 0.35 / 0.20 -> z-scores -> min-max to 0.0-1.0. The final
+// word's duration cue is halved: English pre-boundary lengthening would
+// otherwise fake high stress on every sentence's last word.
+
+function syllableCount(word) {
+  return String(word)
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter(Boolean)
+    .reduce((n, part) => {
+      const groups = part
+        .replace(/(?:[^laeiouy]es|[^laeiouy]e)$/, "")
+        .match(/[aeiouy]{1,2}/g);
+      return n + Math.max(1, groups ? groups.length : 1);
+    }, 0) || 1;
+}
+
+// lightweight autocorrelation pitch detector: decimate to ~8kHz, 25ms
+// frames / 20ms hop, voiced = enough energy + a clear periodicity peak.
+// Everything runs in the DECIMATED time base so frame times are honest.
+function pitchTrack(samples, sampleRate = 16000) {
+  const dec = Math.max(1, Math.round(sampleRate / 8000));
+  const sr = sampleRate / dec;
+  const n = Math.floor(samples.length / dec);
+  const sig = new Float32Array(n);
+  for (let i = 0; i < n; i += 1) sig[i] = samples[i * dec] / 32768;
+
+  const frame = Math.round(sr * 0.025);
+  const hop = Math.round(sr * 0.02);
+  const minLag = Math.floor(sr / 400); // 400 Hz ceiling
+  const maxLag = Math.ceil(sr / 60);   // 60 Hz floor
+  const out = [];
+  const corr = (start, lag) => {
+    let sum = 0;
+    for (let i = 0; i < frame; i += 1) sum += sig[start + i] * sig[start + i + lag];
+    return sum;
+  };
+
+  for (let start = 0; start + frame + maxLag < n; start += hop) {
+    let energy = 0;
+    for (let i = 0; i < frame; i += 1) energy += sig[start + i] * sig[start + i];
+    const rms = Math.sqrt(energy / frame);
+    if (rms < 0.012) continue; // silence / unvoiced murmur
+
+    const norm0 = energy || 1e-9;
+    const corrs = [];
+    let maxCorr = 0;
+    for (let lag = minLag; lag <= maxLag; lag += 1) {
+      const normed = corr(start, lag) / norm0;
+      corrs.push(normed);
+      if (normed > maxCorr) maxCorr = normed;
+    }
+    if (maxCorr <= 0.34) continue; // no periodicity: unvoiced
+
+    // octave errors are the plague of autocorrelation: a subharmonic (2x, 3x
+    // the period) can score marginally HIGHER than the fundamental. Among
+    // near-equal peaks, take the SHORTEST lag — the true fundamental.
+    let bestLag = 0;
+    for (let i = 0; i < corrs.length; i += 1) {
+      if (corrs[i] >= maxCorr * 0.92) { bestLag = minLag + i; break; }
+    }
+    if (!bestLag) bestLag = minLag + corrs.indexOf(maxCorr);
+
+    // parabolic interpolation around the peak for sub-lag precision
+    let lag = bestLag;
+    if (bestLag > minLag && bestLag < maxLag) {
+      const y0 = corr(start, bestLag - 1) / norm0;
+      const y2 = corr(start, bestLag + 1) / norm0;
+      const denom = y0 - 2 * (corr(start, bestLag) / norm0) + y2;
+      if (Math.abs(denom) > 1e-9) lag = bestLag - 0.5 * (y2 - y0) / denom;
+    }
+    out.push({ t: start / sr, f0: sr / lag });
+  }
+  return out;
+}
+
+const median = (vals) => {
+  const s = [...vals].sort((a, b) => a - b);
+  return s.length ? s[Math.floor(s.length / 2)] : 0;
+};
+const percentile = (vals, p) => {
+  const s = [...vals].sort((a, b) => a - b);
+  return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * p))] : 0;
+};
+
+// per-word acoustic cues from raw PCM16 samples + word timings
+function extractCues(samples, words, sampleRate = 16000) {
+  const track = pitchTrack(samples, sampleRate);
+  const allF0 = track.map((f) => f.f0);
+  const fMedian = median(allF0) || 0;
+
+  const rows = words.map((w) => {
+    const syl = syllableCount(w.word);
+    const dur = Math.max(0.02, w.end - w.start);
+    const s0 = Math.max(0, Math.floor(w.start * sampleRate));
+    const s1 = Math.min(samples.length, Math.floor(w.end * sampleRate));
+    let sum = 0;
+    let n = 0;
+    for (let s = s0; s < s1; s += 1) {
+      const v = samples[s] / 32768;
+      sum += v * v;
+      n += 1;
+    }
+    const rms = n ? Math.sqrt(sum / n) : 0;
+    const voiced = track.filter((f) => f.t >= w.start - 0.01 && f.t <= w.end + 0.01).map((f) => f.f0);
+    return {
+      word: w.word,
+      durSyl: dur / syl,
+      f0: voiced.length ? percentile(voiced, 0.9) : 0,
+      db: rms > 0 ? 20 * Math.log10(rms) : -90
+    };
+  });
+
+  const meanDurSyl = rows.reduce((a, r) => a + r.durSyl, 0) / (rows.length || 1);
+  const meanDb = rows.reduce((a, r) => a + r.db, 0) / (rows.length || 1);
+  return rows.map((r) => ({
+    word: r.word,
+    pitchSemi: fMedian && r.f0 ? 12 * Math.log2(r.f0 / fMedian) : null,
+    durNorm: meanDurSyl ? r.durSyl / meanDurSyl : 1,
+    dbDelta: r.db - meanDb
+  }));
+}
+
+// blend the three cues into one 0.0-1.0 score per word (the sentence's own
+// relative stress pattern — no absolute thresholds, no accent rules)
+function blendCues(cues) {
+  if (!cues.length) return [];
+  const z = (vals) => {
+    const m = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const sd = Math.sqrt(vals.reduce((a, b) => a + (b - m) ** 2, 0) / vals.length) || 1;
+    return vals.map((v) => (v - m) / sd);
+  };
+  const hasPitch = cues.every((c) => Number.isFinite(c.pitchSemi));
+  const pz = hasPitch ? z(cues.map((c) => c.pitchSemi)) : cues.map(() => null);
+  const dz = z(cues.map((c) => c.durNorm));
+  const lz = z(cues.map((c) => c.dbDelta));
+
+  const raw = cues.map((c, i) => {
+    // pre-boundary lengthening: the final word's duration cue is halved
+    const durW = i === cues.length - 1 ? 0.35 * 0.5 : 0.35;
+    if (hasPitch) return 0.45 * pz[i] + durW * dz[i] + 0.2 * lz[i];
+    // no pitch track (unvoiced or no PCM): re-normalise dur + loudness
+    const wSum = durW + 0.2;
+    return (durW * dz[i] + 0.2 * lz[i]) / wSum;
+  });
+  const lo = Math.min(...raw);
+  const hi = Math.max(...raw);
+  const range = hi - lo;
+  const scores = raw.map((v) => round2(range ? (v - lo) / range : 0.5));
+
+  // FLATNESS: z-scores always spread (they're standardized), so a monotone
+  // take hides inside them. Measure flatness on the RAW cues instead.
+  const std = (vals) => {
+    const m = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
+    return Math.sqrt(vals.reduce((a, b) => a + (b - m) ** 2, 0) / (vals.length || 1));
+  };
+  const spread = round2(Math.max(0, Math.min(1,
+    0.6 * Math.min(1, std(cues.map((c) => c.durNorm)) / 0.22) +
+    0.4 * Math.min(1, std(cues.map((c) => c.dbDelta)) / 2.2)
+  )));
+  return { scores, spread };
+}
+
+function stressProfile(samples, words, sampleRate = 16000) {
+  return blendCues(extractCues(samples, words, sampleRate));
+}
+
+// The ANSWER KEY is the mean of several model generations. Word-level
+// min-max scores swing ±0.3 between syntheses of the SAME voice, and a
+// single-take key produced false "stress inversions" on perfectly good takes.
+function averageProfiles(profiles) {
+  const list = (profiles || []).filter((p) => p && Array.isArray(p.scores) && p.scores.length);
+  if (!list.length) return null;
+  const n = list[0].scores.length;
+  const mean = [];
+  for (let i = 0; i < n; i += 1) {
+    mean.push(list.reduce((a, p) => a + (p.scores[i] ?? 0.5), 0) / list.length);
+  }
+  const lo = Math.min(...mean);
+  const hi = Math.max(...mean);
+  const range = hi - lo || 1;
+  return {
+    scores: mean.map((v) => round2((v - lo) / range)),
+    spread: round2(list.reduce((a, p) => a + (p.spread ?? 1), 0) / list.length)
+  };
+}
+
+// ranks with ties averaged (for Spearman)
+function ranks(vals) {
+  const idx = vals.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+  const r = new Array(vals.length);
+  let i = 0;
+  while (i < idx.length) {
+    let j = i;
+    while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j += 1;
+    const avg = (i + j) / 2 + 1;
+    for (let k = i; k <= j; k += 1) r[idx[k][1]] = avg;
+    i = j + 1;
+  }
+  return r;
+}
+
+// compare a take's STRESS PATTERN against the model's: rank agreement (did
+// the beat land on the same WORDS — not "match this exact curve"), a flatness
+// guard for monotone takes, and the INVERSIONS — named words where the beat
+// landed wrong (the coaching gold).
+function compareStress(userProfile, modelProfile, words) {
+  const u = (userProfile && userProfile.scores) || [];
+  const m = (modelProfile && modelProfile.scores) || [];
+  const n = Math.min(u.length, m.length);
+  if (n < 2) return { agreement: null, inversions: [], user: u, model: m };
+
+  const ru = ranks(u.slice(0, n));
+  const rm = ranks(m.slice(0, n));
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  const mu = mean(ru);
+  const mm = mean(rm);
+  let num = 0; let du = 0; let dm = 0;
+  for (let i = 0; i < n; i += 1) {
+    num += (ru[i] - mu) * (rm[i] - mm);
+    du += (ru[i] - mu) ** 2;
+    dm += (rm[i] - mm) ** 2;
+  }
+  const spearman = du && dm ? num / Math.sqrt(du * dm) : 0;
+  // generous curve: rank chaos reads "middle", strong agreement reads "full"
+  const flatness = Number.isFinite(userProfile?.spread) ? userProfile.spread : 1;
+  const agreement = round2(Math.max(0, Math.min(1, 0.5 + 0.5 * spearman)) * flatness);
+
+  // inversion = the model puts the beat here and the learner flattened it
+  // (or punched a word the model keeps light). The KEY is averaged across
+  // generations (stable — its score is trustworthy); the USER side is a
+  // single take whose min-max scores stretch the loudest word to 1.0, so
+  // the user word must also genuinely RANK at the edge of its own take.
+  const inversions = [];
+  for (let i = 0; i < n; i += 1) {
+    const word = (words && words[i]) || `word ${i + 1}`;
+    const uTop = ru[i] >= n - 1;
+    const uBottom = ru[i] <= 2;
+    if (m[i] >= 0.75 && u[i] <= 0.25 && uBottom) {
+      inversions.push({ word, kind: "missed", detail: `the beat should land on “${word}”` });
+    } else if (u[i] >= 0.85 && m[i] <= 0.2 && uTop) {
+      inversions.push({ word, kind: "over", detail: `“${word}” is punched too hard — keep it light` });
+    }
+  }
+  return { agreement, inversions, user: u.slice(0, n), model: m.slice(0, n) };
+}
+
+// beat lanes: word onsets from both takes, normalised to 0..1 of the
+// sentence span so the UI can overlay them as ticks. The SCORE is tempo-free:
+// it compares the RELATIVE gap pattern (each gap as a fraction of its own
+// take), because speaking faster or slower is STYLE, not error — only a
+// different gap shape (choppiness) or stalls are rhythm problems.
+function rhythmLanes(modelWords, userTokens) {
+  const timed = (items) => (items || []).filter((t) => Number.isFinite(t.start));
+  const model = timed(modelWords).map((t) => t.start);
+  const user = timed(userTokens).map((t) => t.start);
+  if (!model.length || !user.length) {
+    return { agreement: null, meanOffset: null, model: [], user: [], span: null };
+  }
+  const ends = [...timed(modelWords), ...timed(userTokens)]
+    .filter((t) => Number.isFinite(t.end))
+    .map((t) => t.end);
+  const span = Math.max(...ends) || 1;
+
+  // raw onset offset (kept for the beat-lane visual's sake)
+  const n = Math.min(model.length, user.length);
+  let off = 0;
+  for (let i = 0; i < n; i += 1) off += Math.abs(user[i] - model[i]);
+  const meanOffset = round2(off / n);
+
+  // tempo-free rhythm shape: relative inter-word gaps vs the model's
+  const relGaps = (onsets) => {
+    const total = onsets[onsets.length - 1] - onsets[0] || 1;
+    const gaps = [];
+    for (let i = 1; i < onsets.length; i += 1) gaps.push((onsets[i] - onsets[i - 1]) / total);
+    return gaps;
+  };
+  const mg = relGaps(model);
+  const ug = relGaps(user);
+  const k = Math.min(mg.length, ug.length);
+  let shapeDiff = 0;
+  for (let i = 0; i < k; i += 1) shapeDiff += Math.abs(ug[i] - mg[i]);
+  shapeDiff = k ? shapeDiff / k : 0;
+  let agreement = 1 - shapeDiff * 2.2;
+
+  // stalls are rhythm problems at ANY tempo (absolute gaps, generous)
+  let stalls = 0;
+  for (let i = 1; i < user.length; i += 1) {
+    if (user[i] - user[i - 1] > 0.8) stalls += 1;
+  }
+  agreement -= stalls * 0.15;
+
+  // TEMPO gate at the extremes: within 0.65x–1.4x the model's speaking rate,
+  // tempo is STYLE (a relaxed slower read passes). Beyond the band a super
+  // slow or rushed utterance is not flow — it degrades toward "rejected".
+  const rate = (onsets) => (onsets.length > 1
+    ? (onsets.length - 1) / ((onsets[onsets.length - 1] - onsets[0]) || 1)
+    : 0);
+  const mRate = rate(model);
+  const uRate = rate(user);
+  const tempo = mRate && uRate ? uRate / mRate : 1;
+  let tempoFactor = 1;
+  if (tempo < 0.65) tempoFactor = Math.pow(Math.max(0, tempo / 0.65), 1.2);
+  else if (tempo > 1.4) tempoFactor = Math.pow(1.4 / tempo, 1.2);
+  agreement *= tempoFactor;
+
+  agreement = round2(Math.max(0, Math.min(1, agreement)));
+
+  return {
+    agreement,
+    meanOffset,
+    model: model.map((t) => round2(t / span)),
+    user: user.map((t) => round2(t / span)),
+    span: round2(span)
+  };
+}
+
+// Speak-drill content: curated "super sentences" — each one is a single
+// high-friction language point a learner can drill in one breath.
+// Sentence authoring stays human (Alex edits these); the engine is generic.
+//
+// `checks` are the measurable form of the language point (src/drill.mjs
+// runChecks): the deterministic coaching facts. Keep one per friction
+// point — they are what "meaningful feedback" is built from.
+
+const DRILL_SETS = {
+  demo: {
+    title: "Super sentences",
+    subtitle: "Six British sentences that do the heavy lifting — one friction point each.",
+    voiceId: "jfIS2w2yJi0grJZPyEsk", // Oliver Silk · British male
+    drills: [
+      {
+        sentence: "What do you want to do about it?",
+        pointLabel: "Catenation",
+        point: "“What do you” runs together into one beat: /wɒdəjə/. Three words, one lump of sound — the secret of sounding natural.",
+        trap: "Saying “what – do – you” as three separate, equally stressed words.",
+        focus: ["What", "do", "you"],
+        checks: [
+          { id: "one-beat", label: "“What do you” runs as one beat",
+            type: "phrase_gaps", words: ["What", "do", "you"], maxGap: 0.25 }
+        ]
+      },
+      {
+        sentence: "I should have told you earlier, but I didn't.",
+        pointLabel: "Reduction: should've",
+        point: "“Should have” is spoken /ʃʊdəv/ — a quick “should've”. And “told you” links: the /d/ flows straight into /tʃuː/.",
+        trap: "Saying “should of”, or over-articulating “should… have” as two heavy words.",
+        focus: ["should", "have", "told"],
+        checks: [
+          { id: "shouldve", label: "“should've”, not “should of”",
+            type: "no_extra", words: ["of"] }
+        ]
+      },
+      {
+        sentence: "I think thirty-three of them think that way, don't you?",
+        pointLabel: "The th sounds + tag question",
+        point: "Four “th” sounds in one line — /θ/ in think & three, /ð/ in them & that. Then “don't you?” rises at the end, inviting agreement.",
+        trap: "Turning th into /s/, /z/ or /f/, and finishing the tag flat instead of rising.",
+        focus: ["think", "thirty-three", "them", "that"],
+        checks: [
+          { id: "th-sounds", label: "all four th sounds land",
+            type: "clean_words", words: ["think", "thirty-three", "them", "that"] }
+        ]
+      },
+      {
+        sentence: "Would you mind waiting for a moment?",
+        pointLabel: "Polite request intonation",
+        point: "The politeness lives in the rhythm: keep “would” light, land the stress on “mind”, and let the whole sentence glide up gently.",
+        trap: "Stressing “would” — it makes the request sound impatient.",
+        focus: ["Would", "mind", "waiting"],
+        checks: [
+          { id: "stress-mind", label: "stress lands on “mind”, not “would”",
+            type: "stress", word: "mind", against: "Would" }
+        ]
+      },
+      {
+        sentence: "There's nothing better than a cup of tea in the morning.",
+        pointLabel: "“Cuppa” reduction",
+        point: "“A cup of tea” collapses to “a cuppa tea” /ə ˈkʌpə tiː/ — two beats, not four. This is everyday British speech.",
+        trap: "Over-articulating “cup. of. tea.” into three careful beats.",
+        focus: ["cup", "of", "tea"],
+        checks: [
+          { id: "cuppa", label: "“a cup of tea” said in one sweep",
+            type: "compression", words: ["cup", "of", "tea"], ratio: 1.3 }
+        ]
+      },
+      {
+        sentence: "He's the kind of person who'd help you out without being asked.",
+        pointLabel: "Triple linking",
+        point: "“Help you out” links all three words: /helpjəʊt/. Weak “who'd” and “of” stay tiny; the stress lands on “help” and “out”.",
+        trap: "Chopping the phrase into three words and making every vowel full.",
+        focus: ["help", "you", "out"],
+        checks: [
+          { id: "triple-link", label: "“help you out” links all three words",
+            type: "phrase_gaps", words: ["help", "you", "out"], maxGap: 0.22 }
+        ]
+      }
+    ]
+  }
+};
+
+function findDrillSet(setId) {
+  return DRILL_SETS[setId] || null;
+}
+
+function findDrill(setId, index) {
+  const set = findDrillSet(setId);
+  if (!set) return null;
+  const drill = set.drills[index];
+  if (!drill) return null;
+  return { setId, index, set, drill };
+}
+
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store"
 };
+
+
 
 
 const FIVE_MINUTES_SECONDS = 300;
@@ -984,6 +2015,10 @@ export default {
 
     if (url.pathname === "/library") {
       return Response.redirect(`${url.origin}/library.html`, 302);
+    }
+
+    if (url.pathname === "/speak") {
+      return Response.redirect(`${url.origin}/speak.html`, 302);
     }
 
     if (ADMIN_PATHS.has(url.pathname)) {
@@ -1076,6 +2111,48 @@ export default {
     const pageMatch = url.pathname.match(/^\/api\/pages\/([^/]+)$/);
     if (request.method === "GET" && pageMatch) {
       return getPage(pageMatch[1], env);
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/drills") {
+      return drillsList();
+    }
+
+    const drillMatch = url.pathname.match(/^\/api\/drill\/([a-z0-9-]+)\/(\d+)$/);
+    if (request.method === "GET" && drillMatch) {
+      try {
+        return await getDrill(drillMatch[1], Number(drillMatch[2]), env);
+      } catch (error) {
+        return json({ error: error.message || "Drill failed." }, 500);
+      }
+    }
+
+    const drillAudioMatch = url.pathname.match(/^\/api\/drill-audio\/([a-z0-9-]+)\/(\d+)$/);
+    if (request.method === "GET" && drillAudioMatch) {
+      try {
+        return await getDrillAudio(drillAudioMatch[1], Number(drillAudioMatch[2]), env);
+      } catch (error) {
+        return json({ error: error.message || "Model take failed." }, 500);
+      }
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/speak-score") {
+      try {
+        return await speakScore(request, env);
+      } catch (error) {
+        return json({ error: error.message || "Scoring failed." }, 500);
+      }
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/speak-feedback") {
+      try {
+        return await speakFeedback(request, env);
+      } catch (error) {
+        return json({ error: error.message || "Feedback failed." }, 500);
+      }
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/scribe-stream") {
+      return handleScribeStream(request, env);
     }
 
     const audioMatch = url.pathname.match(/^\/api\/audio\/([^/]+)$/);
@@ -1703,7 +2780,7 @@ async function mapAudioTimings(env, audio, speechText, tokens) {
   return mapWordsToTokens(words, speechText, tokens, "audio");
 }
 
-async function scribeWordTimings(env, audio) {
+async function scribeWordTimings(env, audio, mimeType = "audio/mpeg") {
   const key = env.ELEVENLABS_API_KEY;
   if (!key) return [];
 
@@ -1711,7 +2788,7 @@ async function scribeWordTimings(env, audio) {
     try {
       const form = new FormData();
       form.append("model_id", model);
-      form.append("file", new Blob([audio], { type: "audio/mpeg" }), "audio.mp3");
+      form.append("file", new Blob([audio], { type: mimeType }), `audio.${mimeExtension(mimeType)}`);
       const res = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
         method: "POST",
         headers: { "xi-api-key": key },
@@ -1727,6 +2804,637 @@ async function scribeWordTimings(env, audio) {
     }
   }
   return [];
+}
+
+function mimeExtension(mimeType) {
+  const t = String(mimeType || "").toLowerCase();
+  if (t.includes("webm")) return "webm";
+  if (t.includes("mp4") || t.includes("m4a")) return "m4a";
+  if (t.includes("ogg")) return "ogg";
+  if (t.includes("wav")) return "wav";
+  return "mp3";
+}
+
+// ---------------------------------------------------------------------------
+// Speak drills: sentence repetition with scoring (ASR evidence + timing
+// measurement) and comparative LLM-ear feedback. Audio is scored and
+// discarded — nothing a learner says is stored.
+// ---------------------------------------------------------------------------
+
+function shortHash(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i += 1) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+
+function drillsList() {
+  return json({
+    sets: Object.entries(DRILL_SETS).map(([id, s]) => ({
+      id,
+      title: s.title,
+      subtitle: s.subtitle,
+      count: s.drills.length,
+      voiceId: s.voiceId
+    }))
+  });
+}
+
+// Model take: the British reference the learner copies — generated once per
+// sentence (content-hashed so edits re-generate) and timed by Scribe.
+async function ensureDrillModel(env, setId, index) {
+  const found = findDrill(setId, index);
+  if (!found) return null;
+  const { set, drill } = found;
+
+  const voiceId = set.voiceId || defaultVoice(env).id;
+  const modelId = env.ELEVENLABS_MODEL_ID || "eleven_v4_turbo";
+  // the cache key carries the profile version: stress maths changes must
+  // regenerate the cached answer key, not silently reuse an old one
+  const base = `drills/${setId}/${index}-${shortHash(`${drill.sentence}|${voiceId}|stress-v5`)}/model`;
+
+  const cachedAudio = await env.PAGES_BUCKET.get(`${base}.mp3`);
+  const cachedMeta = await env.PAGES_BUCKET.get(`${base}.json`);
+  if (cachedAudio && cachedMeta) {
+    const meta = JSON.parse(await cachedMeta.text());
+    return {
+      audio: await cachedAudio.arrayBuffer(),
+      words: meta.words || [],
+      windows: meta.windows || [],
+      stressScores: meta.stressScores || null,
+      ...found
+    };
+  }
+
+  if (!env.ELEVENLABS_API_KEY) {
+    throw new Error("ElevenLabs API key is missing.");
+  }
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+    method: "POST",
+    headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({ text: drill.sentence, model_id: modelId })
+  });
+  if (!res.ok) {
+    throw new Error(`ElevenLabs model take failed (${res.status})`);
+  }
+  const audio = await res.arrayBuffer();
+  const words = await scribeWordTimings(env, audio);
+  if (!words.length) {
+    throw new Error("Could not time the model take.");
+  }
+
+  // PCM twin(s) → the STRESS ANSWER KEY: the mean of three generations,
+  // each timed against ITS OWN audio. (Applying one take's windows to
+  // another's audio smears short words between their louder neighbours —
+  // that corrupted "about" into a light word and fired false inversions.)
+  let windows = [];
+  let stressScores = null;
+  try {
+    windows = matchAttempt(drill.sentence, words).tokens.map((t) => ({
+      word: t.display, start: t.start, end: t.end
+    }));
+    const profiles = [];
+    for (let g = 0; g < 3; g += 1) {
+      const twin = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=pcm_16000`, {
+        method: "POST",
+        headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "content-type": "application/json" },
+        body: JSON.stringify({ text: drill.sentence, model_id: modelId })
+      });
+      if (!twin.ok) continue;
+      const pcmBytes = new Uint8Array(await twin.arrayBuffer());
+      const genWords = await scribeWordTimings(env, pcmToWav(pcmBytes), "audio/wav");
+      const genWindows = genWords.length
+        ? matchAttempt(drill.sentence, genWords).tokens.map((t) => ({
+          word: t.display, start: t.start, end: t.end
+        }))
+        : windows;
+      profiles.push(stressProfile(
+        new Int16Array(pcmBytes.buffer, pcmBytes.byteOffset, pcmBytes.byteLength / 2),
+        genWindows,
+        16000
+      ));
+    }
+    stressScores = averageProfiles(profiles);
+    if (!stressScores) console.log("model stress key EMPTY — profiles generated:", profiles.length);
+  } catch (error) {
+    console.log("model stress profile skipped:", error?.message || String(error));
+  }
+
+  await env.PAGES_BUCKET.put(`${base}.mp3`, audio);
+  await env.PAGES_BUCKET.put(`${base}.json`, JSON.stringify({ words, voiceId, modelId, windows, stressScores }));
+  return { audio, words, windows, stressScores, ...found };
+}
+
+async function getDrill(setId, index, env) {
+  const model = await ensureDrillModel(env, setId, index);
+  if (!model) return json({ error: "Drill not found." }, 404);
+  const { set, drill } = model;
+  return json({
+    setId,
+    index,
+    title: set.title,
+    subtitle: set.subtitle,
+    count: set.drills.length,
+    sentence: drill.sentence,
+    pointLabel: drill.pointLabel,
+    point: drill.point,
+    trap: drill.trap,
+    focus: drill.focus,
+    beats: beatIndices(drill, model),
+    modelWords: model.words,
+    modelAudio: `/api/drill-audio/${setId}/${index}`
+  });
+}
+
+// The words rendered LARGER — the beat to aim for. Explicit authoring wins
+// (drill.beats = word list); otherwise the answer key's marked words.
+function beatIndices(drill, model) {
+  const spans = String(drill.sentence).split(/\s+/).filter(Boolean);
+  const bare = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  if (Array.isArray(drill.beats) && drill.beats.length) {
+    return drill.beats
+      .map((w) => spans.findIndex((s) => bare(s) === bare(w)))
+      .filter((i) => i >= 0);
+  }
+  const key = model.stressScores?.scores || [];
+  return key.map((s, i) => (s >= 0.55 ? i : -1)).filter((i) => i >= 0);
+}
+
+async function getDrillAudio(setId, index, env) {
+  const model = await ensureDrillModel(env, setId, index);
+  if (!model) return json({ error: "Drill not found." }, 404);
+  return new Response(model.audio, {
+    headers: {
+      "content-type": "audio/mpeg",
+      "cache-control": "public, max-age=31536000, immutable"
+    }
+  });
+}
+
+async function readSpeakAttempt(request, env) {
+  const body = await request.json().catch(() => null);
+  const setId = String(body?.setId || "");
+  const index = Number(body?.index);
+  const mimeType = String(body?.mimeType || "audio/webm");
+  const audio = base64ToBytes(String(body?.audio || ""));
+  if (!audio.length) return { error: json({ error: "No audio received." }, 400) };
+  const model = await ensureDrillModel(env, setId, index);
+  if (!model) return { error: json({ error: "Drill not found." }, 404) };
+  return { audio, mimeType, model, evidence: body?.evidence || null, pacerWindows: body?.pacerWindows || null };
+}
+
+// Scoring layer: what the recognizer heard + how it was delivered.
+// Honest numbers only — interpretation happens in the feedback layer.
+async function speakScore(request, env) {
+  const attempt = await readSpeakAttempt(request, env);
+  if (attempt.error) return attempt.error;
+  const { audio, mimeType, model } = attempt;
+
+  const heardWords = await scribeWordTimings(env, audio, mimeType);
+  if (!heardWords.length) {
+    // friendly, honest: nothing recognisable in the recording
+    return json({
+      empty: true,
+      message: "We couldn't hear any words in that take — try again a little closer to the mic."
+    });
+  }
+
+  // BEST ATTEMPT WINS: a recording may contain repeats or babble around the
+  // take — each attempt is scored alone and the best stands (scoring across
+  // copies produced phantom substitutions and false stress inversions)
+  const best = scoreBestAttempt({
+    sentence: model.drill.sentence,
+    modelWords: model.words,
+    heardWords
+  });
+  const result = best.score;
+  const usedWords = best.heardWords;
+
+  // THE GAME: how well the learner kept up with the pop (the pacer's
+  // realised windows come from the client — the pacer can stall-wait)
+  const keepUpResult = Array.isArray(attempt.pacerWindows)
+    ? keepUp(attempt.pacerWindows, result.tokens)
+    : null;
+
+  // the two comparison profiles vs the model take (the answer key):
+  // stress = prominence pattern, rhythm = word onsets (beat lanes)
+  let stress = null;
+  let rhythm = null;
+  const pcm16 = /wav/.test(mimeType) ? wavPcm16(audio) : null;
+  const modelWindows = (model.windows && model.windows.length)
+    ? model.windows
+    : matchAttempt(model.drill.sentence, model.words).tokens.map((t) => ({
+      word: t.display, start: t.start, end: t.end
+    }));
+  const userWindows = fillWindows(result.tokens);
+
+  if (pcm16 && pcm16.length && model.stressScores) {
+    stress = compareStress(
+      stressProfile(pcm16, userWindows, 16000),
+      model.stressScores,
+      userWindows.map((t) => t.word)
+    );
+    // word errors take priority: while the words are wrong, stress coaching
+    // waits its turn (one lesson at a time) — the agreement number survives
+    if (result.substitutions.length) stress = { ...stress, inversions: [] };
+  }
+  rhythm = rhythmLanes(modelWindows, userWindows);
+
+  return json({
+    heard: usedWords.map((w) => w.word).join(" "),
+    tokens: result.tokens,
+    extras: result.extras,
+    substitutions: result.substitutions,
+    metrics: result.metrics,
+    stress,
+    rhythm,
+    keepUp: keepUpResult,
+    marks: markStates({ tokens: result.tokens, stress, rhythm }),
+    intelligibility: result.intelligibility,
+    combined: result.combined,
+    stars: result.stars
+  });
+}
+
+// PCM16 samples -> WAV bytes (the twins need their own Scribe timing pass).
+// Pure typed arrays: Workers have NO Buffer without the nodejs_compat flag.
+function pcmToWav(pcmBytes) {
+  const out = new Uint8Array(44 + pcmBytes.length);
+  const view = new DataView(out.buffer);
+  const str = (off, s) => { for (let i = 0; i < s.length; i += 1) view.setUint8(off + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); view.setUint32(4, 36 + pcmBytes.length, true); str(8, "WAVE");
+  str(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, 16000, true); view.setUint32(28, 32000, true);
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true); str(36, "data");
+  view.setUint32(40, pcmBytes.length, true);
+  out.set(pcmBytes, 44);
+  return out;
+}
+
+// missed words get interpolated windows so profile indexes stay aligned
+function fillWindows(tokens) {
+  let last = 0;
+  return tokens.map((t) => {
+    const start = Number.isFinite(t.start) ? t.start : last;
+    const end = Number.isFinite(t.end) ? t.end : start + 0.02;
+    last = end;
+    return { word: t.display, start, end };
+  });
+}
+
+// PCM16 little-endian samples out of the standard 44-byte-header WAV our
+// client emits (finds the "data" chunk rather than assuming the offset)
+function wavPcm16(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let off = -1;
+  for (let i = 8; i + 8 < bytes.byteLength; i += 1) {
+    if (view.getUint8(i) === 0x64 && view.getUint8(i + 1) === 0x61 &&
+        view.getUint8(i + 2) === 0x74 && view.getUint8(i + 3) === 0x61) {
+      off = i + 8;
+      break;
+    }
+  }
+  if (off < 0 || off + 4 >= bytes.byteLength) return null;
+  const len = Math.min(view.getUint32(off - 4, true) || bytes.byteLength, bytes.byteLength - off);
+  const count = Math.floor(len / 2);
+  const out = new Int16Array(count);
+  for (let i = 0; i < count; i += 1) out[i] = view.getInt16(off + i * 2, true);
+  return out;
+}
+
+function bytesToBase64(bytes) {
+  let binary = "";
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(binary);
+}
+
+// Feedback layer: measured facts first, LLM phrasing second. The bar is
+// "educated British English + the drill's language point" — NOT the TTS
+// model voice, which is a rhythm reference only. A good take gets its win
+// named and nothing invented (one_tip is nullable, on purpose).
+const EAR_MODELS = ["gpt-audio-mini", "gpt-audio", "gpt-audio-1.5"];
+
+async function speakFeedback(request, env) {
+  const attempt = await readSpeakAttempt(request, env);
+  if (attempt.error) return attempt.error;
+  const { audio, mimeType, model, evidence } = attempt;
+
+  const sentence = model.drill.sentence;
+  const drill = model.drill;
+  const checks = runChecks(drill.checks, sentence, evidence, model.words);
+  const facts = [
+    ...checks.map((c) =>
+      `check "${c.label}": ${c.pass === true ? "PASSED" : c.pass === false ? "FAILED" : "NOT MEASURED"} (${c.detail})`),
+    `recognizer heard: "${evidence?.heard || ""}"`,
+    ...(evidence?.substitutions || []).map((s) => `substitution: "${s.target}" was heard as "${s.heard}"`),
+    // named-word evidence ONLY (stress inversions) — overall agreement scores
+    // are shown to the learner on the dials and must never become advice
+    ...(evidence?.stress?.inversions || []).map((s) => `stress: ${s.detail}`),
+    ...(evidence?.metrics ? [
+      `delivery: pace ratio vs model ${evidence.metrics.paceRatio}, hesitations ${evidence.metrics.hesitations}`
+    ] : []),
+    `intelligibility score: ${evidence?.intelligibility ?? "not measured"}`
+  ].join("\n");
+
+  if (!env.OPENAI_API_KEY) {
+    return json({ checks, ...templateFeedback(checks), fallback: true });
+  }
+
+  const systemPrompt = [
+    "You are a British English coach for sentence-repetition drills. The standard is",
+    "natural educated British English (modern RP and its natural variants): that accent",
+    "is the TARGET and must never be flagged as an error. The MODEL clip is a synthetic",
+    "text-to-speech voice demonstrating rhythm only - never report differences that only",
+    "reflect voice identity, timbre, or accent-level polish of educated British English.",
+    "The MEASURED FACTS below are the primary feedback: each drill has exactly one",
+    "language point and the checks say whether the learner executed it. Your job is to",
+    "phrase those facts warmly and briefly. Rules:",
+    "- Overall agreement scores and dials are shown to the learner elsewhere: NEVER",
+    "  turn a score into advice or a warning. Only a fact naming a specific word may",
+    "  produce feedback.",
+    "- Report a sound issue ONLY when you can name the specific word and the specific",
+    "  sound AND it affects intelligibility or the language point. Cross-check the facts:",
+    "  if the recognizer heard the words correctly and the checks passed, the verdict",
+    '  is "clean" — regardless of how the take sounds to you in general.',
+    "- When the take is good: the praise must name what they nailed (from the checks),",
+    "  and one_tip must be null. Never invent improvements or filler advice. Praise is",
+    '  plain and warm ("That\'s it - ..."), never hedged ("Nice try").',
+    "- one_tip is only for a specific, actionable issue actually present in this take.",
+    "- Simple warm English (B1), concise. Respond with JSON only:",
+    '{"verdict": "clean" | "needs_work", "praise": string | null,',
+    '"sounds": [{"target": "...", "issue": "..."}], "rhythm_vs_model": string | null,',
+    '"one_tip": string | null}'
+  ].join(" ");
+
+  // Browser takes are captured as PCM in the page and sent as WAV (the ear
+  // only accepts wav/mp3; WAV is also the streaming capture format later).
+  const studentFormat = mimeExtension(mimeType) === "wav" ? "wav" : "mp3";
+  const userContent = [
+    { type: "text", text:
+      `Target sentence: "${sentence}"\n` +
+      `Language point (${drill.pointLabel}): ${drill.point}\nTrap: ${drill.trap}` },
+    { type: "text", text: `MEASURED FACTS:\n${facts}` },
+    { type: "text", text: "MODEL take (synthetic voice — rhythm reference only):" },
+    { type: "input_audio", input_audio: { data: bytesToBase64(new Uint8Array(model.audio)), format: "mp3" } },
+    { type: "text", text: "Now the STUDENT's take:" },
+    { type: "input_audio", input_audio: { data: bytesToBase64(new Uint8Array(audio)), format: studentFormat } },
+    { type: "text", text: "Coach the student." }
+  ];
+
+  let lastError = null;
+  for (const earModel of EAR_MODELS) {
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "authorization": `Bearer ${env.OPENAI_API_KEY}`,
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          model: earModel,
+          modalities: ["text"],
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userContent }
+          ]
+        })
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        lastError = text;
+        if (isModelGone(res.status, text)) continue;
+        break;
+      }
+      const data = JSON.parse(text);
+      const content = data.choices?.[0]?.message?.content || "";
+      const parsed = JSON.parse(extractJsonObject(content));
+      // Deterministic gate: when the facts name NO problem — every word came
+      // through, all checks passed, zero stress inversions — the take IS clean.
+      // The LLM phrases the praise; it cannot invent the problems. (This is a
+      // hard contract, not a prompt hope.)
+      const cleanTake = checks.every((c) => c.pass !== false)
+        && !(evidence?.substitutions || []).length
+        && !(evidence?.stress?.inversions || []).length;
+      const out = { ...parsed, checks, source: earModel };
+      if (cleanTake) {
+        out.verdict = "clean";
+        out.sounds = [];
+        out.one_tip = null;
+        if (!out.praise) out.praise = "That's the sentence — well executed.";
+      }
+      return json(out);
+    } catch (error) {
+      lastError = error.message;
+    }
+  }
+  console.log("speak-feedback ear failed:", String(lastError).slice(0, 300));
+  return json({ checks, ...templateFeedback(checks), fallback: true });
+}
+
+// Template fallback: the measured checks speak even without the LLM. The
+// reward never waits on the LLM, and the checks can't invent nitpicks.
+function templateFeedback(checks) {
+  const failed = checks.find((c) => c.pass === false);
+  return {
+    verdict: checks.length && checks.every((c) => c.pass !== false) ? "clean" : "needs_work",
+    praise: checks.some((c) => c.pass === true)
+      ? "Good take — the measured parts came through."
+      : null,
+    sounds: [],
+    rhythm_vs_model: null,
+    one_tip: failed ? `${failed.label}: ${failed.detail}.` : null
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Streaming pop-in: the browser's mic chunks hop through this Worker to
+// Saidwire's Wire-1 WebSocket (key stays server-side). Two tiers of live
+// word states come back — the faded -> bold pop-in:
+//   - interim results (which revise) light words "early": faded, revocable
+//   - EarlyWord / final results (engine-committed) light "heard": bold, sticky
+// Every Saidwire wire quirk lives here: binary PCM frames (not JSON), Token
+// auth, Finalize as the reset boundary. The browser protocol is ours.
+// Workers fetch() opens outbound websockets via the Upgrade header on an
+// HTTPS url — a wss:// url is rejected ("Fetch API cannot load").
+// Bake-off (2026-12-18): per-word lit lag median 264ms / worst 730ms vs
+// Scribe's 321/826, 0% WER on all six drill sentences, en-GB > en.
+// ---------------------------------------------------------------------------
+
+function handleScribeStream(request, env) {
+  const upgrade = request.headers.get("Upgrade") || "";
+  if (upgrade.toLowerCase() !== "websocket") {
+    return new Response("Expected a websocket request.", { status: 426 });
+  }
+  if (!env.SAIDWIRE_API_KEY) {
+    return new Response("Streaming is not configured.", { status: 503 });
+  }
+
+  const url = new URL(request.url);
+  const setId = String(url.searchParams.get("set") || "demo");
+  const index = Number(url.searchParams.get("n") || 0);
+  const found = findDrill(setId, index);
+  if (!found) {
+    return new Response("Drill not found.", { status: 404 });
+  }
+
+  const pair = new WebSocketPair();
+  const client = pair[0];
+  const server = pair[1];
+  server.accept();
+  runScribeSession(server, env, found.drill).catch(() => {
+    try { server.close(1011, "stream failed"); } catch { /* already closed */ }
+  });
+  return new Response(null, { status: 101, webSocket: client });
+}
+
+async function runScribeSession(server, env, drill) {
+  const sentence = drill.sentence;
+  const keyterms = (drill.focus || [])
+    .map((f) => `keyterm=${encodeURIComponent(f)}`)
+    .join("&");
+  const upstreamUrl =
+    "https://api.saidwire.com/v1/listen" +
+    "?encoding=linear16&sample_rate=16000&interim_results=true&early_words=true" +
+    "&punctuate=true&language=en-GB&noise_guard=true" +
+    (keyterms ? `&${keyterms}` : "");
+
+  // live state: finalized utterances + the current utterance's committed
+  // words (EarlyWord) vs its revising interim hypothesis
+  const segments = [];
+  let committed = [];
+  let interim = "";
+  let prevBase = [];
+  let ignoreUntil = 0;
+  const toWords = (t) => String(t || "").split(/\s+/).filter(Boolean).map((word) => ({ word }));
+  const committedHeard = () => [...toWords(segments.join(" ")), ...committed];
+  const tentativeHeard = () => [...toWords(segments.join(" ")), ...toWords(interim)];
+
+  function pushLive(text) {
+    const base = matchPartial(sentence, committedHeard(), prevBase);
+    prevBase = base;
+    const live = mixLive(base, matchPartial(sentence, tentativeHeard()));
+    try {
+      server.send(JSON.stringify({ message_type: "live_update", text, live }));
+    } catch { /* client gone */ }
+  }
+
+  // The browser side is wired FIRST and chunks are queued until the upstream
+  // socket is up: the browser starts sending the moment its socket opens,
+  // while the upstream handshake is still in flight. Attaching the listener
+  // after that await silently dropped the first ~300ms of every take — the
+  // opening words never reached the engine at all.
+  const queue = [];
+  let upstream = null;
+
+  server.addEventListener("message", (event) => {
+    let data;
+    try { data = JSON.parse(event.data); } catch { return; }
+
+    // browser-side control message: never forwarded upstream. Finalize
+    // flushes the in-flight utterance so words overheard BEFORE the take
+    // can't light anything; the flushed result is dropped via ignoreUntil.
+    if (data.message_type === "reset") {
+      segments.length = 0;
+      committed = [];
+      interim = "";
+      prevBase = [];
+      ignoreUntil = Date.now() + 300;
+      if (upstream) {
+        try { upstream.send(JSON.stringify({ type: "Finalize" })); } catch { /* upstream gone */ }
+      }
+      try {
+        server.send(JSON.stringify({
+          message_type: "live_reset",
+          live: matchPartial(sentence, [], [])
+        }));
+      } catch { /* client gone */ }
+      return;
+    }
+
+    // browser chunk (JSON base64) -> Saidwire binary PCM frame
+    if (data.message_type === "input_audio_chunk" && data.audio_base_64) {
+      const bytes = base64ToBytes(data.audio_base_64);
+      if (upstream) {
+        try { upstream.send(bytes); } catch { /* upstream gone */ }
+      } else {
+        queue.push(bytes);
+      }
+    }
+  });
+
+  server.addEventListener("close", () => {
+    queue.length = 0;
+    if (upstream) {
+      try {
+        upstream.send(JSON.stringify({ type: "CloseStream" }));
+        upstream.close();
+      } catch { /* already closed */ }
+    }
+  });
+
+  let upstreamRes;
+  try {
+    upstreamRes = await fetch(upstreamUrl, {
+      headers: { Authorization: `Token ${env.SAIDWIRE_API_KEY}`, Upgrade: "websocket" }
+    });
+  } catch (error) {
+    console.log("speak-stream upstream connect failed:", error?.message || String(error));
+    try {
+      server.send(JSON.stringify({ message_type: "error", error: String(error?.message || error) }));
+      server.close(1011, "upstream connect failed");
+    } catch { /* client gone */ }
+    return;
+  }
+  if (!upstreamRes.webSocket) {
+    console.log("speak-stream upstream returned no websocket:", upstreamRes.status);
+    try {
+      server.send(JSON.stringify({ message_type: "error", error: "stream unavailable" }));
+    } catch { /* client gone */ }
+    return;
+  }
+  upstream = upstreamRes.webSocket;
+  upstream.accept();
+  for (const bytes of queue) {
+    try { upstream.send(bytes); } catch { /* upstream gone */ }
+  }
+  queue.length = 0;
+
+  upstream.addEventListener("message", (event) => {
+    let data;
+    try { data = JSON.parse(event.data); } catch { return; }
+    if (Date.now() < ignoreUntil) return; // post-reset flush window
+
+    if (data.type === "EarlyWord") {
+      // engine-committed word: from here on it shows bold and sticky
+      if (data.word) committed.push({ word: data.word });
+      pushLive(interim);
+    } else if (data.type === "Results") {
+      const alt = data.channel?.alternatives?.[0];
+      const text = String(alt?.transcript || "").trim();
+      if (data.is_final) {
+        if (text) segments.push(text);
+        committed = [];
+        interim = "";
+        pushLive(text);
+      } else {
+        interim = text;
+        pushLive(text);
+      }
+    }
+    // Metadata / SpeechStarted / UtteranceEnd: nothing for pop-in
+  });
+
+  upstream.addEventListener("close", () => {
+    try { server.close(1000, "stream done"); } catch { /* already closed */ }
+  });
+  upstream.addEventListener("error", () => {
+    try {
+      server.send(JSON.stringify({ message_type: "error", error: "stream error" }));
+      server.close(1011, "upstream error");
+    } catch { /* already closed */ }
+  });
 }
 
 async function listPages(env) {

@@ -4,6 +4,8 @@ const JSON_HEADERS = {
 };
 
 import { buildPage, typographize, mapAlignment, mapWordsToTokens } from "./text-pipeline.mjs";
+import { scoreAttempt, scoreBestAttempt, matchAttempt, matchPartial, mixLive, runChecks, stressProfile, averageProfiles, compareStress, rhythmLanes, keepUp, markStates } from "./drill.mjs";
+import { DRILL_SETS, findDrill } from "./drills.mjs";
 
 const FIVE_MINUTES_SECONDS = 300;
 const ONE_YEAR_SECONDS = 31536000;
@@ -49,6 +51,10 @@ export default {
 
     if (url.pathname === "/library") {
       return Response.redirect(`${url.origin}/library.html`, 302);
+    }
+
+    if (url.pathname === "/speak") {
+      return Response.redirect(`${url.origin}/speak.html`, 302);
     }
 
     if (ADMIN_PATHS.has(url.pathname)) {
@@ -141,6 +147,48 @@ export default {
     const pageMatch = url.pathname.match(/^\/api\/pages\/([^/]+)$/);
     if (request.method === "GET" && pageMatch) {
       return getPage(pageMatch[1], env);
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/drills") {
+      return drillsList();
+    }
+
+    const drillMatch = url.pathname.match(/^\/api\/drill\/([a-z0-9-]+)\/(\d+)$/);
+    if (request.method === "GET" && drillMatch) {
+      try {
+        return await getDrill(drillMatch[1], Number(drillMatch[2]), env);
+      } catch (error) {
+        return json({ error: error.message || "Drill failed." }, 500);
+      }
+    }
+
+    const drillAudioMatch = url.pathname.match(/^\/api\/drill-audio\/([a-z0-9-]+)\/(\d+)$/);
+    if (request.method === "GET" && drillAudioMatch) {
+      try {
+        return await getDrillAudio(drillAudioMatch[1], Number(drillAudioMatch[2]), env);
+      } catch (error) {
+        return json({ error: error.message || "Model take failed." }, 500);
+      }
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/speak-score") {
+      try {
+        return await speakScore(request, env);
+      } catch (error) {
+        return json({ error: error.message || "Scoring failed." }, 500);
+      }
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/speak-feedback") {
+      try {
+        return await speakFeedback(request, env);
+      } catch (error) {
+        return json({ error: error.message || "Feedback failed." }, 500);
+      }
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/scribe-stream") {
+      return handleScribeStream(request, env);
     }
 
     const audioMatch = url.pathname.match(/^\/api\/audio\/([^/]+)$/);
@@ -768,7 +816,7 @@ async function mapAudioTimings(env, audio, speechText, tokens) {
   return mapWordsToTokens(words, speechText, tokens, "audio");
 }
 
-async function scribeWordTimings(env, audio) {
+async function scribeWordTimings(env, audio, mimeType = "audio/mpeg") {
   const key = env.ELEVENLABS_API_KEY;
   if (!key) return [];
 
@@ -776,7 +824,7 @@ async function scribeWordTimings(env, audio) {
     try {
       const form = new FormData();
       form.append("model_id", model);
-      form.append("file", new Blob([audio], { type: "audio/mpeg" }), "audio.mp3");
+      form.append("file", new Blob([audio], { type: mimeType }), `audio.${mimeExtension(mimeType)}`);
       const res = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
         method: "POST",
         headers: { "xi-api-key": key },
@@ -792,6 +840,637 @@ async function scribeWordTimings(env, audio) {
     }
   }
   return [];
+}
+
+function mimeExtension(mimeType) {
+  const t = String(mimeType || "").toLowerCase();
+  if (t.includes("webm")) return "webm";
+  if (t.includes("mp4") || t.includes("m4a")) return "m4a";
+  if (t.includes("ogg")) return "ogg";
+  if (t.includes("wav")) return "wav";
+  return "mp3";
+}
+
+// ---------------------------------------------------------------------------
+// Speak drills: sentence repetition with scoring (ASR evidence + timing
+// measurement) and comparative LLM-ear feedback. Audio is scored and
+// discarded — nothing a learner says is stored.
+// ---------------------------------------------------------------------------
+
+function shortHash(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i += 1) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+
+function drillsList() {
+  return json({
+    sets: Object.entries(DRILL_SETS).map(([id, s]) => ({
+      id,
+      title: s.title,
+      subtitle: s.subtitle,
+      count: s.drills.length,
+      voiceId: s.voiceId
+    }))
+  });
+}
+
+// Model take: the British reference the learner copies — generated once per
+// sentence (content-hashed so edits re-generate) and timed by Scribe.
+async function ensureDrillModel(env, setId, index) {
+  const found = findDrill(setId, index);
+  if (!found) return null;
+  const { set, drill } = found;
+
+  const voiceId = set.voiceId || defaultVoice(env).id;
+  const modelId = env.ELEVENLABS_MODEL_ID || "eleven_v4_turbo";
+  // the cache key carries the profile version: stress maths changes must
+  // regenerate the cached answer key, not silently reuse an old one
+  const base = `drills/${setId}/${index}-${shortHash(`${drill.sentence}|${voiceId}|stress-v5`)}/model`;
+
+  const cachedAudio = await env.PAGES_BUCKET.get(`${base}.mp3`);
+  const cachedMeta = await env.PAGES_BUCKET.get(`${base}.json`);
+  if (cachedAudio && cachedMeta) {
+    const meta = JSON.parse(await cachedMeta.text());
+    return {
+      audio: await cachedAudio.arrayBuffer(),
+      words: meta.words || [],
+      windows: meta.windows || [],
+      stressScores: meta.stressScores || null,
+      ...found
+    };
+  }
+
+  if (!env.ELEVENLABS_API_KEY) {
+    throw new Error("ElevenLabs API key is missing.");
+  }
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+    method: "POST",
+    headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({ text: drill.sentence, model_id: modelId })
+  });
+  if (!res.ok) {
+    throw new Error(`ElevenLabs model take failed (${res.status})`);
+  }
+  const audio = await res.arrayBuffer();
+  const words = await scribeWordTimings(env, audio);
+  if (!words.length) {
+    throw new Error("Could not time the model take.");
+  }
+
+  // PCM twin(s) → the STRESS ANSWER KEY: the mean of three generations,
+  // each timed against ITS OWN audio. (Applying one take's windows to
+  // another's audio smears short words between their louder neighbours —
+  // that corrupted "about" into a light word and fired false inversions.)
+  let windows = [];
+  let stressScores = null;
+  try {
+    windows = matchAttempt(drill.sentence, words).tokens.map((t) => ({
+      word: t.display, start: t.start, end: t.end
+    }));
+    const profiles = [];
+    for (let g = 0; g < 3; g += 1) {
+      const twin = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=pcm_16000`, {
+        method: "POST",
+        headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "content-type": "application/json" },
+        body: JSON.stringify({ text: drill.sentence, model_id: modelId })
+      });
+      if (!twin.ok) continue;
+      const pcmBytes = new Uint8Array(await twin.arrayBuffer());
+      const genWords = await scribeWordTimings(env, pcmToWav(pcmBytes), "audio/wav");
+      const genWindows = genWords.length
+        ? matchAttempt(drill.sentence, genWords).tokens.map((t) => ({
+          word: t.display, start: t.start, end: t.end
+        }))
+        : windows;
+      profiles.push(stressProfile(
+        new Int16Array(pcmBytes.buffer, pcmBytes.byteOffset, pcmBytes.byteLength / 2),
+        genWindows,
+        16000
+      ));
+    }
+    stressScores = averageProfiles(profiles);
+    if (!stressScores) console.log("model stress key EMPTY — profiles generated:", profiles.length);
+  } catch (error) {
+    console.log("model stress profile skipped:", error?.message || String(error));
+  }
+
+  await env.PAGES_BUCKET.put(`${base}.mp3`, audio);
+  await env.PAGES_BUCKET.put(`${base}.json`, JSON.stringify({ words, voiceId, modelId, windows, stressScores }));
+  return { audio, words, windows, stressScores, ...found };
+}
+
+async function getDrill(setId, index, env) {
+  const model = await ensureDrillModel(env, setId, index);
+  if (!model) return json({ error: "Drill not found." }, 404);
+  const { set, drill } = model;
+  return json({
+    setId,
+    index,
+    title: set.title,
+    subtitle: set.subtitle,
+    count: set.drills.length,
+    sentence: drill.sentence,
+    pointLabel: drill.pointLabel,
+    point: drill.point,
+    trap: drill.trap,
+    focus: drill.focus,
+    beats: beatIndices(drill, model),
+    modelWords: model.words,
+    modelAudio: `/api/drill-audio/${setId}/${index}`
+  });
+}
+
+// The words rendered LARGER — the beat to aim for. Explicit authoring wins
+// (drill.beats = word list); otherwise the answer key's marked words.
+function beatIndices(drill, model) {
+  const spans = String(drill.sentence).split(/\s+/).filter(Boolean);
+  const bare = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  if (Array.isArray(drill.beats) && drill.beats.length) {
+    return drill.beats
+      .map((w) => spans.findIndex((s) => bare(s) === bare(w)))
+      .filter((i) => i >= 0);
+  }
+  const key = model.stressScores?.scores || [];
+  return key.map((s, i) => (s >= 0.55 ? i : -1)).filter((i) => i >= 0);
+}
+
+async function getDrillAudio(setId, index, env) {
+  const model = await ensureDrillModel(env, setId, index);
+  if (!model) return json({ error: "Drill not found." }, 404);
+  return new Response(model.audio, {
+    headers: {
+      "content-type": "audio/mpeg",
+      "cache-control": "public, max-age=31536000, immutable"
+    }
+  });
+}
+
+async function readSpeakAttempt(request, env) {
+  const body = await request.json().catch(() => null);
+  const setId = String(body?.setId || "");
+  const index = Number(body?.index);
+  const mimeType = String(body?.mimeType || "audio/webm");
+  const audio = base64ToBytes(String(body?.audio || ""));
+  if (!audio.length) return { error: json({ error: "No audio received." }, 400) };
+  const model = await ensureDrillModel(env, setId, index);
+  if (!model) return { error: json({ error: "Drill not found." }, 404) };
+  return { audio, mimeType, model, evidence: body?.evidence || null, pacerWindows: body?.pacerWindows || null };
+}
+
+// Scoring layer: what the recognizer heard + how it was delivered.
+// Honest numbers only — interpretation happens in the feedback layer.
+async function speakScore(request, env) {
+  const attempt = await readSpeakAttempt(request, env);
+  if (attempt.error) return attempt.error;
+  const { audio, mimeType, model } = attempt;
+
+  const heardWords = await scribeWordTimings(env, audio, mimeType);
+  if (!heardWords.length) {
+    // friendly, honest: nothing recognisable in the recording
+    return json({
+      empty: true,
+      message: "We couldn't hear any words in that take — try again a little closer to the mic."
+    });
+  }
+
+  // BEST ATTEMPT WINS: a recording may contain repeats or babble around the
+  // take — each attempt is scored alone and the best stands (scoring across
+  // copies produced phantom substitutions and false stress inversions)
+  const best = scoreBestAttempt({
+    sentence: model.drill.sentence,
+    modelWords: model.words,
+    heardWords
+  });
+  const result = best.score;
+  const usedWords = best.heardWords;
+
+  // THE GAME: how well the learner kept up with the pop (the pacer's
+  // realised windows come from the client — the pacer can stall-wait)
+  const keepUpResult = Array.isArray(attempt.pacerWindows)
+    ? keepUp(attempt.pacerWindows, result.tokens)
+    : null;
+
+  // the two comparison profiles vs the model take (the answer key):
+  // stress = prominence pattern, rhythm = word onsets (beat lanes)
+  let stress = null;
+  let rhythm = null;
+  const pcm16 = /wav/.test(mimeType) ? wavPcm16(audio) : null;
+  const modelWindows = (model.windows && model.windows.length)
+    ? model.windows
+    : matchAttempt(model.drill.sentence, model.words).tokens.map((t) => ({
+      word: t.display, start: t.start, end: t.end
+    }));
+  const userWindows = fillWindows(result.tokens);
+
+  if (pcm16 && pcm16.length && model.stressScores) {
+    stress = compareStress(
+      stressProfile(pcm16, userWindows, 16000),
+      model.stressScores,
+      userWindows.map((t) => t.word)
+    );
+    // word errors take priority: while the words are wrong, stress coaching
+    // waits its turn (one lesson at a time) — the agreement number survives
+    if (result.substitutions.length) stress = { ...stress, inversions: [] };
+  }
+  rhythm = rhythmLanes(modelWindows, userWindows);
+
+  return json({
+    heard: usedWords.map((w) => w.word).join(" "),
+    tokens: result.tokens,
+    extras: result.extras,
+    substitutions: result.substitutions,
+    metrics: result.metrics,
+    stress,
+    rhythm,
+    keepUp: keepUpResult,
+    marks: markStates({ tokens: result.tokens, stress, rhythm }),
+    intelligibility: result.intelligibility,
+    combined: result.combined,
+    stars: result.stars
+  });
+}
+
+// PCM16 samples -> WAV bytes (the twins need their own Scribe timing pass).
+// Pure typed arrays: Workers have NO Buffer without the nodejs_compat flag.
+function pcmToWav(pcmBytes) {
+  const out = new Uint8Array(44 + pcmBytes.length);
+  const view = new DataView(out.buffer);
+  const str = (off, s) => { for (let i = 0; i < s.length; i += 1) view.setUint8(off + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); view.setUint32(4, 36 + pcmBytes.length, true); str(8, "WAVE");
+  str(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, 16000, true); view.setUint32(28, 32000, true);
+  view.setUint16(32, 2, true); view.setUint16(34, 16, true); str(36, "data");
+  view.setUint32(40, pcmBytes.length, true);
+  out.set(pcmBytes, 44);
+  return out;
+}
+
+// missed words get interpolated windows so profile indexes stay aligned
+function fillWindows(tokens) {
+  let last = 0;
+  return tokens.map((t) => {
+    const start = Number.isFinite(t.start) ? t.start : last;
+    const end = Number.isFinite(t.end) ? t.end : start + 0.02;
+    last = end;
+    return { word: t.display, start, end };
+  });
+}
+
+// PCM16 little-endian samples out of the standard 44-byte-header WAV our
+// client emits (finds the "data" chunk rather than assuming the offset)
+function wavPcm16(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let off = -1;
+  for (let i = 8; i + 8 < bytes.byteLength; i += 1) {
+    if (view.getUint8(i) === 0x64 && view.getUint8(i + 1) === 0x61 &&
+        view.getUint8(i + 2) === 0x74 && view.getUint8(i + 3) === 0x61) {
+      off = i + 8;
+      break;
+    }
+  }
+  if (off < 0 || off + 4 >= bytes.byteLength) return null;
+  const len = Math.min(view.getUint32(off - 4, true) || bytes.byteLength, bytes.byteLength - off);
+  const count = Math.floor(len / 2);
+  const out = new Int16Array(count);
+  for (let i = 0; i < count; i += 1) out[i] = view.getInt16(off + i * 2, true);
+  return out;
+}
+
+function bytesToBase64(bytes) {
+  let binary = "";
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(binary);
+}
+
+// Feedback layer: measured facts first, LLM phrasing second. The bar is
+// "educated British English + the drill's language point" — NOT the TTS
+// model voice, which is a rhythm reference only. A good take gets its win
+// named and nothing invented (one_tip is nullable, on purpose).
+const EAR_MODELS = ["gpt-audio-mini", "gpt-audio", "gpt-audio-1.5"];
+
+async function speakFeedback(request, env) {
+  const attempt = await readSpeakAttempt(request, env);
+  if (attempt.error) return attempt.error;
+  const { audio, mimeType, model, evidence } = attempt;
+
+  const sentence = model.drill.sentence;
+  const drill = model.drill;
+  const checks = runChecks(drill.checks, sentence, evidence, model.words);
+  const facts = [
+    ...checks.map((c) =>
+      `check "${c.label}": ${c.pass === true ? "PASSED" : c.pass === false ? "FAILED" : "NOT MEASURED"} (${c.detail})`),
+    `recognizer heard: "${evidence?.heard || ""}"`,
+    ...(evidence?.substitutions || []).map((s) => `substitution: "${s.target}" was heard as "${s.heard}"`),
+    // named-word evidence ONLY (stress inversions) — overall agreement scores
+    // are shown to the learner on the dials and must never become advice
+    ...(evidence?.stress?.inversions || []).map((s) => `stress: ${s.detail}`),
+    ...(evidence?.metrics ? [
+      `delivery: pace ratio vs model ${evidence.metrics.paceRatio}, hesitations ${evidence.metrics.hesitations}`
+    ] : []),
+    `intelligibility score: ${evidence?.intelligibility ?? "not measured"}`
+  ].join("\n");
+
+  if (!env.OPENAI_API_KEY) {
+    return json({ checks, ...templateFeedback(checks), fallback: true });
+  }
+
+  const systemPrompt = [
+    "You are a British English coach for sentence-repetition drills. The standard is",
+    "natural educated British English (modern RP and its natural variants): that accent",
+    "is the TARGET and must never be flagged as an error. The MODEL clip is a synthetic",
+    "text-to-speech voice demonstrating rhythm only - never report differences that only",
+    "reflect voice identity, timbre, or accent-level polish of educated British English.",
+    "The MEASURED FACTS below are the primary feedback: each drill has exactly one",
+    "language point and the checks say whether the learner executed it. Your job is to",
+    "phrase those facts warmly and briefly. Rules:",
+    "- Overall agreement scores and dials are shown to the learner elsewhere: NEVER",
+    "  turn a score into advice or a warning. Only a fact naming a specific word may",
+    "  produce feedback.",
+    "- Report a sound issue ONLY when you can name the specific word and the specific",
+    "  sound AND it affects intelligibility or the language point. Cross-check the facts:",
+    "  if the recognizer heard the words correctly and the checks passed, the verdict",
+    '  is "clean" — regardless of how the take sounds to you in general.',
+    "- When the take is good: the praise must name what they nailed (from the checks),",
+    "  and one_tip must be null. Never invent improvements or filler advice. Praise is",
+    '  plain and warm ("That\'s it - ..."), never hedged ("Nice try").',
+    "- one_tip is only for a specific, actionable issue actually present in this take.",
+    "- Simple warm English (B1), concise. Respond with JSON only:",
+    '{"verdict": "clean" | "needs_work", "praise": string | null,',
+    '"sounds": [{"target": "...", "issue": "..."}], "rhythm_vs_model": string | null,',
+    '"one_tip": string | null}'
+  ].join(" ");
+
+  // Browser takes are captured as PCM in the page and sent as WAV (the ear
+  // only accepts wav/mp3; WAV is also the streaming capture format later).
+  const studentFormat = mimeExtension(mimeType) === "wav" ? "wav" : "mp3";
+  const userContent = [
+    { type: "text", text:
+      `Target sentence: "${sentence}"\n` +
+      `Language point (${drill.pointLabel}): ${drill.point}\nTrap: ${drill.trap}` },
+    { type: "text", text: `MEASURED FACTS:\n${facts}` },
+    { type: "text", text: "MODEL take (synthetic voice — rhythm reference only):" },
+    { type: "input_audio", input_audio: { data: bytesToBase64(new Uint8Array(model.audio)), format: "mp3" } },
+    { type: "text", text: "Now the STUDENT's take:" },
+    { type: "input_audio", input_audio: { data: bytesToBase64(new Uint8Array(audio)), format: studentFormat } },
+    { type: "text", text: "Coach the student." }
+  ];
+
+  let lastError = null;
+  for (const earModel of EAR_MODELS) {
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "authorization": `Bearer ${env.OPENAI_API_KEY}`,
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          model: earModel,
+          modalities: ["text"],
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userContent }
+          ]
+        })
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        lastError = text;
+        if (isModelGone(res.status, text)) continue;
+        break;
+      }
+      const data = JSON.parse(text);
+      const content = data.choices?.[0]?.message?.content || "";
+      const parsed = JSON.parse(extractJsonObject(content));
+      // Deterministic gate: when the facts name NO problem — every word came
+      // through, all checks passed, zero stress inversions — the take IS clean.
+      // The LLM phrases the praise; it cannot invent the problems. (This is a
+      // hard contract, not a prompt hope.)
+      const cleanTake = checks.every((c) => c.pass !== false)
+        && !(evidence?.substitutions || []).length
+        && !(evidence?.stress?.inversions || []).length;
+      const out = { ...parsed, checks, source: earModel };
+      if (cleanTake) {
+        out.verdict = "clean";
+        out.sounds = [];
+        out.one_tip = null;
+        if (!out.praise) out.praise = "That's the sentence — well executed.";
+      }
+      return json(out);
+    } catch (error) {
+      lastError = error.message;
+    }
+  }
+  console.log("speak-feedback ear failed:", String(lastError).slice(0, 300));
+  return json({ checks, ...templateFeedback(checks), fallback: true });
+}
+
+// Template fallback: the measured checks speak even without the LLM. The
+// reward never waits on the LLM, and the checks can't invent nitpicks.
+function templateFeedback(checks) {
+  const failed = checks.find((c) => c.pass === false);
+  return {
+    verdict: checks.length && checks.every((c) => c.pass !== false) ? "clean" : "needs_work",
+    praise: checks.some((c) => c.pass === true)
+      ? "Good take — the measured parts came through."
+      : null,
+    sounds: [],
+    rhythm_vs_model: null,
+    one_tip: failed ? `${failed.label}: ${failed.detail}.` : null
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Streaming pop-in: the browser's mic chunks hop through this Worker to
+// Saidwire's Wire-1 WebSocket (key stays server-side). Two tiers of live
+// word states come back — the faded -> bold pop-in:
+//   - interim results (which revise) light words "early": faded, revocable
+//   - EarlyWord / final results (engine-committed) light "heard": bold, sticky
+// Every Saidwire wire quirk lives here: binary PCM frames (not JSON), Token
+// auth, Finalize as the reset boundary. The browser protocol is ours.
+// Workers fetch() opens outbound websockets via the Upgrade header on an
+// HTTPS url — a wss:// url is rejected ("Fetch API cannot load").
+// Bake-off (2026-12-18): per-word lit lag median 264ms / worst 730ms vs
+// Scribe's 321/826, 0% WER on all six drill sentences, en-GB > en.
+// ---------------------------------------------------------------------------
+
+function handleScribeStream(request, env) {
+  const upgrade = request.headers.get("Upgrade") || "";
+  if (upgrade.toLowerCase() !== "websocket") {
+    return new Response("Expected a websocket request.", { status: 426 });
+  }
+  if (!env.SAIDWIRE_API_KEY) {
+    return new Response("Streaming is not configured.", { status: 503 });
+  }
+
+  const url = new URL(request.url);
+  const setId = String(url.searchParams.get("set") || "demo");
+  const index = Number(url.searchParams.get("n") || 0);
+  const found = findDrill(setId, index);
+  if (!found) {
+    return new Response("Drill not found.", { status: 404 });
+  }
+
+  const pair = new WebSocketPair();
+  const client = pair[0];
+  const server = pair[1];
+  server.accept();
+  runScribeSession(server, env, found.drill).catch(() => {
+    try { server.close(1011, "stream failed"); } catch { /* already closed */ }
+  });
+  return new Response(null, { status: 101, webSocket: client });
+}
+
+async function runScribeSession(server, env, drill) {
+  const sentence = drill.sentence;
+  const keyterms = (drill.focus || [])
+    .map((f) => `keyterm=${encodeURIComponent(f)}`)
+    .join("&");
+  const upstreamUrl =
+    "https://api.saidwire.com/v1/listen" +
+    "?encoding=linear16&sample_rate=16000&interim_results=true&early_words=true" +
+    "&punctuate=true&language=en-GB&noise_guard=true" +
+    (keyterms ? `&${keyterms}` : "");
+
+  // live state: finalized utterances + the current utterance's committed
+  // words (EarlyWord) vs its revising interim hypothesis
+  const segments = [];
+  let committed = [];
+  let interim = "";
+  let prevBase = [];
+  let ignoreUntil = 0;
+  const toWords = (t) => String(t || "").split(/\s+/).filter(Boolean).map((word) => ({ word }));
+  const committedHeard = () => [...toWords(segments.join(" ")), ...committed];
+  const tentativeHeard = () => [...toWords(segments.join(" ")), ...toWords(interim)];
+
+  function pushLive(text) {
+    const base = matchPartial(sentence, committedHeard(), prevBase);
+    prevBase = base;
+    const live = mixLive(base, matchPartial(sentence, tentativeHeard()));
+    try {
+      server.send(JSON.stringify({ message_type: "live_update", text, live }));
+    } catch { /* client gone */ }
+  }
+
+  // The browser side is wired FIRST and chunks are queued until the upstream
+  // socket is up: the browser starts sending the moment its socket opens,
+  // while the upstream handshake is still in flight. Attaching the listener
+  // after that await silently dropped the first ~300ms of every take — the
+  // opening words never reached the engine at all.
+  const queue = [];
+  let upstream = null;
+
+  server.addEventListener("message", (event) => {
+    let data;
+    try { data = JSON.parse(event.data); } catch { return; }
+
+    // browser-side control message: never forwarded upstream. Finalize
+    // flushes the in-flight utterance so words overheard BEFORE the take
+    // can't light anything; the flushed result is dropped via ignoreUntil.
+    if (data.message_type === "reset") {
+      segments.length = 0;
+      committed = [];
+      interim = "";
+      prevBase = [];
+      ignoreUntil = Date.now() + 300;
+      if (upstream) {
+        try { upstream.send(JSON.stringify({ type: "Finalize" })); } catch { /* upstream gone */ }
+      }
+      try {
+        server.send(JSON.stringify({
+          message_type: "live_reset",
+          live: matchPartial(sentence, [], [])
+        }));
+      } catch { /* client gone */ }
+      return;
+    }
+
+    // browser chunk (JSON base64) -> Saidwire binary PCM frame
+    if (data.message_type === "input_audio_chunk" && data.audio_base_64) {
+      const bytes = base64ToBytes(data.audio_base_64);
+      if (upstream) {
+        try { upstream.send(bytes); } catch { /* upstream gone */ }
+      } else {
+        queue.push(bytes);
+      }
+    }
+  });
+
+  server.addEventListener("close", () => {
+    queue.length = 0;
+    if (upstream) {
+      try {
+        upstream.send(JSON.stringify({ type: "CloseStream" }));
+        upstream.close();
+      } catch { /* already closed */ }
+    }
+  });
+
+  let upstreamRes;
+  try {
+    upstreamRes = await fetch(upstreamUrl, {
+      headers: { Authorization: `Token ${env.SAIDWIRE_API_KEY}`, Upgrade: "websocket" }
+    });
+  } catch (error) {
+    console.log("speak-stream upstream connect failed:", error?.message || String(error));
+    try {
+      server.send(JSON.stringify({ message_type: "error", error: String(error?.message || error) }));
+      server.close(1011, "upstream connect failed");
+    } catch { /* client gone */ }
+    return;
+  }
+  if (!upstreamRes.webSocket) {
+    console.log("speak-stream upstream returned no websocket:", upstreamRes.status);
+    try {
+      server.send(JSON.stringify({ message_type: "error", error: "stream unavailable" }));
+    } catch { /* client gone */ }
+    return;
+  }
+  upstream = upstreamRes.webSocket;
+  upstream.accept();
+  for (const bytes of queue) {
+    try { upstream.send(bytes); } catch { /* upstream gone */ }
+  }
+  queue.length = 0;
+
+  upstream.addEventListener("message", (event) => {
+    let data;
+    try { data = JSON.parse(event.data); } catch { return; }
+    if (Date.now() < ignoreUntil) return; // post-reset flush window
+
+    if (data.type === "EarlyWord") {
+      // engine-committed word: from here on it shows bold and sticky
+      if (data.word) committed.push({ word: data.word });
+      pushLive(interim);
+    } else if (data.type === "Results") {
+      const alt = data.channel?.alternatives?.[0];
+      const text = String(alt?.transcript || "").trim();
+      if (data.is_final) {
+        if (text) segments.push(text);
+        committed = [];
+        interim = "";
+        pushLive(text);
+      } else {
+        interim = text;
+        pushLive(text);
+      }
+    }
+    // Metadata / SpeechStarted / UtteranceEnd: nothing for pop-in
+  });
+
+  upstream.addEventListener("close", () => {
+    try { server.close(1000, "stream done"); } catch { /* already closed */ }
+  });
+  upstream.addEventListener("error", () => {
+    try {
+      server.send(JSON.stringify({ message_type: "error", error: "stream error" }));
+      server.close(1011, "upstream error");
+    } catch { /* already closed */ }
+  });
 }
 
 async function listPages(env) {
