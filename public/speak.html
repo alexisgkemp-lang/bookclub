@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" />
-    <link rel="stylesheet" href="speak.css?v=10" />
+    <link rel="stylesheet" href="speak.css?v=11" />
   </head>
   <body class="speak-body">
     <main class="speak-shell">
@@ -54,7 +54,7 @@
       <section id="result-panel" class="result-panel" hidden>
         <div class="marks" id="marks" aria-label="words, rhythm, stress">
           <div class="mark" id="mark-line" title="Words came through">
-            <svg class="mark-svg" viewBox="0 0 132 36" aria-hidden="true"><g id="mark-line-bars"></g></svg>
+            <svg class="mark-svg line-svg" viewBox="0 0 180 36" aria-hidden="true"><g id="mark-line-bars"></g></svg>
           </div>
           <div class="mark" id="mark-waves" title="Rhythm vs the model">
             <svg class="mark-svg" viewBox="0 0 132 36" aria-hidden="true">
@@ -64,8 +64,10 @@
           </div>
           <div class="mark" id="mark-stress" title="Stress vs the model">
             <svg class="mark-svg stress-svg" viewBox="0 0 60 36" aria-hidden="true">
-              <text id="stress-glyph" class="stress-glyph" x="30" y="33" text-anchor="middle">ˈ</text>
-              <circle id="stress-dot" class="stress-dot" cx="30" cy="35" r="2.6"></circle>
+              <!-- the ˈ drawn as a calligraphic stroke — a font glyph renders
+                   as a sliver in SVG; shapes never depend on fonts -->
+              <path id="stress-glyph" class="stress-glyph" d="M29.9,6.4 C29.5,11 29,16.5 28.55,21.4"></path>
+              <circle id="stress-dot" class="stress-dot" cx="29" cy="27" r="2.6"></circle>
             </svg>
           </div>
         </div>
@@ -91,6 +93,6 @@
       </section>
     </main>
 
-    <script src="speak.js?v=17"></script>
+    <script src="speak.js?v=18"></script>
   </body>
 </html>

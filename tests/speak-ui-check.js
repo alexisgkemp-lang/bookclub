@@ -144,6 +144,9 @@ async function takeOnce(page) {
     "the Inked Line stamps in WHOLE on a good take", JSON.stringify(result.lineBars));
   check(result.waveLen > 20, "the Two Waves are drawn", `len=${result.waveLen}`);
   check(/stress-landed/.test(result.stressClass), "the ˈ is filled — the beat landed", result.stressClass);
+  const stressDrawn = await page.evaluate(() =>
+    (document.getElementById("stress-glyph").getAttribute("d") || "").length);
+  check(stressDrawn > 10, "the ˈ is drawn as a SHAPE (never a font glyph)", `d-length=${stressDrawn}`);
   check(result.coachHidden && result.starsGone,
     "coaching machinery is OFF (kept in code, hidden)", JSON.stringify(result.coachHidden));
 

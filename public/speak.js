@@ -424,22 +424,22 @@
     const g = els.markLineBars;
     g.textContent = "";
     const bars = marks.line || [];
-    const totalW = bars.reduce((n, b) => n + b.width, 0) + Math.max(0, bars.length - 1) * 5;
-    const scale = totalW > 122 ? 122 / totalW : 1;
-    let x = Math.max(0, (132 - totalW * scale) / 2);
+    const totalW = bars.reduce((n, b) => n + b.width, 0) + Math.max(0, bars.length - 1) * 4;
+    const scale = totalW > 168 ? 168 / totalW : 1;
+    let x = Math.max(0, (180 - totalW * scale) / 2);
     for (const b of bars) {
-      const w = Math.max(3, b.width * scale);
+      const w = Math.max(4, b.width * scale);
       if (b.state !== "gap") {
         const rect = document.createElementNS(SVG_NS, "rect");
         rect.setAttribute("x", x.toFixed(1));
-        rect.setAttribute("y", "11");
+        rect.setAttribute("y", "13");
         rect.setAttribute("width", w.toFixed(1));
-        rect.setAttribute("height", "12");
-        rect.setAttribute("rx", "6");
+        rect.setAttribute("height", "10");
+        rect.setAttribute("rx", "5");
         rect.setAttribute("class", `mark-bar ${b.state}`);
         g.appendChild(rect);
       }
-      x += w + 5;
+      x += w + 4;
     }
 
     // 2. the Two Waves — ghost = the model's beat, navy = the learner's;

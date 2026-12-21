@@ -315,18 +315,20 @@
 .wave-ghost { stroke: rgba(5, 0, 122, 0.22); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .wave-user { stroke: var(--navy); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* the ˈ */
+/* the ˈ — drawn as a calligraphic stroke (never a font glyph) */
 .stress-glyph {
-  font-family: Newsreader, Georgia, serif;
-  font-size: 34px;
-  font-weight: 600;
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke 200ms ease, stroke-width 200ms ease, opacity 200ms ease;
 }
 .stress-dot { fill: var(--amber); display: none; }
-#mark-stress.stress-landed .stress-glyph { fill: var(--navy); opacity: 1; }
-#mark-stress.stress-hollow .stress-glyph { fill: none; stroke: var(--navy); stroke-width: 1.2; opacity: 0.75; }
-#mark-stress.stress-over .stress-glyph { fill: var(--amber); }
+#mark-stress.stress-landed .stress-glyph { stroke: var(--navy); stroke-width: 4; opacity: 1; }
+#mark-stress.stress-hollow .stress-glyph { stroke: rgba(5, 0, 122, 0.4); stroke-width: 1.8; opacity: 0.8; }
+#mark-stress.stress-over .stress-glyph { stroke: var(--amber); stroke-width: 4; }
 #mark-stress.stress-over .stress-dot { display: block; }
-#mark-stress.stress-none .stress-glyph { opacity: 0.35; }
+#mark-stress.stress-none .stress-glyph { stroke: rgba(5, 0, 122, 0.3); stroke-width: 1.8; }
 
 /* beat lanes: the model's word onsets (ghost) with the learner's stacked on top */
 .beat-lanes {
