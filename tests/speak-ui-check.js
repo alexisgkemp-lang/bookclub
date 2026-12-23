@@ -1,6 +1,9 @@
-// Speak page UI check with a FAKE MIC: the keep-up game end to end.
-// The pop leads from preloaded timings (the recognizer is only the grader),
-// the take wraps when the pop finishes, and results land fast.
+// Speak page UI check with a FAKE MIC: the word-mark game end to end.
+// One clean sentence per screen — sizes carry the stress aim, the line
+// carries connectedness (target live, learner's at results), washes carry
+// the stress verdict, ink colour carries word accuracy. The pop leads from
+// preloaded timings (the recognizer is only the grader), the take wraps
+// when the pop finishes, and results annotate the sentence itself.
 // Usage: node tests/speak-ui-check.js [baseUrl]
 const { chromium } = require("playwright-core");
 const fs = require("fs");
@@ -62,16 +65,24 @@ async function takeOnce(page) {
   const during = await page.evaluate(() => ({
     popped: document.querySelectorAll(".drill-word.popped").length,
     recording: document.getElementById("speak-button").classList.contains("is-recording"),
-    verdictColors: document.querySelectorAll(".bloom-substituted, .bloom-missed").length
+    verdictColors: document.querySelectorAll(".ink-substituted, .ink-missed").length,
+    segsShown: [...document.querySelectorAll(".link-seg")]
+      .filter((s) => !s.classList.contains("seg-hidden")).length,
+    segsTotal: document.querySelectorAll(".link-seg").length
   }));
   await page.waitForFunction(
     () => !document.getElementById("speak-button").classList.contains("is-recording"),
     null, { timeout: 25000 }
   );
-  await page.waitForSelector("#result-panel:not([hidden])", { timeout: 15000 });
+  // (result-panel is an invisible state anchor — the results live ON the
+  // sentence, so we wait on its hidden flag, not on visibility)
   await page.waitForFunction(
-    () => document.getElementById("keepup").textContent.length > 0
-      || document.querySelectorAll(".mark-bar").length > 0,
+    () => !document.getElementById("result-panel").hidden,
+    null, { timeout: 15000 }
+  );
+  await page.waitForFunction(
+    () => document.querySelectorAll(".drill-word.ink-clean, .drill-word.ink-near, .drill-word.ink-substituted, .drill-word.ink-missed").length > 0
+      || document.querySelectorAll(".link-seg.seg-solid, .link-seg.seg-wavy, .link-seg.seg-broken").length > 0,
     null, { timeout: 15000 }
   );
   return { during, autoListen: true };
@@ -96,65 +107,79 @@ async function takeOnce(page) {
   await page.goto(`${BASE}/speak.html?set=demo&n=0&cb=${Date.now()}`, { waitUntil: "networkidle" });
   await page.waitForSelector(".drill-word", { timeout: 20000 });
 
-  // THE AIM: beat words render LARGER than the rest
+  // THE AIM: three type sizes — the sentence's silhouette IS the stress profile
   const aim = await page.evaluate(() => {
-    const beats = [...document.querySelectorAll(".drill-word.beat")];
-    const normal = document.querySelector(".drill-word:not(.beat)");
+    const words = [...document.querySelectorAll(".drill-word")];
+    const px = (w) => parseFloat(getComputedStyle(w).fontSize);
+    const large = words.filter((w) => w.classList.contains("size-large"));
+    const small = words.filter((w) => w.classList.contains("size-small"));
     return {
-      beats: beats.length,
-      larger: beats.every((b) => parseFloat(getComputedStyle(b).fontSize) >
-        parseFloat(getComputedStyle(normal).fontSize))
+      words: words.length,
+      tiers: ["large", "mid", "small"].map((t) =>
+        words.filter((w) => w.classList.contains(`size-${t}`)).length),
+      larger: large.length && small.length ? px(large[0]) > px(small[0]) : false
     };
   });
-  check(aim.beats >= 2 && aim.larger, "beat words render LARGER (the aim)",
-    JSON.stringify(aim));
+  check(aim.tiers.every((n) => n >= 1) && aim.larger,
+    "the sentence carries THREE type sizes (the stress aim)", JSON.stringify(aim));
+
+  // the target line is the aim BEFORE you speak — the line runs under the
+  // words the model links
+  const lineAim = await page.evaluate(() => ({
+    segs: document.querySelectorAll(".link-seg").length,
+    shown: [...document.querySelectorAll(".link-seg")]
+      .filter((s) => !s.classList.contains("seg-hidden")).length
+  }));
+  check(lineAim.segs >= 2 && lineAim.shown === lineAim.segs,
+    "the target line runs beneath linked words before you speak", JSON.stringify(lineAim));
 
   // THE GAME: the pop leads — it advances with ZERO recognizer dependency,
-  // and no verdict colors ever appear before the results
+  // the running line draws with the pop, and no verdict colours appear
   const take = await takeOnce(page);
   const during = take.during;
   check(take.autoListen, "the model voice plays AUTOMATICALLY before your turn");
   check(during.popped >= 3 && during.recording,
     "the pop advances word-by-word while recording (no recognizer needed)", JSON.stringify(during));
-  check(during.verdictColors === 0, "no verdict colors before the results", `count=${during.verdictColors}`);
+  check(during.segsShown >= 1 && during.segsShown <= during.segsTotal,
+    "the running line draws beneath the words as the pop passes", JSON.stringify(during));
+  check(during.verdictColors === 0, "no verdict colours before the results", `count=${during.verdictColors}`);
 
-  // RESULTS: recolored sentence + the keep-up line + dials
+  // RESULTS: the sentence annotates ITSELF — ink, wash, line. No chrome.
   const result = await page.evaluate(() => ({
-    bloom: [...document.querySelectorAll(".drill-word")].map((w) =>
-      [...w.classList].find((c) => c.startsWith("bloom-")) || null),
-    behind: document.querySelectorAll(".drill-word.behind").length,
-    keepup: document.getElementById("keepup").textContent,
-    markCount: document.querySelectorAll(".mark").length,
-    stamping: document.querySelectorAll(".mark.stamping").length,
-    lineBars: [...document.querySelectorAll(".mark-bar")].map((b) => b.getAttribute("class").split(" ").pop()),
-    waveLen: (document.getElementById("wave-user").getAttribute("d") || "").length,
-    stressClass: document.getElementById("mark-stress").getAttribute("class"),
+    ink: [...document.querySelectorAll(".drill-word")].map((w) =>
+      [...w.classList].find((c) => c.startsWith("ink-")) || null),
+    wash: [...document.querySelectorAll(".drill-word")].map((w) =>
+      [...w.classList].find((c) => c.startsWith("wash-")) || null),
+    segs: [...document.querySelectorAll(".link-seg")]
+      .map((s) => [...s.classList].find((c) => c.startsWith("seg-"))),
     coachHidden: document.getElementById("feedback-card").hidden,
-    starsGone: !document.getElementById("stars")
+    chromeGone: !document.getElementById("keepup") && !document.getElementById("marks")
+      && document.querySelectorAll(".mark").length === 0,
+    auxText: [...document.querySelectorAll("p, h1, h2, h3, label")]
+      .filter((e) => e.offsetParent !== null && e.id !== "stage-hint" && e.id !== "drill-sentence"
+        && !e.closest(".controls") && !e.closest("#feedback-card"))
+      .map((e) => e.textContent.trim()).filter(Boolean)
   }));
-  const good = result.bloom.filter((b) => b === "bloom-clean" || b === "bloom-near").length;
-  check(good >= 5, "words came through — the sentence is recolored", JSON.stringify(result.bloom));
-  const m = result.keepup.match(/Kept up with (\d+) of (\d+)/);
-  check(m && Number(m[1]) >= 5 && Number(m[2]) === 8,
-    "THE GAME: the keep-up count reads", JSON.stringify(result.keepup));
-  check(result.behind <= 3, "words that fell behind are marked (and only those)", `behind=${result.behind}`);
-  check(result.markCount === 3 && result.stamping === 3,
-    "the three marks STAMP IN at results", JSON.stringify({ marks: result.markCount, stamping: result.stamping }));
-  check(result.lineBars.length === 8 && result.lineBars.every((s) => s === "solid"),
-    "the Inked Line stamps in WHOLE on a good take", JSON.stringify(result.lineBars));
-  check(result.waveLen > 20, "the Two Waves are drawn", `len=${result.waveLen}`);
-  check(/stress-landed/.test(result.stressClass), "the ˈ is filled — the beat landed", result.stressClass);
-  const stressDrawn = await page.evaluate(() =>
-    (document.getElementById("stress-glyph").getAttribute("d") || "").length);
-  check(stressDrawn > 10, "the ˈ is drawn as a SHAPE (never a font glyph)", `d-length=${stressDrawn}`);
-  check(result.coachHidden && result.starsGone,
-    "coaching machinery is OFF (kept in code, hidden)", JSON.stringify(result.coachHidden));
+  const good = result.ink.filter((b) => b === "ink-clean" || b === "ink-near").length;
+  check(good >= 5, "words came through — the sentence is inked", JSON.stringify(result.ink));
+  check(result.ink.every(Boolean), "every word carries its accuracy ink", JSON.stringify(result.ink));
+  check(result.wash.some((w) => w === "wash-landed"),
+    "the wash shows where the beat landed", JSON.stringify(result.wash));
+  check(result.segs.some((s) => s === "seg-solid" || s === "seg-wavy"),
+    "the learner's line overlays the target", JSON.stringify(result.segs));
+  check(!result.segs.includes("seg-hidden"),
+    "the line is whole on a good take (no gaps left unjudged)", JSON.stringify(result.segs));
+  check(result.chromeGone && result.coachHidden && result.auxText.length === 0,
+    "ANTI-DUOLINGO: no chrome — only the sentence speaks",
+    JSON.stringify({ chromeGone: result.chromeGone, auxText: result.auxText }));
 
   // NEXT + AUDIO REGRESSION: Next swaps the model take (the pacer's source)
+  const firstSentence = await page.evaluate(() =>
+    document.getElementById("drill-sentence").textContent.trim());
   await page.click("#next-button");
   await page.waitForFunction(
-    () => document.getElementById("progress-label").textContent.includes("2 of"),
-    null, { timeout: 15000 }
+    (prev) => document.getElementById("drill-sentence").textContent.trim() !== prev,
+    firstSentence, { timeout: 15000 }
   );
   const secondSentence = await page.evaluate(() =>
     document.getElementById("drill-sentence").textContent.trim());
@@ -199,33 +224,42 @@ async function takeOnce(page) {
   await page.waitForTimeout(400); // let the 160ms fade settle before sampling
   const afterDemo = await page.evaluate(() => ({
     popped: document.querySelectorAll(".drill-word.popped").length,
-    faded: getComputedStyle(document.querySelector(".drill-word:not(.beat)")).opacity
+    faded: getComputedStyle(document.querySelector(".drill-word.size-small") ||
+      document.querySelector(".drill-word")).opacity
   }));
   check(afterDemo.popped === 0 && Number(afterDemo.faded) < 0.7,
     "the demo reverts to faded afterwards", JSON.stringify(afterDemo));
 
   // the mismatched take (fake mic says drill 1's words against drill 2's
-  // text) must show the BROKEN line and a hollow ˈ
+  // text) must ink the words red/grey and BREAK the line
   await takeOnce(page);
   const redTake = await page.evaluate(() => ({
-    bars: [...document.querySelectorAll(".mark-bar")].map((b) => b.getAttribute("class").split(" ").pop()),
-    stressClass: document.getElementById("mark-stress").getAttribute("class")
+    ink: [...document.querySelectorAll(".drill-word")].map((w) =>
+      [...w.classList].find((c) => c.startsWith("ink-")) || null),
+    segs: [...document.querySelectorAll(".link-seg")]
+      .map((s) => [...s.classList].find((c) => c.startsWith("seg-"))),
+    wash: [...document.querySelectorAll(".drill-word")].map((w) =>
+      [...w.classList].find((c) => c.startsWith("wash-")) || null)
   }));
-  check(redTake.bars.some((s) => s === "hollow" || s === "gap"),
-    "the Inked Line stamps in BROKEN on a red take", JSON.stringify(redTake.bars));
-  check(!/stress-landed/.test(redTake.stressClass),
-    "the ˈ does not read 'landed' on a red take", redTake.stressClass);
+  check(redTake.ink.some((b) => b === "ink-substituted" || b === "ink-missed"),
+    "the wrong words ink red/grey on a red take", JSON.stringify(redTake.ink));
+  check(redTake.segs.some((s) => s === "seg-broken" || s === "seg-wavy"),
+    "the line stamps in BROKEN on a red take", JSON.stringify(redTake.segs));
+  check(redTake.wash.filter((w) => w === "wash-landed").length <= 2,
+    "the wash does not glow 'landed' on a red take", JSON.stringify(redTake.wash));
 
-  // retry resets the stage
+  // retry resets the stage — back to the clean aim
   await page.click("#retry-button");
   const reset = await page.evaluate(() => ({
     resultHidden: document.getElementById("result-panel").hidden,
     popped: document.querySelectorAll(".drill-word.popped").length,
-    bloomed: [...document.querySelectorAll(".drill-word")]
-      .filter((w) => [...w.classList].some((c) => c.startsWith("bloom-"))).length
+    inked: [...document.querySelectorAll(".drill-word")]
+      .filter((w) => [...w.classList].some((c) => c.startsWith("ink-") || c.startsWith("wash-"))).length,
+    segsRestored: [...document.querySelectorAll(".link-seg")]
+      .every((s) => s.classList.contains("seg-target"))
   }));
-  check(reset.resultHidden && reset.popped === 0 && reset.bloomed === 0,
-    "Try again resets the words", JSON.stringify(reset));
+  check(reset.resultHidden && reset.popped === 0 && reset.inked === 0 && reset.segsRestored,
+    "Try again resets the sentence to the aim", JSON.stringify(reset));
 
   check(consoleErrors.length === 0, "zero console errors", JSON.stringify(consoleErrors.slice(0, 3)));
 

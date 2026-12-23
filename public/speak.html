@@ -8,78 +8,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" />
-    <link rel="stylesheet" href="speak.css?v=11" />
+    <link rel="stylesheet" href="speak.css?v=12" />
   </head>
   <body class="speak-body">
-    <main class="speak-shell">
-      <header class="speak-header">
-        <div class="speak-top">
-          <p class="speak-eyebrow">Atomic · Speak</p>
-          <a class="speak-back" href="https://atomic.community">← atomic.community</a>
-        </div>
-        <h1 id="set-title">Loading…</h1>
-        <p id="set-subtitle" class="set-subtitle"></p>
-      </header>
-
-      <div class="drill-progress">
-        <span id="progress-label">Sentence 1 of 6</span>
+    <!-- THE WORD MARK: one clean sentence per screen. The sentence IS the
+         scoreboard — sizes carry the stress aim, the underline carries
+         connectedness, washes carry the stress verdict, ink colour carries
+         word accuracy. No cards, no labels, no auxiliary text. -->
+    <main class="wordmark-shell">
+      <div class="sentence-stage" id="sentence-stage">
+        <p id="drill-sentence" class="drill-sentence" aria-label="Sentence to say"></p>
+        <svg id="link-layer" class="link-layer" aria-hidden="true"></svg>
       </div>
 
-      <section class="drill-card">
-        <div class="sentence-row">
-          <button id="hear-button" class="hear-button" aria-label="Hear the model sentence">
-            <span class="hear-icon" aria-hidden="true"></span>
-            <span>Hear it</span>
-          </button>
-          <p id="drill-sentence" class="drill-sentence" aria-label="Sentence to say"></p>
-        </div>
+      <p id="stage-hint" class="stage-hint"></p>
 
-        <aside class="language-point" id="language-point">
-          <p class="point-label" id="point-label"></p>
-          <p class="point-text" id="point-text"></p>
-          <p class="point-trap"><span class="trap-label">Watch out:</span> <span id="point-trap"></span></p>
-        </aside>
-      </section>
-
-      <section class="speak-stage">
+      <div class="controls" id="controls">
+        <button id="hear-button" class="ghost-button" aria-label="Hear the model sentence">Hear it</button>
         <button id="speak-button" class="speak-button">
           <span class="mic-icon" aria-hidden="true"></span>
           <span id="speak-label">Speak</span>
         </button>
-        <p id="stage-hint" class="stage-hint">Press, then read the sentence aloud — keep up with the pop.</p>
-      </section>
+        <button id="replay-button" class="ghost-button" hidden>Hear yourself</button>
+        <button id="retry-button" class="ghost-button" hidden>Try again</button>
+        <button id="next-button" class="ghost-button" hidden>Next</button>
+      </div>
 
       <audio id="model-audio" preload="auto"></audio>
 
-      <section id="result-panel" class="result-panel" hidden>
-        <div class="marks" id="marks" aria-label="words, rhythm, stress">
-          <div class="mark" id="mark-line" title="Words came through">
-            <svg class="mark-svg line-svg" viewBox="0 0 180 36" aria-hidden="true"><g id="mark-line-bars"></g></svg>
-          </div>
-          <div class="mark" id="mark-waves" title="Rhythm vs the model">
-            <svg class="mark-svg" viewBox="0 0 132 36" aria-hidden="true">
-              <path id="wave-ghost" class="wave-ghost" fill="none"></path>
-              <path id="wave-user" class="wave-user" fill="none"></path>
-            </svg>
-          </div>
-          <div class="mark" id="mark-stress" title="Stress vs the model">
-            <svg class="mark-svg stress-svg" viewBox="0 0 60 36" aria-hidden="true">
-              <!-- the ˈ drawn as a calligraphic stroke — a font glyph renders
-                   as a sliver in SVG; shapes never depend on fonts -->
-              <path id="stress-glyph" class="stress-glyph" d="M29.9,6.4 C29.5,11 29,16.5 28.55,21.4"></path>
-              <circle id="stress-dot" class="stress-dot" cx="29" cy="27" r="2.6"></circle>
-            </svg>
-          </div>
-        </div>
-
-        <p id="keepup" class="keepup"></p>
-
-        <div class="result-actions">
-          <button id="replay-button" class="action-button">Hear yourself</button>
-          <button id="retry-button" class="action-button">Try again</button>
-          <button id="next-button" class="action-button primary">Next sentence</button>
-        </div>
-      </section>
+      <!-- state anchor for the test harness + results (results annotate the
+           sentence itself — this carries no visuals) -->
+      <div id="result-panel" hidden></div>
 
       <!-- coaching machinery: built, tested, switched off for the minimal
            design (SHOW_COACHING in speak.js brings it all back) -->
@@ -93,6 +52,6 @@
       </section>
     </main>
 
-    <script src="speak.js?v=18"></script>
+    <script src="speak.js?v=19"></script>
   </body>
 </html>

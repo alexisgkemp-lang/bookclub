@@ -1,12 +1,17 @@
-/* Atomic Speak — drill page. Identity matches the reader (Atomic navy,
-   Newsreader display, warm paper), structure is built for the speak loop. */
+/* Atomic Speak — THE WORD MARK.
+   One clean sentence per screen (anti-Duolingo: no cards, no labels, no
+   auxiliary text). The sentence IS the scoreboard:
+     - three sizes   = the stress aim (the answer key's profile)
+     - the underline = connectedness (target line live, learner's at results)
+     - wash          = where the learner's beat landed
+     - ink colour    = word accuracy
+*/
 
 :root {
   --navy: #05007a;
   --ink: #1d1f24;
   --muted: #6b6f76;
   --paper: #fafaf9;
-  --card: rgba(255, 255, 255, 0.82);
   --line: rgba(29, 31, 36, 0.12);
   --green: #1a7f4e;
   --amber: #b26a00;
@@ -18,227 +23,139 @@
 
 .speak-body {
   margin: 0;
+  min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-.speak-shell {
-  width: min(720px, calc(100vw - 32px));
-  margin: 0 auto;
-  padding: 28px 0 80px;
-}
-
-.speak-header { margin-bottom: 18px; }
-
-.speak-top {
+.wordmark-shell {
+  min-height: 100vh;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.speak-eyebrow {
-  margin: 0;
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.speak-back {
-  color: var(--muted);
-  font-size: 13px;
-  text-decoration: none;
-}
-.speak-back:hover { color: var(--navy); }
-
-.speak-header h1 {
-  margin: 10px 0 4px;
-  color: var(--navy);
-  font-family: Newsreader, Georgia, "Times New Roman", serif;
-  font-size: clamp(30px, 6vw, 42px);
-  font-weight: 500;
-  line-height: 1.08;
-}
-
-.set-subtitle {
-  margin: 0;
-  color: var(--muted);
-  font-family: Newsreader, Georgia, serif;
-  font-style: italic;
-  font-size: 17px;
-}
-
-.drill-progress {
-  display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin: 18px 0;
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: 0.02em;
+  justify-content: center;
+  gap: 34px;
+  padding: 40px 24px;
 }
 
-.star-tally { color: var(--amber); letter-spacing: 0.12em; }
-
-/* ---- drill card ---- */
-.drill-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 26px 26px 22px;
-  box-shadow: 0 18px 50px rgba(22, 24, 29, 0.07);
+/* ---- the sentence: the whole screen's subject ---- */
+.sentence-stage {
+  position: relative;
+  width: min(880px, 100%);
 }
-
-.sentence-row { display: flex; gap: 18px; align-items: flex-start; }
 
 .drill-sentence {
   margin: 0;
-  flex: 1;
+  text-align: center;
   font-family: Newsreader, Georgia, "Times New Roman", serif;
-  font-size: clamp(24px, 5vw, 33px);
-  font-weight: 500;
-  line-height: 1.42;
   color: var(--ink);
+  line-height: 1.5;
 }
 
 .drill-word {
   display: inline-block;
   opacity: 0.45;
   font-weight: 400;
+  border-radius: 0.28em;
   /* crisply synced to the pop: no delay, short fade — the word lands WITH
      the audio, not half a second behind it */
-  transition: opacity 160ms ease, color 160ms ease;
+  transition: opacity 160ms ease, color 160ms ease, background-color 300ms ease;
+}
+.drill-word.popped {
+  opacity: 1;
+  color: var(--navy);
+  font-weight: 500;
 }
 .drill-word.is-speaking {
   opacity: 1;
   color: var(--navy);
-  font-weight: 600;
-}
-.drill-word.is-blooming {
-  opacity: 0.18;
-}
-.drill-word.focus {
-  border-bottom: 2px dotted rgba(5, 0, 122, 0.35);
+  font-weight: 500;
 }
 
-/* ---- the pop: words bloom faded→bold as the pacer lands on them ---- */
-.drill-word.popped {
+/* the AIM: three sizes — the sentence's silhouette is the stress profile */
+.size-large { font-size: 1.55em; font-weight: 600; }
+.size-mid { font-size: 1.16em; }
+.size-small { font-size: 0.92em; }
+
+/* word accuracy — quiet ink, not game colours */
+.ink-clean { color: var(--navy); }
+.ink-near { color: var(--amber); }
+.ink-substituted { color: var(--red); }
+.ink-missed { color: var(--grey); opacity: 0.5; }
+
+/* the stress wash: where the learner's beat landed */
+.wash-landed { background: rgba(5, 0, 122, 0.12); }
+.wash-over { background: rgba(178, 106, 0, 0.18); }
+
+/* ---- the line: connectedness, drawn under the words ---- */
+.link-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.link-seg {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke 300ms ease, opacity 300ms ease;
+}
+.link-seg.seg-hidden { opacity: 0; }
+.link-seg.seg-target {
+  stroke: rgba(5, 0, 122, 0.28);
+  stroke-width: 2.5;
   opacity: 1;
-  color: var(--navy);
-  font-weight: 600;
 }
-/* the AIM: beat words render larger — something to work toward */
-.drill-word.beat {
-  font-size: 1.38em;
-  font-weight: 600;
+.link-seg.seg-solid {
+  stroke: var(--navy);
+  stroke-width: 3;
+  opacity: 1;
 }
-/* fell behind the pop (shown at the end) */
-.drill-word.behind {
-  text-decoration: underline wavy rgba(192, 57, 43, 0.55);
-  text-underline-offset: 5px;
+.link-seg.seg-wavy {
+  stroke: var(--amber);
+  stroke-width: 2.5;
+  opacity: 1;
 }
-
-.keepup {
-  margin: 16px 0 4px;
-  color: var(--navy);
-  font-family: Newsreader, Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
+.link-seg.seg-broken {
+  stroke: rgba(192, 57, 43, 0.7);
+  stroke-width: 2.5;
+  stroke-dasharray: 3 6;
+  opacity: 1;
 }
 
-/* bloom results (the honest colours) */
-.bloom-clean { opacity: 1; font-weight: 600; color: var(--green); }
-.bloom-near { opacity: 1; font-weight: 600; color: var(--amber); }
-.bloom-substituted { opacity: 1; font-weight: 600; color: var(--red); }
-.bloom-missed {
-  opacity: 0.55;
-  color: var(--grey);
-  text-decoration: line-through;
-  text-decoration-color: rgba(154, 160, 166, 0.6);
-}
-
-.hear-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex: 0 0 auto;
-  margin-top: 8px;
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--navy);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.hear-button:hover { background: rgba(5, 0, 122, 0.05); }
-.hear-button:disabled { opacity: 0.45; cursor: default; }
-
-.hear-icon {
-  width: 0; height: 0;
-  border-top: 7px solid transparent;
-  border-bottom: 7px solid transparent;
-  border-left: 11px solid var(--navy);
-}
-
-/* ---- language point ---- */
-.language-point {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-
-.point-label {
-  margin: 0 0 6px;
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.point-text {
-  margin: 0 0 10px;
-  font-family: Newsreader, Georgia, serif;
-  font-size: 17.5px;
-  line-height: 1.55;
-}
-
-.point-trap {
+/* ---- controls: quiet, bottom, never louder than the sentence ---- */
+.stage-hint {
   margin: 0;
+  min-height: 20px;
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.5;
+  text-align: center;
 }
-.trap-label { color: var(--red); font-weight: 600; }
 
-/* ---- speak stage ---- */
-.speak-stage {
-  display: grid;
-  justify-items: center;
+.controls {
+  display: flex;
+  align-items: center;
   gap: 12px;
-  margin: 30px 0 10px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .speak-button {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 18px 42px;
+  gap: 10px;
+  padding: 15px 38px;
   border: none;
   border-radius: 999px;
   background: var(--navy);
   color: #fff;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 16px 40px rgba(5, 0, 122, 0.28);
+  box-shadow: 0 14px 34px rgba(5, 0, 122, 0.25);
   transition: transform 160ms ease, background 200ms ease;
 }
 .speak-button:hover { transform: translateY(-1px); }
@@ -248,208 +165,38 @@
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 16px 40px rgba(192, 57, 43, 0.35); }
-  50% { box-shadow: 0 16px 66px rgba(192, 57, 43, 0.55); }
+  0%, 100% { box-shadow: 0 14px 34px rgba(192, 57, 43, 0.3); }
+  50% { box-shadow: 0 14px 58px rgba(192, 57, 43, 0.5); }
 }
 
 .mic-icon {
-  width: 12px; height: 18px;
-  border-radius: 7px;
+  width: 11px;
+  height: 16px;
+  border-radius: 6px;
   background: #fff;
 }
 
-.stage-hint {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  text-align: center;
-}
-
-/* ---- results ---- */
-.result-panel {
-  margin-top: 26px;
-  background: var(--card);
+.ghost-button {
+  padding: 12px 18px;
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 22px 26px;
-}
-
-.score-strip {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-
-/* ---- THE MARKS: three engraved semiotics (the glance layer) ---- */
-.marks {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-}
-.mark {
-  display: grid;
-  place-items: center;
-  color: var(--navy);
-}
-.mark-svg { width: 96px; height: 28px; display: block; overflow: visible; }
-
-/* stamp-in: the marks land like a rubber stamp, one after another */
-@keyframes stampIn {
-  from { opacity: 0; transform: scale(1.3) rotate(-4deg); }
-  to { opacity: 1; transform: none; }
-}
-.mark.stamping { animation: stampIn 260ms cubic-bezier(0.2, 0.9, 0.25, 1) both; }
-.mark:nth-child(1).stamping { animation-delay: 0ms; }
-.mark:nth-child(2).stamping { animation-delay: 120ms; }
-.mark:nth-child(3).stamping { animation-delay: 240ms; }
-
-/* the Inked Line: one bar per word */
-.mark-bar { rx: 5; }
-.mark-bar.solid { fill: var(--navy); }
-.mark-bar.light { fill: rgba(5, 0, 122, 0.38); }
-.mark-bar.hollow { fill: none; stroke: var(--navy); stroke-width: 1.6; }
-
-/* the Two Waves: ghost = the model's beat, navy = the learner's */
-.wave-ghost { stroke: rgba(5, 0, 122, 0.22); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.wave-user { stroke: var(--navy); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-
-/* the ˈ — drawn as a calligraphic stroke (never a font glyph) */
-.stress-glyph {
-  fill: none;
-  stroke: var(--navy);
-  stroke-width: 4;
-  stroke-linecap: round;
-  transition: stroke 200ms ease, stroke-width 200ms ease, opacity 200ms ease;
-}
-.stress-dot { fill: var(--amber); display: none; }
-#mark-stress.stress-landed .stress-glyph { stroke: var(--navy); stroke-width: 4; opacity: 1; }
-#mark-stress.stress-hollow .stress-glyph { stroke: rgba(5, 0, 122, 0.4); stroke-width: 1.8; opacity: 0.8; }
-#mark-stress.stress-over .stress-glyph { stroke: var(--amber); stroke-width: 4; }
-#mark-stress.stress-over .stress-dot { display: block; }
-#mark-stress.stress-none .stress-glyph { stroke: rgba(5, 0, 122, 0.3); stroke-width: 1.8; }
-
-/* beat lanes: the model's word onsets (ghost) with the learner's stacked on top */
-.beat-lanes {
-  position: relative;
-  height: 30px;
-  margin: 16px 0 4px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.lane { position: absolute; left: 0; right: 0; height: 12px; }
-.lane-model { top: 3px; }
-.lane-user { bottom: 3px; }
-.lane .tick {
-  position: absolute;
-  width: 2px;
-  height: 100%;
-  border-radius: 2px;
-}
-.lane-model .tick { background: rgba(29, 31, 36, 0.22); }
-.lane-user .tick { background: var(--navy); }
-
-/* ˈ stress marks: filled = landed, hollow = missed, amber = punched too hard */
-.drill-word { position: relative; }
-.drill-word.stress-landed::before,
-.drill-word.stress-missed::before,
-.drill-word.stress-over::before {
-  position: absolute;
-  left: 50%;
-  top: -0.62em;
-  transform: translateX(-50%);
-  font-family: Newsreader, Georgia, serif;
-  font-size: 0.72em;
-  font-weight: 700;
-  font-style: normal;
-  line-height: 1;
-}
-.stress-landed::before { content: "ˈ"; color: var(--navy); }
-.stress-missed::before { content: "ˈ"; color: rgba(5, 0, 122, 0.28); }
-.stress-over::before { content: "ˈ"; color: var(--amber); transform: translateX(-50%) scale(1.35); }
-
-.score-side { text-align: right; }
-.stars {
-  margin: 0;
-  color: var(--grey);
-  font-size: 26px;
-  letter-spacing: 0.14em;
-}
-.stars.earned { color: var(--amber); }
-.streak {
-  margin: 4px 0 0;
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.heard-line {
-  margin: 18px 0 8px;
-  color: var(--ink);
-  font-family: Newsreader, Georgia, serif;
-  font-style: italic;
-  font-size: 16px;
-  line-height: 1.5;
-}
-.heard-label {
+  border-radius: 999px;
+  background: transparent;
   color: var(--muted);
-  font-family: inherit;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-right: 6px;
-}
-
-.sound-notes {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 6px;
-}
-.sound-notes li {
-  color: var(--red);
-  font-size: 14px;
-}
-.sound-notes li.note-extra { color: var(--muted); }
-
-.result-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.action-button {
-  padding: 11px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
-.action-button:hover { background: rgba(5, 0, 122, 0.05); }
-.action-button.primary {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #fff;
-}
+.ghost-button:hover { color: var(--navy); border-color: rgba(5, 0, 122, 0.3); }
+.ghost-button:disabled { opacity: 0.45; cursor: default; }
 
-/* ---- coach card ---- */
+/* ---- coaching machinery (kept, switched off) ---- */
 .feedback-card {
-  margin-top: 18px;
+  width: min(880px, 100%);
   background: rgba(5, 0, 122, 0.045);
   border: 1px solid rgba(5, 0, 122, 0.14);
   border-radius: 20px;
   padding: 20px 26px;
 }
-.feedback-card.is-fallback { opacity: 0.75; }
-
 .feedback-title {
   margin: 0 0 10px;
   color: var(--navy);
@@ -458,22 +205,11 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-
-.feedback-checks {
-  margin: 0 0 12px;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 6px;
-}
-.feedback-checks li {
-  font-size: 14.5px;
-  line-height: 1.5;
-}
+.feedback-checks { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.feedback-checks li { font-size: 14.5px; line-height: 1.5; }
 .check-pass { color: var(--green); }
 .check-fail { color: var(--red); }
 .check-unknown { color: var(--muted); }
-
 .feedback-praise {
   margin: 0 0 8px;
   color: var(--navy);
@@ -482,34 +218,17 @@
   font-weight: 600;
   line-height: 1.5;
 }
-
 .feedback-rhythm {
   margin: 0 0 8px;
   font-family: Newsreader, Georgia, serif;
   font-size: 16.5px;
   line-height: 1.55;
 }
-
-.feedback-sounds {
-  margin: 0 0 10px;
-  padding-left: 18px;
-}
-.feedback-sounds li {
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.feedback-tip {
-  margin: 0;
-  color: var(--navy);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-}
+.feedback-sounds { margin: 0 0 10px; padding-left: 18px; }
+.feedback-sounds li { font-size: 14.5px; line-height: 1.55; }
+.feedback-tip { margin: 0; color: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.5; }
 
 @media (max-width: 560px) {
-  .sentence-row { flex-direction: column-reverse; gap: 12px; }
-  .score-dials { gap: 18px; }
-  .speak-button { padding: 16px 34px; font-size: 17px; }
+  .wordmark-shell { gap: 26px; padding: 28px 16px; }
+  .speak-button { padding: 14px 30px; font-size: 16px; }
 }

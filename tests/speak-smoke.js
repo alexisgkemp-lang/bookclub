@@ -102,6 +102,18 @@ async function makeTake(text) {
   check(runaway.keepUp && runaway.keepUp.kept < runaway.keepUp.total,
     "keep-up: a pacer that ran away counts as behind", JSON.stringify(runaway.keepUp));
 
+  // THE WORD MARK's results layer: the learner's line and the wash arrive
+  // with the score (the sentence annotates itself — the marks are retired)
+  check(game.wordmark && Array.isArray(game.wordmark.line) && Array.isArray(game.wordmark.wash),
+    "word mark: line + wash arrive with the score", JSON.stringify(game.wordmark).slice(0, 120));
+  check(game.wordmark && game.wordmark.line.length === game.tokens.length - 1
+      && game.wordmark.wash.length === game.tokens.length,
+    "word mark: one line segment per edge, one wash per word",
+    `line=${game.wordmark?.line?.length} wash=${game.wordmark?.wash?.length} tokens=${game.tokens.length}`);
+  check(game.wordmark && game.wordmark.line.some((s) => s !== "none"),
+    "word mark: a matching take LINKS (segments judge the learner's gaps)",
+    JSON.stringify(game.wordmark?.line));
+
   // 3. wrong words are caught with substitution pairs (one wrong word in an
   // 8-word sentence IS 92% intelligible — the score stays honest, the
   // evidence must surface)

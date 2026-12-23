@@ -1,13 +1,15 @@
-// Atomic Speak — the keep-up game.
+// Atomic Speak — THE WORD MARK: one clean sentence per screen.
 //
-// MECHANICS: the sentence shows its beat words LARGER (the aim). Press
+// MECHANICS: the sentence shows its stress aim in three type sizes. Press
 // Speak and the pop leads — words bloom faded→bold at the MODEL take's own
-// rhythm (preloaded timings, zero recognizer dependency). Read aloud to
-// keep up. When the pop finishes, the take wraps and results land fast:
-// the recolored sentence (words came through), how well you kept up, and
-// the three marks (the Inked Line, the Two Waves, the ˈ). The recognizer
-// works in the background — it is the
-// grader, never the show.
+// rhythm (preloaded timings, zero recognizer dependency), and the target
+// line runs beneath the words as the pop passes (your chase target: keep
+// the line whole). Read aloud to keep up. The take wraps at the sentence's
+// schedule end; results annotate the SENTENCE ITSELF: ink colour = word
+// accuracy, wash = where your beat landed, and your line over the target —
+// solid where you linked, wavy where you hesitated, broken where you lost
+// a word. The recognizer works in the background — it is the grader, never
+// the show.
 //
 // Coaching machinery (checks, LLM ear, stars) is built and tested but
 // switched off for the minimal design — SHOW_COACHING brings it back.
@@ -46,36 +48,32 @@
 
   const $ = (id) => document.getElementById(id);
   const els = {
-    title: $("set-title"), subtitle: $("set-subtitle"),
-    progress: $("progress-label"),
-    sentence: $("drill-sentence"), hear: $("hear-button"),
-    languagePoint: $("language-point"),
-    speak: $("speak-button"), speakLabel: $("speak-label"), hint: $("stage-hint"),
+    stage: $("sentence-stage"),
+    sentence: $("drill-sentence"),
+    linkLayer: $("link-layer"),
+    hint: $("stage-hint"),
+    hear: $("hear-button"),
+    speak: $("speak-button"), speakLabel: $("speak-label"),
     result: $("result-panel"),
-    marks: $("marks"), markLineBars: $("mark-line-bars"),
-    waveGhost: $("wave-ghost"), waveUser: $("wave-user"),
-    markStress: $("mark-stress"),
-    keepup: $("keepup"),
     replay: $("replay-button"), retry: $("retry-button"), next: $("next-button"),
     feedback: $("feedback-card"), feedbackChecks: $("feedback-checks"),
     feedbackPraise: $("feedback-praise"), feedbackRhythm: $("feedback-rhythm"),
     feedbackSounds: $("feedback-sounds"), feedbackTip: $("feedback-tip")
   };
 
-  // ---- sentence: the aim is visible — beat words render LARGER ----
+  // ---- sentence: the aim lives in the typography — three sizes carry the
+  // answer key's stress profile (large = the beat, small = the light words) ----
   function renderSentence() {
     els.sentence.textContent = "";
     const words = drill.sentence.split(/\s+/).filter(Boolean);
     words.forEach((w, i) => {
       const span = document.createElement("span");
-      span.className = "drill-word";
-      // NO per-word delay: the pop must land WITH the audio. (A ripple delay
-      // made sense for recognizer bursts — for the paced pop it is pure lag.)
-      if ((drill.beats || []).includes(i)) span.classList.add("beat");
+      span.className = `drill-word size-${(drill.sizes || [])[i] || "mid"}`;
       span.textContent = w;
       els.sentence.appendChild(span);
       els.sentence.appendChild(document.createTextNode(" "));
     });
+    layoutLinks();
   }
 
   const sentenceSpans = () => [...els.sentence.querySelectorAll(".drill-word")];
@@ -85,8 +83,62 @@
   function resetWordStates() {
     sentenceSpans().forEach((s) => s.classList.remove(
       "popped", "is-speaking", "behind",
-      "bloom-clean", "bloom-near", "bloom-substituted", "bloom-missed"
+      "ink-clean", "ink-near", "ink-substituted", "ink-missed",
+      "wash-landed", "wash-over"
     ));
+  }
+
+  // ---- THE LINE: connectedness drawn under the words. The target follows
+  // the MODEL's gaps (linked word groups share one stroke); the learner's
+  // line overlays it at results. Geometry is measured from the rendered
+  // words so the stroke sits exactly under each gap. ----
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  let linkSegs = []; // [{el, i}] per linked edge i → i+1
+  let linkState = {}; // edge index → seg class (survives re-layouts)
+
+  function layoutLinks() {
+    if (!drill) return;
+    els.linkLayer.textContent = "";
+    linkSegs = [];
+    const links = drill.links || [];
+    const base = els.stage.getBoundingClientRect();
+    const spans = sentenceSpans();
+    els.linkLayer.setAttribute("viewBox", `0 0 ${base.width} ${base.height}`);
+    for (let i = 0; i < links.length && i + 1 < spans.length; i += 1) {
+      if (!links[i]) continue;
+      const a = spans[i].getBoundingClientRect();
+      const b = spans[i + 1].getBoundingClientRect();
+      // words may wrap: only draw when the pair shares a line
+      if (Math.abs(b.top - a.top) > 8) continue;
+      const y = Math.max(a.bottom, b.bottom) - base.top + 2;
+      const path = document.createElementNS(SVG_NS, "path");
+      // the stroke spans the gap AND tucks under both words — one unbroken
+      // line under a linked group
+      path.setAttribute("d",
+        `M${(a.left - base.left + 3).toFixed(1)},${y.toFixed(1)} L${(b.right - base.left - 3).toFixed(1)},${y.toFixed(1)}`);
+      path.setAttribute("class", `link-seg ${linkState[i] || "seg-hidden"}`);
+      els.linkLayer.appendChild(path);
+      linkSegs.push({ el: path, i });
+    }
+  }
+
+  window.addEventListener("resize", layoutLinks);
+
+  // the running line: each segment appears as the pop crosses the edge —
+  // the learner chases an unbroken line
+  function revealLink(i, cls = "seg-target") {
+    linkState[i] = cls;
+    const seg = linkSegs.find((s) => s.i === i);
+    if (!seg) return;
+    seg.el.classList.remove("seg-hidden");
+    seg.el.classList.add(cls);
+  }
+
+  function resetLinks(hidden = true) {
+    linkSegs.forEach((s) => {
+      linkState[s.i] = hidden ? "seg-hidden" : "seg-target";
+      s.el.setAttribute("class", `link-seg ${hidden ? "seg-hidden" : "seg-target"}`);
+    });
   }
 
   // ---- the pacer's schedule: the model take's own word windows ----
@@ -125,6 +177,7 @@
     setTimeout(() => {
       if (recording) return;
       sentenceSpans().forEach((s) => s.classList.remove("popped"));
+      resetLinks(false); // the line is the aim — it stays
     }, 500);
   });
 
@@ -142,6 +195,7 @@
           // pop slightly AHEAD of each word so the fade lands AS it is spoken
           while (i < windows.length && t >= Math.max(0, windows[i].start - 0.09)) {
             spans[i]?.classList.add("popped");
+            if (i > 0) revealLink(i - 1, "seg-target"); // the line runs too
             i += 1;
           }
           if (!modelAudio.paused && i < windows.length) requestAnimationFrame(tick);
@@ -166,6 +220,7 @@
 
   els.hear.addEventListener("click", () => {
     resetWordStates();
+    resetLinks(true);
     demoPop();
   });
 
@@ -235,7 +290,7 @@
       const t = performance.now();
       // THE POP LEADS: it waits for your FIRST word, then runs at the model's
       // pace. Going quiet makes it creep (0.45x) — it slows for you, but it
-      // never freezes and follows. Falter and you see it in the keep-up.
+      // never freezes and follows. Falter and you see it in the line.
       const silentMs = Date.now() - lastVoiceAt;
       const rate = lastVoiceAt === 0 ? 0 : (silentMs > 1000 ? 0.45 : 1);
       elapsed += Math.min(t - lastFrame, 100) * rate;
@@ -249,6 +304,7 @@
             span.classList.remove("is-blooming");
             span.classList.add("popped");
           }
+          if (i > 0) revealLink(i - 1, "seg-target"); // the running line
           pacerWindows[i] = { start: audioNow(), end: null };
           const prev = pacerWindows[i - 1];
           if (prev && prev.end === null) prev.end = audioNow(); // the ball moved on
@@ -281,6 +337,7 @@
     els.hear.disabled = true;
     els.speak.classList.add("is-recording");
     resetWordStates();
+    resetLinks(true);
 
     // PHASE 1 — the automatic listen. The mic does NOT capture here (the
     // scorer must never hear the model's voice as the learner's). A tap on
@@ -297,6 +354,7 @@
     // PHASE 2 — the take. Voice-activated: the pop waits for ANY voice
     // (plain sound energy — no word matching), then leads at model pace.
     resetWordStates();
+    resetLinks(true);
     els.speakLabel.textContent = "Your turn";
     els.hint.textContent = "Start when you're ready — the pop will lead you.";
     await new Promise((r) => setTimeout(r, 600));
@@ -392,80 +450,40 @@
     lastScore = score;
     els.hint.textContent = "Press Speak to go again.";
     renderResult(score);
+    els.replay.hidden = false;
+    els.retry.hidden = false;
+    els.next.hidden = false;
   }
 
+  // ---- THE WORD MARK's results layer: the sentence annotates ITSELF ----
   function renderResult(score) {
-    // THE MARKS — the glance layer stamps in first
-    renderMarks(score.marks);
-
-    // words came through — the recolored sentence IS the feedback
     const spans = sentenceSpans();
     spans.forEach((s) => s.classList.remove("is-speaking", "behind",
-      "bloom-clean", "bloom-near", "bloom-substituted", "bloom-missed"));
+      "ink-clean", "ink-near", "ink-substituted", "ink-missed",
+      "wash-landed", "wash-over"));
+
+    // ink = word accuracy (quiet: navy clean, amber near, muted red wrong,
+    // faint missed — never game colours)
     (score.tokens || []).forEach((t, i) => {
-      spans[i]?.classList.add(`bloom-${t.status}`);
+      spans[i]?.classList.add(`ink-${t.status}`);
     });
 
-    // THE GAME: how well you kept up with the pop
-    const k = score.keepUp;
-    els.keepup.textContent = k ? `Kept up with ${k.kept} of ${k.total}` : "";
-    if (k) k.behind.forEach((i) => spans[i]?.classList.add("behind"));
+    // wash = where the learner's beat landed (double-anchored server-side)
+    (score.wordmark?.wash || []).forEach((w, i) => {
+      if (w === "landed") spans[i]?.classList.add("wash-landed");
+      else if (w === "over") spans[i]?.classList.add("wash-over");
+    });
+
+    // the line: the learner's stroke over the target — solid linked, wavy
+    // hesitant, broken lost. Keep-up is VISIBLE in the line, not counted.
+    (score.wordmark?.line || []).forEach((state, i) => {
+      if (state === "none") return;
+      linkState[i] = `seg-${state}`;
+      const seg = linkSegs.find((s) => s.i === i);
+      if (seg) seg.el.setAttribute("class", `link-seg seg-${state}`);
+    });
 
     if (SHOW_COACHING) renderFeedback(score);
-  }
-
-  // ---- THE MARKS: three engraved semiotics drawn from markStates() ----
-  const SVG_NS = "http://www.w3.org/2000/svg";
-
-  function renderMarks(marks) {
-    if (!marks) return;
-
-    // 1. the Inked Line — one bar per word: solid through, hollow wrong, gap missing
-    const g = els.markLineBars;
-    g.textContent = "";
-    const bars = marks.line || [];
-    const totalW = bars.reduce((n, b) => n + b.width, 0) + Math.max(0, bars.length - 1) * 4;
-    const scale = totalW > 168 ? 168 / totalW : 1;
-    let x = Math.max(0, (180 - totalW * scale) / 2);
-    for (const b of bars) {
-      const w = Math.max(4, b.width * scale);
-      if (b.state !== "gap") {
-        const rect = document.createElementNS(SVG_NS, "rect");
-        rect.setAttribute("x", x.toFixed(1));
-        rect.setAttribute("y", "13");
-        rect.setAttribute("width", w.toFixed(1));
-        rect.setAttribute("height", "10");
-        rect.setAttribute("rx", "5");
-        rect.setAttribute("class", `mark-bar ${b.state}`);
-        g.appendChild(rect);
-      }
-      x += w + 4;
-    }
-
-    // 2. the Two Waves — ghost = the model's beat, navy = the learner's;
-    // matched, they read as ONE stroke
-    const wavePath = (onsets) => {
-      let d = "";
-      onsets.forEach((t, i) => {
-        const px = 6 + Math.min(1, Math.max(0, t)) * 120;
-        const py = i % 2 === 0 ? 9 : 27;
-        d += `${i === 0 ? "M" : " L"}${px.toFixed(1)},${py}`;
-      });
-      return d;
-    };
-    els.waveGhost.setAttribute("d", wavePath(marks.waves?.model || []));
-    els.waveUser.setAttribute("d", wavePath(marks.waves?.user || []));
-
-    // 3. the ˈ — filled = landed, hollow = flattened, amber + dot = over
-    els.markStress.classList.remove("stress-landed", "stress-hollow", "stress-over", "stress-none");
-    els.markStress.classList.add(`stress-${marks.stress || "none"}`);
-
-    // the award moment: the marks stamp in, one after another
-    for (const m of document.querySelectorAll(".mark")) {
-      m.classList.remove("stamping");
-      void m.offsetWidth; // restart the animation
-      m.classList.add("stamping");
-    }
   }
 
   // ---- coaching machinery (kept, switched off) ----
@@ -519,9 +537,9 @@
   els.retry.addEventListener("click", () => {
     els.result.hidden = true;
     els.feedback.hidden = true;
-    els.keepup.textContent = "";
-    els.hint.textContent = "Press, then read the sentence aloud — keep up with the pop.";
+    els.hint.textContent = "Press Speak, then read the sentence aloud — keep the line whole.";
     resetWordStates();
+    resetLinks(false); // the target line stays as the aim
     els.speak.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
@@ -540,34 +558,27 @@
 
   // ---- load ----
   async function loadDrill() {
-    els.title.textContent = "Loading…";
     els.result.hidden = true;
     els.feedback.hidden = true;
-    els.keepup.textContent = "";
+    els.replay.hidden = true;
+    els.retry.hidden = true;
+    els.next.hidden = true;
+    els.hint.textContent = "Press Hear to listen — or Speak to play.";
     const res = await fetch(`/api/drill/${setId}/${index}`).catch(() => null);
     if (!res || !res.ok) {
-      els.title.textContent = "Drill unavailable";
       els.hint.textContent = "We couldn't load this drill — check the link.";
       return;
     }
     drill = await res.json();
-    els.title.textContent = drill.title;
-    els.subtitle.textContent = drill.subtitle;
-    if (SHOW_COACHING) {
-      $("point-label").textContent = drill.pointLabel;
-      $("point-text").textContent = drill.point;
-      $("point-trap").textContent = drill.trap;
-    } else {
-      els.languagePoint.hidden = true;
-    }
     renderSentence();
-    els.progress.textContent = `Sentence ${index + 1} of ${drill.count}`;
-    // marks are per-take: never show the previous drill's results
-    els.markLineBars.textContent = "";
-    els.waveGhost.setAttribute("d", "");
-    els.waveUser.setAttribute("d", "");
-    els.markStress.classList.remove("stress-landed", "stress-hollow", "stress-over", "stress-none");
+    // the target line is the aim before you speak; annotations are per-take
+    resetLinks(false);
+    if (SHOW_COACHING) {
+      els.feedback.hidden = true;
+    }
     ensureModelAudio();
+    // fonts shift the geometry — re-measure once they land
+    if (document.fonts?.ready) document.fonts.ready.then(() => layoutLinks());
   }
 
   loadDrill();

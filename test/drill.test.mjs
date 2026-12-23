@@ -4,6 +4,7 @@ import {
   targetTokens, matchAttempt, matchPartial, mixLive, runChecks,
   syllableCount, pitchTrack, extractCues, blendCues, stressProfile, averageProfiles,
   compareStress, rhythmLanes, splitAttempts, scoreBestAttempt, keepUp, markStates,
+  sizeTiers, linkSegments, learnerLine, stressWash,
   deliveryMetrics, scoreAttempt, FILLERS
 } from "../src/drill.mjs";
 
@@ -585,6 +586,36 @@ test("FIXTURE: the answer key is the MEAN of generations — kills false inversi
   const r2 = compareStress(loud, key2, words);
   assert.ok(r2.inversions.some((i) => i.kind === "missed" && i.word === "about"),
     JSON.stringify(r2.inversions));
+});
+
+test("FIXTURE: the word mark — sizes, line and wash map from the scores", () => {
+  // sizes: the sentence silhouette IS the stress profile
+  assert.deepEqual(sizeTiers([0.9, 0.15, 0.02, 0.5, 0.8]),
+    ["large", "small", "small", "mid", "large"]);
+
+  // the target line follows the MODEL's gaps
+  const windows = [
+    { start: 0, end: 0.2 }, { start: 0.24, end: 0.4 },  // linked (40ms)
+    { start: 1.2, end: 1.5 }                            // a real pause
+  ];
+  assert.deepEqual(linkSegments(windows), [true, false]);
+
+  // the learner's line: solid linked, wavy hesitant, broken lost
+  const tokens = [
+    { start: 0, end: 0.2 }, { start: 0.3, end: 0.5 }, { start: 1.0, end: 1.3 }
+  ];
+  assert.deepEqual(learnerLine([true, true], tokens, []), ["solid", "wavy"]);
+  // a lost word breaks ITS edge only — later edges judge on their own gap
+  assert.deepEqual(learnerLine([true, true], tokens, [0]), ["broken", "wavy"]);
+  assert.deepEqual(learnerLine([false, true], tokens, []), ["none", "wavy"]);
+
+  // the wash: landed, flattened (none), over-punched (rank-anchored)
+  const wash = stressWash([0.9, 0.2, 0.15], [0.8, 0.05, 0.9]);
+  assert.equal(wash[0], "landed");
+  assert.equal(wash[1], "none");
+  // "over" needs the word top-ranked in its own take too
+  assert.equal(wash[2], "over");
+  assert.equal(stressWash([0.9, 0.2, 0.15], [0.8, 0.05, 0.35])[2], "none");
 });
 
 test("FIXTURE: the marks — the glance layer maps scores to shapes", () => {

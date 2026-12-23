@@ -4,7 +4,7 @@ const JSON_HEADERS = {
 };
 
 import { buildPage, typographize, mapAlignment, mapWordsToTokens } from "./text-pipeline.mjs";
-import { scoreAttempt, scoreBestAttempt, matchAttempt, matchPartial, mixLive, runChecks, stressProfile, averageProfiles, compareStress, rhythmLanes, keepUp, markStates } from "./drill.mjs";
+import { scoreAttempt, scoreBestAttempt, matchAttempt, matchPartial, mixLive, runChecks, stressProfile, averageProfiles, compareStress, rhythmLanes, keepUp, sizeTiers, linkSegments, learnerLine, stressWash } from "./drill.mjs";
 import { DRILL_SETS, findDrill } from "./drills.mjs";
 
 const FIVE_MINUTES_SECONDS = 300;
@@ -976,6 +976,10 @@ async function getDrill(setId, index, env) {
     trap: drill.trap,
     focus: drill.focus,
     beats: beatIndices(drill, model),
+    // THE WORD MARK: the aim lives in the sentence itself — sizes from the
+    // key's scores, the target line from the model's own gaps
+    sizes: sizeTiers(model.stressScores?.scores),
+    links: linkSegments(model.windows),
     modelWords: model.words,
     modelAudio: `/api/drill-audio/${setId}/${index}`
   });
@@ -1084,7 +1088,16 @@ async function speakScore(request, env) {
     stress,
     rhythm,
     keepUp: keepUpResult,
-    marks: markStates({ tokens: result.tokens, stress, rhythm }),
+    // THE WORD MARK's results layer: the learner's line over the target
+    // segments, and the wash behind each word
+    wordmark: {
+      line: learnerLine(
+        linkSegments(model.windows),
+        result.tokens,
+        keepUpResult?.behind || []
+      ),
+      wash: stressWash(model.stressScores?.scores, stress?.user)
+    },
     intelligibility: result.intelligibility,
     combined: result.combined,
     stars: result.stars

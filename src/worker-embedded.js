@@ -1305,6 +1305,62 @@ function markStates({ tokens, stress, rhythm } = {}) {
   return { line, waves, stress: stressState };
 }
 
+// ---------------------------------------------------------------------------
+// THE WORD MARK — the sentence IS the scoreboard (anti-Duolingo: one clean
+// sentence per screen, no chrome). Three sizes carry the stress aim, an
+// underline carries connectedness, washes carry the stress verdict, ink
+// colour carries word accuracy. All pure — fixtures pin every mapping.
+// ---------------------------------------------------------------------------
+
+// sizes from the answer key: the sentence's silhouette IS the stress profile
+function sizeTiers(keyScores) {
+  return (keyScores || []).map((s) => (s >= 0.75 ? "large" : s >= 0.4 ? "mid" : "small"));
+}
+
+// which adjacent words the MODEL joins — the target line's segments
+// (connected speech shows as one stroke; breaks land at pauses)
+function linkSegments(modelWindows, threshold = 0.15) {
+  const links = [];
+  for (let i = 0; i < (modelWindows || []).length - 1; i += 1) {
+    const a = modelWindows[i];
+    const b = modelWindows[i + 1];
+    const gap = Number.isFinite(a?.end) && Number.isFinite(b?.start) ? b.start - a.end : null;
+    links.push(gap !== null && gap <= threshold);
+  }
+  return links;
+}
+
+// the LEARNER's line over those segments: solid where they linked, wavy
+// where they hesitated, broken where they fell behind or lost a word
+function learnerLine(modelLinks, userTokens, behind = [], gapLimit = 0.35) {
+  return (modelLinks || []).map((linked, i) => {
+    if (!linked) return "none";
+    const a = userTokens[i];
+    const b = userTokens[i + 1];
+    const lost = behind.includes(i) || behind.includes(i + 1)
+      || !Number.isFinite(a?.start) || !Number.isFinite(b?.start);
+    if (lost) return "broken";
+    const gap = b.start - a.end;
+    if (gap <= gapLimit) return "solid";
+    return gap <= gapLimit * 2 ? "wavy" : "broken";
+  });
+}
+
+// the WASH behind the words: where the learner's beat landed (warm), where
+// it was punched too hard (amber), nothing where it was flattened. The same
+// noise discipline as inversions: "over" needs score AND rank extremes.
+function stressWash(modelScores, userScores) {
+  const n = Math.min((modelScores || []).length, (userScores || []).length);
+  const u = (userScores || []).slice(0, n);
+  const m = (modelScores || []).slice(0, n);
+  const ru = ranks(u);
+  return Array.from({ length: n }, (_, i) => {
+    if (m[i] >= 0.55 && u[i] >= 0.45) return "landed";
+    if (u[i] >= 0.85 && m[i] <= 0.2 && ru[i] >= n - 1) return "over";
+    return "none";
+  });
+}
+
 // KEEP-UP: the pacer (its realised pop windows) leads, the learner chases —
 // the game that makes reading aloud the point. A word counts as kept-up if
 // the learner had STARTED it before the pacer moved on (window end + grace).
@@ -2940,6 +2996,10 @@ async function getDrill(setId, index, env) {
     trap: drill.trap,
     focus: drill.focus,
     beats: beatIndices(drill, model),
+    // THE WORD MARK: the aim lives in the sentence itself — sizes from the
+    // key's scores, the target line from the model's own gaps
+    sizes: sizeTiers(model.stressScores?.scores),
+    links: linkSegments(model.windows),
     modelWords: model.words,
     modelAudio: `/api/drill-audio/${setId}/${index}`
   });
@@ -3048,7 +3108,16 @@ async function speakScore(request, env) {
     stress,
     rhythm,
     keepUp: keepUpResult,
-    marks: markStates({ tokens: result.tokens, stress, rhythm }),
+    // THE WORD MARK's results layer: the learner's line over the target
+    // segments, and the wash behind each word
+    wordmark: {
+      line: learnerLine(
+        linkSegments(model.windows),
+        result.tokens,
+        keepUpResult?.behind || []
+      ),
+      wash: stressWash(model.stressScores?.scores, stress?.user)
+    },
     intelligibility: result.intelligibility,
     combined: result.combined,
     stars: result.stars
